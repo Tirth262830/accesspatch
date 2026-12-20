@@ -1,0 +1,18 @@
+export { scanSite, resolveTarget } from "./scanner/scanner.js";
+export { Orchestrator } from "./orchestrator/orchestrator.js";
+export { defineAuditor, listAuditors, getAuditor, type Auditor, type AuditContext } from "./orchestrator/auditor.js";
+export { runPool } from "./orchestrator/pool.js";
+export { makeFinding, findingId } from "./orchestrator/finding.js";
+export { createFixer, FakeFixer, ClaudeCodeFixer, fixerAvailability } from "./fixer/index.js";
+export type { Fixer, FixRequest, FixProposal } from "./fixer/types.js";
+export { FixerUnavailableError } from "./fixer/types.js";
+export { buildReportModel, type ReportModel } from "./report/model.js";
+export { renderMarkdown } from "./report/markdown.js";
+export { renderHtml } from "./report/html.js";
+export { writePatches } from "./report/patches.js";
+export { verifyPatch } from "./report/verify.js";
+export { assertNoClaims, findClaimViolations, DISCLAIMER } from "./report/claims.js";
+export { scorePage, scoreSite, IMPACT_WEIGHT, ZERO_AT_PENALTY } from "./report/score.js";
+export { dedupeFindings } from "./report/dedupe.js";
+export { CRITERIA, criterionLabel } from "./wcag.js";
+export type { Finding, ScanResult, ScannedPage, PageSnapshot, RunError, Impact } from "./types.js";

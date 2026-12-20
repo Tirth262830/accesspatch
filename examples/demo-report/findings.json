@@ -1,0 +1,2130 @@
+{
+  "entryUrl": "file:///downloads/accesspatch/fixtures/broken-store/index.html",
+  "pages": [
+    {
+      "url": "file:///downloads/accesspatch/fixtures/broken-store/index.html",
+      "title": "Northwind Outfitters",
+      "sourcePath": "/downloads/accesspatch/fixtures/broken-store/index.html",
+      "fullScreenshot": "evidence/page-1-index.html.png",
+      "snapshot": {
+        "url": "file:///downloads/accesspatch/fixtures/broken-store/index.html",
+        "title": "Northwind Outfitters",
+        "lang": null,
+        "headings": [
+          {
+            "level": 2,
+            "text": "Winter collection"
+          }
+        ],
+        "focusables": [
+          {
+            "selector": "html > body > header > a:nth-of-type(1)",
+            "tag": "a",
+            "role": "a",
+            "name": "Northwind Outfitters",
+            "nameSource": "text",
+            "tabIndex": 0,
+            "domOrder": 1,
+            "href": "index.html",
+            "rect": {
+              "x": 16,
+              "y": 22,
+              "width": 188,
+              "height": 19
+            }
+          },
+          {
+            "selector": "html > body > header > form > input",
+            "tag": "input",
+            "role": "input",
+            "name": "Search products",
+            "nameSource": "placeholder",
+            "tabIndex": 0,
+            "domOrder": 2,
+            "href": "",
+            "rect": {
+              "x": 952,
+              "y": 16,
+              "width": 217,
+              "height": 31
+            }
+          },
+          {
+            "selector": "html > body > header > form > button",
+            "tag": "button",
+            "role": "button",
+            "name": "Search",
+            "nameSource": "text",
+            "tabIndex": 0,
+            "domOrder": 3,
+            "href": "",
+            "rect": {
+              "x": 1177,
+              "y": 16,
+              "width": 70,
+              "height": 31
+            }
+          },
+          {
+            "selector": "html > body > header > a:nth-of-type(2)",
+            "tag": "a",
+            "role": "a",
+            "name": "",
+            "nameSource": "none",
+            "tabIndex": 0,
+            "domOrder": 4,
+            "href": "cart.html",
+            "rect": {
+              "x": 1263,
+              "y": 22,
+              "width": 1,
+              "height": 19
+            }
+          },
+          {
+            "selector": "html > body > main > ul > li:nth-of-type(1) > a",
+            "tag": "a",
+            "role": "a",
+            "name": "Read more",
+            "nameSource": "text",
+            "tabIndex": 0,
+            "domOrder": 5,
+            "href": "product.html",
+            "rect": {
+              "x": 24,
+              "y": 557,
+              "width": 348,
+              "height": 19
+            }
+          },
+          {
+            "selector": "html > body > main > ul > li:nth-of-type(2) > a",
+            "tag": "a",
+            "role": "a",
+            "name": "Read more",
+            "nameSource": "text",
+            "tabIndex": 0,
+            "domOrder": 6,
+            "href": "product-coat.html",
+            "rect": {
+              "x": 388,
+              "y": 557,
+              "width": 348,
+              "height": 19
+            }
+          },
+          {
+            "selector": "html > body > footer > a:nth-of-type(1)",
+            "tag": "a",
+            "role": "a",
+            "name": "About us",
+            "nameSource": "text",
+            "tabIndex": 1,
+            "domOrder": 7,
+            "href": "about.html",
+            "rect": {
+              "x": 24,
+              "y": 641,
+              "width": 71,
+              "height": 19
+            }
+          },
+          {
+            "selector": "html > body > footer > a:nth-of-type(2)",
+            "tag": "a",
+            "role": "a",
+            "name": "Home",
+            "nameSource": "text",
+            "tabIndex": 0,
+            "domOrder": 8,
+            "href": "index.html",
+            "rect": {
+              "x": 111,
+              "y": 641,
+              "width": 47,
+              "height": 19
+            }
+          }
+        ],
+        "texts": [
+          {
+            "selector": "html > body",
+            "text": "Northwind Outfitters Search Winter collection Prices include GST. Flannel shirt Read more Wool coat Read more About us H",
+            "color": "rgb(22, 24, 29)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 16,
+            "fontWeight": 400,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 684
+            }
+          },
+          {
+            "selector": "html > body > header",
+            "text": "Northwind Outfitters Search",
+            "color": "rgb(22, 24, 29)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 16,
+            "fontWeight": 400,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 64
+            }
+          },
+          {
+            "selector": "html > body > header > a:nth-of-type(1)",
+            "text": "Northwind Outfitters",
+            "color": "rgb(22, 24, 29)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 16,
+            "fontWeight": 700,
+            "rect": {
+              "x": 16,
+              "y": 22,
+              "width": 188,
+              "height": 19
+            }
+          },
+          {
+            "selector": "html > body > header > form",
+            "text": "Search",
+            "color": "rgb(22, 24, 29)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 16,
+            "fontWeight": 400,
+            "rect": {
+              "x": 952,
+              "y": 16,
+              "width": 295,
+              "height": 31
+            }
+          },
+          {
+            "selector": "html > body > header > form > button",
+            "text": "Search",
+            "color": "rgb(0, 0, 0)",
+            "backgroundColor": "rgb(242, 242, 242)",
+            "overImage": false,
+            "fontSizePx": 15,
+            "fontWeight": 400,
+            "rect": {
+              "x": 1177,
+              "y": 16,
+              "width": 70,
+              "height": 31
+            }
+          },
+          {
+            "selector": "html > body > main",
+            "text": "Winter collection Prices include GST. Flannel shirt Read more Wool coat Read more",
+            "color": "rgb(22, 24, 29)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 16,
+            "fontWeight": 400,
+            "rect": {
+              "x": 0,
+              "y": 64,
+              "width": 760,
+              "height": 552
+            }
+          },
+          {
+            "selector": "html > body > main > h2",
+            "text": "Winter collection",
+            "color": "rgb(22, 24, 29)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 24,
+            "fontWeight": 700,
+            "rect": {
+              "x": 24,
+              "y": 108,
+              "width": 712,
+              "height": 28
+            }
+          },
+          {
+            "selector": "html > body > main > p",
+            "text": "Prices include GST.",
+            "color": "rgb(153, 153, 153)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 14,
+            "fontWeight": 400,
+            "rect": {
+              "x": 24,
+              "y": 156,
+              "width": 712,
+              "height": 16
+            }
+          },
+          {
+            "selector": "html > body > main > ul",
+            "text": "Flannel shirt Read more Wool coat Read more",
+            "color": "rgb(22, 24, 29)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 16,
+            "fontWeight": 400,
+            "rect": {
+              "x": 24,
+              "y": 406,
+              "width": 712,
+              "height": 170
+            }
+          },
+          {
+            "selector": "html > body > main > ul > li:nth-of-type(1)",
+            "text": "Flannel shirt Read more",
+            "color": "rgb(22, 24, 29)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 16,
+            "fontWeight": 400,
+            "rect": {
+              "x": 24,
+              "y": 406,
+              "width": 348,
+              "height": 170
+            }
+          },
+          {
+            "selector": "html > body > main > ul > li:nth-of-type(1) > span",
+            "text": "Flannel shirt",
+            "color": "rgb(22, 24, 29)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 16,
+            "fontWeight": 400,
+            "rect": {
+              "x": 24,
+              "y": 532,
+              "width": 348,
+              "height": 19
+            }
+          },
+          {
+            "selector": "html > body > main > ul > li:nth-of-type(1) > a",
+            "text": "Read more",
+            "color": "rgb(0, 0, 238)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 16,
+            "fontWeight": 400,
+            "rect": {
+              "x": 24,
+              "y": 557,
+              "width": 348,
+              "height": 19
+            }
+          },
+          {
+            "selector": "html > body > main > ul > li:nth-of-type(2)",
+            "text": "Wool coat Read more",
+            "color": "rgb(22, 24, 29)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 16,
+            "fontWeight": 400,
+            "rect": {
+              "x": 388,
+              "y": 406,
+              "width": 348,
+              "height": 170
+            }
+          },
+          {
+            "selector": "html > body > main > ul > li:nth-of-type(2) > span",
+            "text": "Wool coat",
+            "color": "rgb(22, 24, 29)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 16,
+            "fontWeight": 400,
+            "rect": {
+              "x": 388,
+              "y": 532,
+              "width": 348,
+              "height": 19
+            }
+          },
+          {
+            "selector": "html > body > main > ul > li:nth-of-type(2) > a",
+            "text": "Read more",
+            "color": "rgb(0, 0, 238)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 16,
+            "fontWeight": 400,
+            "rect": {
+              "x": 388,
+              "y": 557,
+              "width": 348,
+              "height": 19
+            }
+          },
+          {
+            "selector": "html > body > footer",
+            "text": "About us Home",
+            "color": "rgb(22, 24, 29)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 16,
+            "fontWeight": 400,
+            "rect": {
+              "x": 0,
+              "y": 616,
+              "width": 1280,
+              "height": 68
+            }
+          },
+          {
+            "selector": "html > body > footer > a:nth-of-type(1)",
+            "text": "About us",
+            "color": "rgb(0, 0, 238)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 16,
+            "fontWeight": 400,
+            "rect": {
+              "x": 24,
+              "y": 641,
+              "width": 71,
+              "height": 19
+            }
+          },
+          {
+            "selector": "html > body > footer > a:nth-of-type(2)",
+            "text": "Home",
+            "color": "rgb(0, 0, 238)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 16,
+            "fontWeight": 400,
+            "rect": {
+              "x": 111,
+              "y": 641,
+              "width": 47,
+              "height": 19
+            }
+          }
+        ],
+        "controls": [
+          {
+            "selector": "html > body > header > form > input",
+            "tag": "input",
+            "type": "search",
+            "name": "Search products",
+            "nameSource": "placeholder",
+            "required": false,
+            "rect": {
+              "x": 952,
+              "y": 16,
+              "width": 217,
+              "height": 31
+            }
+          }
+        ],
+        "images": [
+          {
+            "selector": "html > body > header > a:nth-of-type(2) > img",
+            "src": "images/cart.png",
+            "alt": "",
+            "ariaHidden": false,
+            "role": "img",
+            "rect": {
+              "x": 1263,
+              "y": 36,
+              "width": 1,
+              "height": 1
+            }
+          },
+          {
+            "selector": "html > body > main > img",
+            "src": "images/hero.png",
+            "alt": null,
+            "ariaHidden": false,
+            "role": "img",
+            "rect": {
+              "x": 24,
+              "y": 186,
+              "width": 600,
+              "height": 200
+            }
+          },
+          {
+            "selector": "html > body > main > ul > li:nth-of-type(1) > img",
+            "src": "images/shirt.png",
+            "alt": "shirt.png",
+            "ariaHidden": false,
+            "role": "img",
+            "rect": {
+              "x": 24,
+              "y": 406,
+              "width": 120,
+              "height": 120
+            }
+          },
+          {
+            "selector": "html > body > main > ul > li:nth-of-type(2) > img",
+            "src": "images/coat.png",
+            "alt": "Product photo",
+            "ariaHidden": false,
+            "role": "img",
+            "rect": {
+              "x": 388,
+              "y": 406,
+              "width": 120,
+              "height": 120
+            }
+          }
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        }
+      },
+      "findings": [
+        {
+          "id": "2997097492ab",
+          "auditorId": "axe",
+          "ruleId": "axe:color-contrast",
+          "title": "Elements must meet minimum color contrast ratio thresholds",
+          "criterion": "1.4.3",
+          "level": "AA",
+          "impact": "serious",
+          "selector": "html > body > main > p",
+          "html": "<p class=\"price-note\">Prices include GST.</p>",
+          "evidence": [
+            "axe rule \"color-contrast\" (serious)",
+            "Element has insufficient color contrast of 2.84 (foreground color: #999999, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          ],
+          "fixHint": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "screenshot": "evidence/axe-2997097492ab.png"
+        },
+        {
+          "id": "5ac66024f236",
+          "auditorId": "axe",
+          "ruleId": "axe:html-has-lang",
+          "title": "<html> element must have a lang attribute",
+          "criterion": "3.1.1",
+          "level": "A",
+          "impact": "serious",
+          "selector": "html",
+          "html": "<html>",
+          "evidence": [
+            "axe rule \"html-has-lang\" (serious)",
+            "The <html> element does not have a lang attribute"
+          ],
+          "fixHint": "Ensure every HTML document has a lang attribute",
+          "screenshot": "evidence/axe-5ac66024f236.png"
+        },
+        {
+          "id": "0254ca89ddd5",
+          "auditorId": "axe",
+          "ruleId": "axe:image-alt",
+          "title": "Images must have alternative text",
+          "criterion": "1.1.1",
+          "level": "A",
+          "impact": "critical",
+          "selector": "html > body > main > img",
+          "html": "<img class=\"hero\" src=\"images/hero.png\" width=\"600\" height=\"200\">",
+          "evidence": [
+            "axe rule \"image-alt\" (critical)",
+            "Element does not have an alt attribute",
+            "aria-label attribute does not exist or is empty",
+            "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty",
+            "Element has no title attribute"
+          ],
+          "fixHint": "Ensure <img> elements have alternative text or a role of none or presentation",
+          "screenshot": "evidence/axe-0254ca89ddd5.png"
+        },
+        {
+          "id": "c82ee9f496a9",
+          "auditorId": "axe",
+          "ruleId": "axe:link-name",
+          "title": "Links must have discernible text",
+          "criterion": "2.4.4",
+          "level": "A",
+          "impact": "serious",
+          "selector": "html > body > header > a:nth-of-type(2)",
+          "html": "<a class=\"cart\" href=\"cart.html\"><img src=\"images/cart.png\" alt=\"\"></a>",
+          "evidence": [
+            "axe rule \"link-name\" (serious)",
+            "Fix all of the following:",
+            "Element is in tab order and does not have accessible text",
+            "Element does not have text that is visible to screen readers",
+            "aria-label attribute does not exist or is empty"
+          ],
+          "fixHint": "Ensure links have discernible text",
+          "screenshot": "evidence/axe-c82ee9f496a9.png"
+        },
+        {
+          "id": "297e626aa9ee",
+          "auditorId": "color-contrast",
+          "ruleId": "contrast-below-minimum",
+          "title": "Text contrast is below the WCAG 2.2 AA minimum",
+          "criterion": "1.4.3",
+          "level": "AA",
+          "impact": "serious",
+          "selector": "html > body > main > p",
+          "html": "\"Prices include GST.\"",
+          "evidence": [
+            "measured contrast 2.85:1, required 4.5:1",
+            "text colour rgb(153, 153, 153) on background rgb(255, 255, 255)",
+            "font 14px at weight 400"
+          ],
+          "fixHint": "Darken the text colour or lighten the surface it sits on until the measured ratio clears the threshold. Change the design token, not this one element, or the same failure returns on the next page.",
+          "screenshot": "evidence/color-contrast-297e626aa9ee.png"
+        },
+        {
+          "id": "7592ad6803cf",
+          "auditorId": "form-labels",
+          "ruleId": "control-placeholder-only",
+          "title": "Form control is labelled by its placeholder only",
+          "criterion": "3.3.2",
+          "level": "A",
+          "impact": "serious",
+          "selector": "html > body > header > form > input",
+          "html": "<input type=\"search\">",
+          "evidence": [
+            "only name available is the placeholder \"Search products\"",
+            "the label vanishes once the shopper starts typing"
+          ],
+          "fixHint": "Add a visible <label>. Keep the placeholder as a hint, not as the label.",
+          "screenshot": "evidence/form-labels-7592ad6803cf.png"
+        },
+        {
+          "id": "c9f0f32518d1",
+          "auditorId": "image-alt",
+          "ruleId": "img-missing-alt",
+          "title": "Image has no alt attribute",
+          "criterion": "1.1.1",
+          "level": "A",
+          "impact": "critical",
+          "selector": "html > body > main > img",
+          "html": "<img src=\"images/hero.png\">",
+          "evidence": [
+            "no alt attribute at all",
+            "a screen reader falls back to announcing the file name",
+            "source: images/hero.png"
+          ],
+          "fixHint": "Add alt text that says what the image shows in this context. If the image is purely decorative, use alt=\"\" so assistive tech skips it.",
+          "screenshot": "evidence/image-alt-c9f0f32518d1.png"
+        },
+        {
+          "id": "8f402ebcae18",
+          "auditorId": "image-alt",
+          "ruleId": "img-alt-is-filename",
+          "title": "Alt text is a file name, not a description",
+          "criterion": "1.1.1",
+          "level": "A",
+          "impact": "moderate",
+          "selector": "html > body > main > ul > li:nth-of-type(1) > img",
+          "html": "<img src=\"images/shirt.png\" alt=\"shirt.png\">",
+          "evidence": [
+            "alt=\"shirt.png\" reads as a file name",
+            "source: images/shirt.png"
+          ],
+          "fixHint": "Replace the alt text with what the image shows and why it matters here.",
+          "screenshot": "evidence/image-alt-8f402ebcae18.png"
+        },
+        {
+          "id": "240ed1b76078",
+          "auditorId": "image-alt",
+          "ruleId": "img-alt-generic",
+          "title": "Alt text is generic",
+          "criterion": "1.1.1",
+          "level": "A",
+          "impact": "minor",
+          "selector": "html > body > main > ul > li:nth-of-type(2) > img",
+          "html": "<img src=\"images/coat.png\" alt=\"Product photo\">",
+          "evidence": [
+            "alt=\"Product photo\" tells the shopper nothing",
+            "source: images/coat.png"
+          ],
+          "fixHint": "Describe the specific product or content in the image.",
+          "screenshot": "evidence/image-alt-240ed1b76078.png"
+        },
+        {
+          "id": "76b7882afbfb",
+          "auditorId": "keyboard-focus",
+          "ruleId": "positive-tabindex",
+          "title": "Positive tabindex overrides the natural focus order",
+          "criterion": "2.4.3",
+          "level": "A",
+          "impact": "moderate",
+          "selector": "html > body > footer > a:nth-of-type(1)",
+          "html": "<a tabindex=\"1\">",
+          "evidence": [
+            "tabindex=\"1\" moves this element ahead of everything with tabindex 0",
+            "it sits at DOM position 7"
+          ],
+          "fixHint": "Remove the positive tabindex and put the element in the right place in the DOM. Focus order should follow reading order, not a number.",
+          "screenshot": "evidence/keyboard-focus-76b7882afbfb.png"
+        },
+        {
+          "id": "4f489f9a896e",
+          "auditorId": "keyboard-focus",
+          "ruleId": "focus-order-mismatch",
+          "title": "Tab order does not follow the visual order",
+          "criterion": "2.4.3",
+          "level": "A",
+          "impact": "moderate",
+          "selector": "html > body > header > a:nth-of-type(1)",
+          "html": "<a>",
+          "evidence": [
+            "Tab reaches <a> (DOM position 0) after <a> (DOM position 6)",
+            "a keyboard user is taken backwards up the page"
+          ],
+          "fixHint": "Reorder the DOM, or use a positive tabindex only if the layout cannot be fixed. Reading order should match focus order.",
+          "screenshot": "evidence/keyboard-focus-4f489f9a896e.png"
+        },
+        {
+          "id": "7426f6168dbd",
+          "auditorId": "keyboard-focus",
+          "ruleId": "focus-not-visible",
+          "title": "Focused element shows no visible focus indicator",
+          "criterion": "2.4.7",
+          "level": "AA",
+          "impact": "serious",
+          "selector": "html > body > header > form > button",
+          "html": "<button>",
+          "evidence": [
+            "outline, box-shadow, border, background and text-decoration are identical focused and unfocused",
+            "a keyboard user cannot tell where they are on the page"
+          ],
+          "fixHint": "Add a :focus-visible style with a clear outline (2px solid, offset 2px) on every interactive element. Do not remove outlines without replacing them.",
+          "screenshot": "evidence/keyboard-focus-7426f6168dbd.png"
+        },
+        {
+          "id": "b9df16996e93",
+          "auditorId": "keyboard-focus",
+          "ruleId": "focus-not-visible",
+          "title": "Focused element shows no visible focus indicator",
+          "criterion": "2.4.7",
+          "level": "AA",
+          "impact": "serious",
+          "selector": "html > body > header > a:nth-of-type(2)",
+          "html": "<a>",
+          "evidence": [
+            "outline, box-shadow, border, background and text-decoration are identical focused and unfocused",
+            "a keyboard user cannot tell where they are on the page"
+          ],
+          "fixHint": "Add a :focus-visible style with a clear outline (2px solid, offset 2px) on every interactive element. Do not remove outlines without replacing them.",
+          "screenshot": "evidence/keyboard-focus-b9df16996e93.png"
+        },
+        {
+          "id": "281e14a580f9",
+          "auditorId": "link-names",
+          "ruleId": "control-empty-name",
+          "title": "Link has no accessible name",
+          "criterion": "4.1.2",
+          "level": "A",
+          "impact": "critical",
+          "selector": "html > body > header > a:nth-of-type(2)",
+          "html": "<a href=\"cart.html\">",
+          "evidence": [
+            "no text, aria-label, aria-labelledby, title or image alt to name it",
+            "assistive tech announces it as just \"a\""
+          ],
+          "fixHint": "Add an aria-label describing the destination or action, or visible text. If it is an icon, the label is what the icon means, not what it looks like.",
+          "screenshot": "evidence/link-names-281e14a580f9.png"
+        },
+        {
+          "id": "a56496692fb5",
+          "auditorId": "link-names",
+          "ruleId": "link-ambiguous-text",
+          "title": "\"read more\" links to 2 different pages",
+          "criterion": "2.4.4",
+          "level": "A",
+          "impact": "moderate",
+          "selector": "html > body > main > ul > li:nth-of-type(1) > a",
+          "html": "<a>read more</a>",
+          "evidence": [
+            "2 distinct destinations share the link text \"read more\"",
+            "destination: product.html",
+            "destination: product-coat.html"
+          ],
+          "fixHint": "Make the link text name its destination (\"Read the returns policy\"), or add aria-label text that distinguishes them. Screen reader users navigate by link list, out of context.",
+          "screenshot": "evidence/link-names-a56496692fb5.png"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "url": "file:///downloads/accesspatch/fixtures/broken-store/product-coat.html",
+      "title": "Wool coat - Northwind Outfitters",
+      "sourcePath": "/downloads/accesspatch/fixtures/broken-store/product-coat.html",
+      "fullScreenshot": "evidence/page-2-product-coat.html.png",
+      "snapshot": {
+        "url": "file:///downloads/accesspatch/fixtures/broken-store/product-coat.html",
+        "title": "Wool coat - Northwind Outfitters",
+        "lang": null,
+        "headings": [
+          {
+            "level": 1,
+            "text": "Wool coat"
+          }
+        ],
+        "focusables": [
+          {
+            "selector": "html > body > header > a",
+            "tag": "a",
+            "role": "a",
+            "name": "Northwind Outfitters",
+            "nameSource": "text",
+            "tabIndex": 0,
+            "domOrder": 1,
+            "href": "index.html",
+            "rect": {
+              "x": 16,
+              "y": 16,
+              "width": 188,
+              "height": 19
+            }
+          },
+          {
+            "selector": "html > body > main > form > input",
+            "tag": "input",
+            "role": "input",
+            "name": "",
+            "nameSource": "none",
+            "tabIndex": 0,
+            "domOrder": 2,
+            "href": "",
+            "rect": {
+              "x": 24,
+              "y": 500,
+              "width": 217,
+              "height": 31
+            }
+          },
+          {
+            "selector": "html > body > main > form > button",
+            "tag": "button",
+            "role": "button",
+            "name": "Add to cart",
+            "nameSource": "text",
+            "tabIndex": 0,
+            "domOrder": 3,
+            "href": "",
+            "rect": {
+              "x": 246,
+              "y": 500,
+              "width": 95,
+              "height": 31
+            }
+          }
+        ],
+        "texts": [
+          {
+            "selector": "html > body",
+            "text": "Northwind Outfitters Wool coat Rs 2,400 Brushed cotton, relaxed fit. Made in India. Add to cart Free returns within 30 d",
+            "color": "rgb(22, 24, 29)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 16,
+            "fontWeight": 400,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 599
+            }
+          },
+          {
+            "selector": "html > body > header",
+            "text": "Northwind Outfitters",
+            "color": "rgb(22, 24, 29)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 16,
+            "fontWeight": 400,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 52
+            }
+          },
+          {
+            "selector": "html > body > header > a",
+            "text": "Northwind Outfitters",
+            "color": "rgb(22, 24, 29)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 16,
+            "fontWeight": 700,
+            "rect": {
+              "x": 16,
+              "y": 16,
+              "width": 188,
+              "height": 19
+            }
+          },
+          {
+            "selector": "html > body > main",
+            "text": "Wool coat Rs 2,400 Brushed cotton, relaxed fit. Made in India. Add to cart Free returns within 30 days.",
+            "color": "rgb(22, 24, 29)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 16,
+            "fontWeight": 400,
+            "rect": {
+              "x": 0,
+              "y": 52,
+              "width": 760,
+              "height": 547
+            }
+          },
+          {
+            "selector": "html > body > main > h1",
+            "text": "Wool coat",
+            "color": "rgb(22, 24, 29)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 32,
+            "fontWeight": 700,
+            "rect": {
+              "x": 24,
+              "y": 97,
+              "width": 712,
+              "height": 38
+            }
+          },
+          {
+            "selector": "html > body > main > p:nth-of-type(1)",
+            "text": "Rs 2,400",
+            "color": "rgb(22, 24, 29)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 20,
+            "fontWeight": 600,
+            "rect": {
+              "x": 24,
+              "y": 421,
+              "width": 712,
+              "height": 24
+            }
+          },
+          {
+            "selector": "html > body > main > p:nth-of-type(2)",
+            "text": "Brushed cotton, relaxed fit. Made in India.",
+            "color": "rgb(22, 24, 29)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 16,
+            "fontWeight": 400,
+            "rect": {
+              "x": 24,
+              "y": 465,
+              "width": 712,
+              "height": 19
+            }
+          },
+          {
+            "selector": "html > body > main > form",
+            "text": "Add to cart",
+            "color": "rgb(22, 24, 29)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 16,
+            "fontWeight": 400,
+            "rect": {
+              "x": 24,
+              "y": 500,
+              "width": 712,
+              "height": 31
+            }
+          },
+          {
+            "selector": "html > body > main > form > button",
+            "text": "Add to cart",
+            "color": "rgb(0, 0, 0)",
+            "backgroundColor": "rgb(242, 242, 242)",
+            "overImage": false,
+            "fontSizePx": 15,
+            "fontWeight": 400,
+            "rect": {
+              "x": 246,
+              "y": 500,
+              "width": 95,
+              "height": 31
+            }
+          },
+          {
+            "selector": "html > body > main > p:nth-of-type(3)",
+            "text": "Free returns within 30 days.",
+            "color": "rgb(153, 153, 153)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 14,
+            "fontWeight": 400,
+            "rect": {
+              "x": 24,
+              "y": 545,
+              "width": 712,
+              "height": 16
+            }
+          }
+        ],
+        "controls": [
+          {
+            "selector": "html > body > main > form > input",
+            "tag": "input",
+            "type": "number",
+            "name": "",
+            "nameSource": "none",
+            "required": false,
+            "rect": {
+              "x": 24,
+              "y": 500,
+              "width": 217,
+              "height": 31
+            }
+          }
+        ],
+        "images": [
+          {
+            "selector": "html > body > main > img",
+            "src": "images/coat.png",
+            "alt": null,
+            "ariaHidden": false,
+            "role": "img",
+            "rect": {
+              "x": 24,
+              "y": 157,
+              "width": 240,
+              "height": 240
+            }
+          }
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        }
+      },
+      "findings": [
+        {
+          "id": "a839b3276d6f",
+          "auditorId": "axe",
+          "ruleId": "axe:color-contrast",
+          "title": "Elements must meet minimum color contrast ratio thresholds",
+          "criterion": "1.4.3",
+          "level": "AA",
+          "impact": "serious",
+          "selector": "html > body > main > p:nth-of-type(3)",
+          "html": "<p class=\"price-note\">Free returns within 30 days.</p>",
+          "evidence": [
+            "axe rule \"color-contrast\" (serious)",
+            "Element has insufficient color contrast of 2.84 (foreground color: #999999, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          ],
+          "fixHint": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "screenshot": "evidence/axe-a839b3276d6f.png"
+        },
+        {
+          "id": "5ac66024f236",
+          "auditorId": "axe",
+          "ruleId": "axe:html-has-lang",
+          "title": "<html> element must have a lang attribute",
+          "criterion": "3.1.1",
+          "level": "A",
+          "impact": "serious",
+          "selector": "html",
+          "html": "<html>",
+          "evidence": [
+            "axe rule \"html-has-lang\" (serious)",
+            "The <html> element does not have a lang attribute"
+          ],
+          "fixHint": "Ensure every HTML document has a lang attribute",
+          "screenshot": "evidence/axe-5ac66024f236.png"
+        },
+        {
+          "id": "fe24054cbf06",
+          "auditorId": "axe",
+          "ruleId": "axe:image-alt",
+          "title": "Images must have alternative text",
+          "criterion": "1.1.1",
+          "level": "A",
+          "impact": "critical",
+          "selector": "html > body > main > img",
+          "html": "<img class=\"product\" src=\"images/coat.png\" width=\"240\" height=\"240\">",
+          "evidence": [
+            "axe rule \"image-alt\" (critical)",
+            "Element does not have an alt attribute",
+            "aria-label attribute does not exist or is empty",
+            "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty",
+            "Element has no title attribute"
+          ],
+          "fixHint": "Ensure <img> elements have alternative text or a role of none or presentation",
+          "screenshot": "evidence/axe-fe24054cbf06.png"
+        },
+        {
+          "id": "8350b6b2f089",
+          "auditorId": "axe",
+          "ruleId": "axe:label",
+          "title": "Form elements must have labels",
+          "criterion": "4.1.2",
+          "level": "A",
+          "impact": "critical",
+          "selector": "html > body > main > form > input",
+          "html": "<input type=\"number\" name=\"quantity\" min=\"1\" value=\"1\">",
+          "evidence": [
+            "axe rule \"label\" (critical)",
+            "Element does not have an implicit (wrapped) <label>",
+            "Element does not have an explicit <label>",
+            "aria-label attribute does not exist or is empty",
+            "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+          ],
+          "fixHint": "Ensure every form element has a label",
+          "screenshot": "evidence/axe-8350b6b2f089.png"
+        },
+        {
+          "id": "edcd3b76f818",
+          "auditorId": "color-contrast",
+          "ruleId": "contrast-below-minimum",
+          "title": "Text contrast is below the WCAG 2.2 AA minimum",
+          "criterion": "1.4.3",
+          "level": "AA",
+          "impact": "serious",
+          "selector": "html > body > main > p:nth-of-type(3)",
+          "html": "\"Free returns within 30 days.\"",
+          "evidence": [
+            "measured contrast 2.85:1, required 4.5:1",
+            "text colour rgb(153, 153, 153) on background rgb(255, 255, 255)",
+            "font 14px at weight 400"
+          ],
+          "fixHint": "Darken the text colour or lighten the surface it sits on until the measured ratio clears the threshold. Change the design token, not this one element, or the same failure returns on the next page.",
+          "screenshot": "evidence/color-contrast-edcd3b76f818.png"
+        },
+        {
+          "id": "a50a55cc5de4",
+          "auditorId": "form-labels",
+          "ruleId": "control-no-name",
+          "title": "Form control has no accessible name",
+          "criterion": "4.1.2",
+          "level": "A",
+          "impact": "critical",
+          "selector": "html > body > main > form > input",
+          "html": "<input type=\"number\">",
+          "evidence": [
+            "no label element, aria-label, aria-labelledby or title",
+            "assistive tech announces this as an unlabelled field"
+          ],
+          "fixHint": "Give it a real <label for> (preferred) or an aria-label. Say what the field is for.",
+          "screenshot": "evidence/form-labels-a50a55cc5de4.png"
+        },
+        {
+          "id": "c9f0f32518d1",
+          "auditorId": "image-alt",
+          "ruleId": "img-missing-alt",
+          "title": "Image has no alt attribute",
+          "criterion": "1.1.1",
+          "level": "A",
+          "impact": "critical",
+          "selector": "html > body > main > img",
+          "html": "<img src=\"images/coat.png\">",
+          "evidence": [
+            "no alt attribute at all",
+            "a screen reader falls back to announcing the file name",
+            "source: images/coat.png"
+          ],
+          "fixHint": "Add alt text that says what the image shows in this context. If the image is purely decorative, use alt=\"\" so assistive tech skips it.",
+          "screenshot": "evidence/image-alt-c9f0f32518d1.png"
+        },
+        {
+          "id": "b3313529188e",
+          "auditorId": "keyboard-focus",
+          "ruleId": "focus-not-visible",
+          "title": "Focused element shows no visible focus indicator",
+          "criterion": "2.4.7",
+          "level": "AA",
+          "impact": "serious",
+          "selector": "html > body > main > form > button",
+          "html": "<button>",
+          "evidence": [
+            "outline, box-shadow, border, background and text-decoration are identical focused and unfocused",
+            "a keyboard user cannot tell where they are on the page"
+          ],
+          "fixHint": "Add a :focus-visible style with a clear outline (2px solid, offset 2px) on every interactive element. Do not remove outlines without replacing them.",
+          "screenshot": "evidence/keyboard-focus-b3313529188e.png"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "url": "file:///downloads/accesspatch/fixtures/broken-store/product.html",
+      "title": "Flannel shirt - Northwind Outfitters",
+      "sourcePath": "/downloads/accesspatch/fixtures/broken-store/product.html",
+      "fullScreenshot": "evidence/page-3-product.html.png",
+      "snapshot": {
+        "url": "file:///downloads/accesspatch/fixtures/broken-store/product.html",
+        "title": "Flannel shirt - Northwind Outfitters",
+        "lang": null,
+        "headings": [
+          {
+            "level": 1,
+            "text": "Flannel shirt"
+          }
+        ],
+        "focusables": [
+          {
+            "selector": "html > body > header > a",
+            "tag": "a",
+            "role": "a",
+            "name": "Northwind Outfitters",
+            "nameSource": "text",
+            "tabIndex": 0,
+            "domOrder": 1,
+            "href": "index.html",
+            "rect": {
+              "x": 16,
+              "y": 16,
+              "width": 188,
+              "height": 19
+            }
+          },
+          {
+            "selector": "html > body > main > form > input",
+            "tag": "input",
+            "role": "input",
+            "name": "",
+            "nameSource": "none",
+            "tabIndex": 0,
+            "domOrder": 2,
+            "href": "",
+            "rect": {
+              "x": 24,
+              "y": 500,
+              "width": 217,
+              "height": 31
+            }
+          },
+          {
+            "selector": "html > body > main > form > button",
+            "tag": "button",
+            "role": "button",
+            "name": "Add to cart",
+            "nameSource": "text",
+            "tabIndex": 0,
+            "domOrder": 3,
+            "href": "",
+            "rect": {
+              "x": 246,
+              "y": 500,
+              "width": 95,
+              "height": 31
+            }
+          }
+        ],
+        "texts": [
+          {
+            "selector": "html > body",
+            "text": "Northwind Outfitters Flannel shirt Rs 2,400 Brushed cotton, relaxed fit. Made in India. Add to cart Free returns within ",
+            "color": "rgb(22, 24, 29)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 16,
+            "fontWeight": 400,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 599
+            }
+          },
+          {
+            "selector": "html > body > header",
+            "text": "Northwind Outfitters",
+            "color": "rgb(22, 24, 29)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 16,
+            "fontWeight": 400,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 1280,
+              "height": 52
+            }
+          },
+          {
+            "selector": "html > body > header > a",
+            "text": "Northwind Outfitters",
+            "color": "rgb(22, 24, 29)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 16,
+            "fontWeight": 700,
+            "rect": {
+              "x": 16,
+              "y": 16,
+              "width": 188,
+              "height": 19
+            }
+          },
+          {
+            "selector": "html > body > main",
+            "text": "Flannel shirt Rs 2,400 Brushed cotton, relaxed fit. Made in India. Add to cart Free returns within 30 days.",
+            "color": "rgb(22, 24, 29)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 16,
+            "fontWeight": 400,
+            "rect": {
+              "x": 0,
+              "y": 52,
+              "width": 760,
+              "height": 547
+            }
+          },
+          {
+            "selector": "html > body > main > h1",
+            "text": "Flannel shirt",
+            "color": "rgb(22, 24, 29)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 32,
+            "fontWeight": 700,
+            "rect": {
+              "x": 24,
+              "y": 97,
+              "width": 712,
+              "height": 38
+            }
+          },
+          {
+            "selector": "html > body > main > p:nth-of-type(1)",
+            "text": "Rs 2,400",
+            "color": "rgb(22, 24, 29)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 20,
+            "fontWeight": 600,
+            "rect": {
+              "x": 24,
+              "y": 421,
+              "width": 712,
+              "height": 24
+            }
+          },
+          {
+            "selector": "html > body > main > p:nth-of-type(2)",
+            "text": "Brushed cotton, relaxed fit. Made in India.",
+            "color": "rgb(22, 24, 29)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 16,
+            "fontWeight": 400,
+            "rect": {
+              "x": 24,
+              "y": 465,
+              "width": 712,
+              "height": 19
+            }
+          },
+          {
+            "selector": "html > body > main > form",
+            "text": "Add to cart",
+            "color": "rgb(22, 24, 29)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 16,
+            "fontWeight": 400,
+            "rect": {
+              "x": 24,
+              "y": 500,
+              "width": 712,
+              "height": 31
+            }
+          },
+          {
+            "selector": "html > body > main > form > button",
+            "text": "Add to cart",
+            "color": "rgb(0, 0, 0)",
+            "backgroundColor": "rgb(242, 242, 242)",
+            "overImage": false,
+            "fontSizePx": 15,
+            "fontWeight": 400,
+            "rect": {
+              "x": 246,
+              "y": 500,
+              "width": 95,
+              "height": 31
+            }
+          },
+          {
+            "selector": "html > body > main > p:nth-of-type(3)",
+            "text": "Free returns within 30 days.",
+            "color": "rgb(153, 153, 153)",
+            "backgroundColor": "rgb(255, 255, 255)",
+            "overImage": false,
+            "fontSizePx": 14,
+            "fontWeight": 400,
+            "rect": {
+              "x": 24,
+              "y": 545,
+              "width": 712,
+              "height": 16
+            }
+          }
+        ],
+        "controls": [
+          {
+            "selector": "html > body > main > form > input",
+            "tag": "input",
+            "type": "number",
+            "name": "",
+            "nameSource": "none",
+            "required": false,
+            "rect": {
+              "x": 24,
+              "y": 500,
+              "width": 217,
+              "height": 31
+            }
+          }
+        ],
+        "images": [
+          {
+            "selector": "html > body > main > img",
+            "src": "images/shirt.png",
+            "alt": null,
+            "ariaHidden": false,
+            "role": "img",
+            "rect": {
+              "x": 24,
+              "y": 157,
+              "width": 240,
+              "height": 240
+            }
+          }
+        ],
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        }
+      },
+      "findings": [
+        {
+          "id": "a839b3276d6f",
+          "auditorId": "axe",
+          "ruleId": "axe:color-contrast",
+          "title": "Elements must meet minimum color contrast ratio thresholds",
+          "criterion": "1.4.3",
+          "level": "AA",
+          "impact": "serious",
+          "selector": "html > body > main > p:nth-of-type(3)",
+          "html": "<p class=\"price-note\">Free returns within 30 days.</p>",
+          "evidence": [
+            "axe rule \"color-contrast\" (serious)",
+            "Element has insufficient color contrast of 2.84 (foreground color: #999999, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          ],
+          "fixHint": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+          "screenshot": "evidence/axe-a839b3276d6f.png"
+        },
+        {
+          "id": "5ac66024f236",
+          "auditorId": "axe",
+          "ruleId": "axe:html-has-lang",
+          "title": "<html> element must have a lang attribute",
+          "criterion": "3.1.1",
+          "level": "A",
+          "impact": "serious",
+          "selector": "html",
+          "html": "<html>",
+          "evidence": [
+            "axe rule \"html-has-lang\" (serious)",
+            "The <html> element does not have a lang attribute"
+          ],
+          "fixHint": "Ensure every HTML document has a lang attribute",
+          "screenshot": "evidence/axe-5ac66024f236.png"
+        },
+        {
+          "id": "fe24054cbf06",
+          "auditorId": "axe",
+          "ruleId": "axe:image-alt",
+          "title": "Images must have alternative text",
+          "criterion": "1.1.1",
+          "level": "A",
+          "impact": "critical",
+          "selector": "html > body > main > img",
+          "html": "<img class=\"product\" src=\"images/shirt.png\" width=\"240\" height=\"240\">",
+          "evidence": [
+            "axe rule \"image-alt\" (critical)",
+            "Element does not have an alt attribute",
+            "aria-label attribute does not exist or is empty",
+            "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty",
+            "Element has no title attribute"
+          ],
+          "fixHint": "Ensure <img> elements have alternative text or a role of none or presentation",
+          "screenshot": "evidence/axe-fe24054cbf06.png"
+        },
+        {
+          "id": "8350b6b2f089",
+          "auditorId": "axe",
+          "ruleId": "axe:label",
+          "title": "Form elements must have labels",
+          "criterion": "4.1.2",
+          "level": "A",
+          "impact": "critical",
+          "selector": "html > body > main > form > input",
+          "html": "<input type=\"number\" name=\"quantity\" min=\"1\" value=\"1\">",
+          "evidence": [
+            "axe rule \"label\" (critical)",
+            "Element does not have an implicit (wrapped) <label>",
+            "Element does not have an explicit <label>",
+            "aria-label attribute does not exist or is empty",
+            "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+          ],
+          "fixHint": "Ensure every form element has a label",
+          "screenshot": "evidence/axe-8350b6b2f089.png"
+        },
+        {
+          "id": "edcd3b76f818",
+          "auditorId": "color-contrast",
+          "ruleId": "contrast-below-minimum",
+          "title": "Text contrast is below the WCAG 2.2 AA minimum",
+          "criterion": "1.4.3",
+          "level": "AA",
+          "impact": "serious",
+          "selector": "html > body > main > p:nth-of-type(3)",
+          "html": "\"Free returns within 30 days.\"",
+          "evidence": [
+            "measured contrast 2.85:1, required 4.5:1",
+            "text colour rgb(153, 153, 153) on background rgb(255, 255, 255)",
+            "font 14px at weight 400"
+          ],
+          "fixHint": "Darken the text colour or lighten the surface it sits on until the measured ratio clears the threshold. Change the design token, not this one element, or the same failure returns on the next page.",
+          "screenshot": "evidence/color-contrast-edcd3b76f818.png"
+        },
+        {
+          "id": "a50a55cc5de4",
+          "auditorId": "form-labels",
+          "ruleId": "control-no-name",
+          "title": "Form control has no accessible name",
+          "criterion": "4.1.2",
+          "level": "A",
+          "impact": "critical",
+          "selector": "html > body > main > form > input",
+          "html": "<input type=\"number\">",
+          "evidence": [
+            "no label element, aria-label, aria-labelledby or title",
+            "assistive tech announces this as an unlabelled field"
+          ],
+          "fixHint": "Give it a real <label for> (preferred) or an aria-label. Say what the field is for.",
+          "screenshot": "evidence/form-labels-a50a55cc5de4.png"
+        },
+        {
+          "id": "c9f0f32518d1",
+          "auditorId": "image-alt",
+          "ruleId": "img-missing-alt",
+          "title": "Image has no alt attribute",
+          "criterion": "1.1.1",
+          "level": "A",
+          "impact": "critical",
+          "selector": "html > body > main > img",
+          "html": "<img src=\"images/shirt.png\">",
+          "evidence": [
+            "no alt attribute at all",
+            "a screen reader falls back to announcing the file name",
+            "source: images/shirt.png"
+          ],
+          "fixHint": "Add alt text that says what the image shows in this context. If the image is purely decorative, use alt=\"\" so assistive tech skips it.",
+          "screenshot": "evidence/image-alt-c9f0f32518d1.png"
+        },
+        {
+          "id": "b3313529188e",
+          "auditorId": "keyboard-focus",
+          "ruleId": "focus-not-visible",
+          "title": "Focused element shows no visible focus indicator",
+          "criterion": "2.4.7",
+          "level": "AA",
+          "impact": "serious",
+          "selector": "html > body > main > form > button",
+          "html": "<button>",
+          "evidence": [
+            "outline, box-shadow, border, background and text-decoration are identical focused and unfocused",
+            "a keyboard user cannot tell where they are on the page"
+          ],
+          "fixHint": "Add a :focus-visible style with a clear outline (2px solid, offset 2px) on every interactive element. Do not remove outlines without replacing them.",
+          "screenshot": "evidence/keyboard-focus-b3313529188e.png"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "2997097492ab",
+      "auditorId": "axe",
+      "ruleId": "axe:color-contrast",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "criterion": "1.4.3",
+      "level": "AA",
+      "impact": "serious",
+      "selector": "html > body > main > p",
+      "html": "<p class=\"price-note\">Prices include GST.</p>",
+      "evidence": [
+        "axe rule \"color-contrast\" (serious)",
+        "Element has insufficient color contrast of 2.84 (foreground color: #999999, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "fixHint": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "screenshot": "evidence/axe-2997097492ab.png"
+    },
+    {
+      "id": "5ac66024f236",
+      "auditorId": "axe",
+      "ruleId": "axe:html-has-lang",
+      "title": "<html> element must have a lang attribute",
+      "criterion": "3.1.1",
+      "level": "A",
+      "impact": "serious",
+      "selector": "html",
+      "html": "<html>",
+      "evidence": [
+        "axe rule \"html-has-lang\" (serious)",
+        "The <html> element does not have a lang attribute"
+      ],
+      "fixHint": "Ensure every HTML document has a lang attribute",
+      "screenshot": "evidence/axe-5ac66024f236.png"
+    },
+    {
+      "id": "0254ca89ddd5",
+      "auditorId": "axe",
+      "ruleId": "axe:image-alt",
+      "title": "Images must have alternative text",
+      "criterion": "1.1.1",
+      "level": "A",
+      "impact": "critical",
+      "selector": "html > body > main > img",
+      "html": "<img class=\"hero\" src=\"images/hero.png\" width=\"600\" height=\"200\">",
+      "evidence": [
+        "axe rule \"image-alt\" (critical)",
+        "Element does not have an alt attribute",
+        "aria-label attribute does not exist or is empty",
+        "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty",
+        "Element has no title attribute"
+      ],
+      "fixHint": "Ensure <img> elements have alternative text or a role of none or presentation",
+      "screenshot": "evidence/axe-0254ca89ddd5.png"
+    },
+    {
+      "id": "c82ee9f496a9",
+      "auditorId": "axe",
+      "ruleId": "axe:link-name",
+      "title": "Links must have discernible text",
+      "criterion": "2.4.4",
+      "level": "A",
+      "impact": "serious",
+      "selector": "html > body > header > a:nth-of-type(2)",
+      "html": "<a class=\"cart\" href=\"cart.html\"><img src=\"images/cart.png\" alt=\"\"></a>",
+      "evidence": [
+        "axe rule \"link-name\" (serious)",
+        "Fix all of the following:",
+        "Element is in tab order and does not have accessible text",
+        "Element does not have text that is visible to screen readers",
+        "aria-label attribute does not exist or is empty"
+      ],
+      "fixHint": "Ensure links have discernible text",
+      "screenshot": "evidence/axe-c82ee9f496a9.png"
+    },
+    {
+      "id": "297e626aa9ee",
+      "auditorId": "color-contrast",
+      "ruleId": "contrast-below-minimum",
+      "title": "Text contrast is below the WCAG 2.2 AA minimum",
+      "criterion": "1.4.3",
+      "level": "AA",
+      "impact": "serious",
+      "selector": "html > body > main > p",
+      "html": "\"Prices include GST.\"",
+      "evidence": [
+        "measured contrast 2.85:1, required 4.5:1",
+        "text colour rgb(153, 153, 153) on background rgb(255, 255, 255)",
+        "font 14px at weight 400"
+      ],
+      "fixHint": "Darken the text colour or lighten the surface it sits on until the measured ratio clears the threshold. Change the design token, not this one element, or the same failure returns on the next page.",
+      "screenshot": "evidence/color-contrast-297e626aa9ee.png"
+    },
+    {
+      "id": "7592ad6803cf",
+      "auditorId": "form-labels",
+      "ruleId": "control-placeholder-only",
+      "title": "Form control is labelled by its placeholder only",
+      "criterion": "3.3.2",
+      "level": "A",
+      "impact": "serious",
+      "selector": "html > body > header > form > input",
+      "html": "<input type=\"search\">",
+      "evidence": [
+        "only name available is the placeholder \"Search products\"",
+        "the label vanishes once the shopper starts typing"
+      ],
+      "fixHint": "Add a visible <label>. Keep the placeholder as a hint, not as the label.",
+      "screenshot": "evidence/form-labels-7592ad6803cf.png"
+    },
+    {
+      "id": "c9f0f32518d1",
+      "auditorId": "image-alt",
+      "ruleId": "img-missing-alt",
+      "title": "Image has no alt attribute",
+      "criterion": "1.1.1",
+      "level": "A",
+      "impact": "critical",
+      "selector": "html > body > main > img",
+      "html": "<img src=\"images/hero.png\">",
+      "evidence": [
+        "no alt attribute at all",
+        "a screen reader falls back to announcing the file name",
+        "source: images/hero.png"
+      ],
+      "fixHint": "Add alt text that says what the image shows in this context. If the image is purely decorative, use alt=\"\" so assistive tech skips it.",
+      "screenshot": "evidence/image-alt-c9f0f32518d1.png"
+    },
+    {
+      "id": "8f402ebcae18",
+      "auditorId": "image-alt",
+      "ruleId": "img-alt-is-filename",
+      "title": "Alt text is a file name, not a description",
+      "criterion": "1.1.1",
+      "level": "A",
+      "impact": "moderate",
+      "selector": "html > body > main > ul > li:nth-of-type(1) > img",
+      "html": "<img src=\"images/shirt.png\" alt=\"shirt.png\">",
+      "evidence": [
+        "alt=\"shirt.png\" reads as a file name",
+        "source: images/shirt.png"
+      ],
+      "fixHint": "Replace the alt text with what the image shows and why it matters here.",
+      "screenshot": "evidence/image-alt-8f402ebcae18.png"
+    },
+    {
+      "id": "240ed1b76078",
+      "auditorId": "image-alt",
+      "ruleId": "img-alt-generic",
+      "title": "Alt text is generic",
+      "criterion": "1.1.1",
+      "level": "A",
+      "impact": "minor",
+      "selector": "html > body > main > ul > li:nth-of-type(2) > img",
+      "html": "<img src=\"images/coat.png\" alt=\"Product photo\">",
+      "evidence": [
+        "alt=\"Product photo\" tells the shopper nothing",
+        "source: images/coat.png"
+      ],
+      "fixHint": "Describe the specific product or content in the image.",
+      "screenshot": "evidence/image-alt-240ed1b76078.png"
+    },
+    {
+      "id": "76b7882afbfb",
+      "auditorId": "keyboard-focus",
+      "ruleId": "positive-tabindex",
+      "title": "Positive tabindex overrides the natural focus order",
+      "criterion": "2.4.3",
+      "level": "A",
+      "impact": "moderate",
+      "selector": "html > body > footer > a:nth-of-type(1)",
+      "html": "<a tabindex=\"1\">",
+      "evidence": [
+        "tabindex=\"1\" moves this element ahead of everything with tabindex 0",
+        "it sits at DOM position 7"
+      ],
+      "fixHint": "Remove the positive tabindex and put the element in the right place in the DOM. Focus order should follow reading order, not a number.",
+      "screenshot": "evidence/keyboard-focus-76b7882afbfb.png"
+    },
+    {
+      "id": "4f489f9a896e",
+      "auditorId": "keyboard-focus",
+      "ruleId": "focus-order-mismatch",
+      "title": "Tab order does not follow the visual order",
+      "criterion": "2.4.3",
+      "level": "A",
+      "impact": "moderate",
+      "selector": "html > body > header > a:nth-of-type(1)",
+      "html": "<a>",
+      "evidence": [
+        "Tab reaches <a> (DOM position 0) after <a> (DOM position 6)",
+        "a keyboard user is taken backwards up the page"
+      ],
+      "fixHint": "Reorder the DOM, or use a positive tabindex only if the layout cannot be fixed. Reading order should match focus order.",
+      "screenshot": "evidence/keyboard-focus-4f489f9a896e.png"
+    },
+    {
+      "id": "7426f6168dbd",
+      "auditorId": "keyboard-focus",
+      "ruleId": "focus-not-visible",
+      "title": "Focused element shows no visible focus indicator",
+      "criterion": "2.4.7",
+      "level": "AA",
+      "impact": "serious",
+      "selector": "html > body > header > form > button",
+      "html": "<button>",
+      "evidence": [
+        "outline, box-shadow, border, background and text-decoration are identical focused and unfocused",
+        "a keyboard user cannot tell where they are on the page"
+      ],
+      "fixHint": "Add a :focus-visible style with a clear outline (2px solid, offset 2px) on every interactive element. Do not remove outlines without replacing them.",
+      "screenshot": "evidence/keyboard-focus-7426f6168dbd.png"
+    },
+    {
+      "id": "b9df16996e93",
+      "auditorId": "keyboard-focus",
+      "ruleId": "focus-not-visible",
+      "title": "Focused element shows no visible focus indicator",
+      "criterion": "2.4.7",
+      "level": "AA",
+      "impact": "serious",
+      "selector": "html > body > header > a:nth-of-type(2)",
+      "html": "<a>",
+      "evidence": [
+        "outline, box-shadow, border, background and text-decoration are identical focused and unfocused",
+        "a keyboard user cannot tell where they are on the page"
+      ],
+      "fixHint": "Add a :focus-visible style with a clear outline (2px solid, offset 2px) on every interactive element. Do not remove outlines without replacing them.",
+      "screenshot": "evidence/keyboard-focus-b9df16996e93.png"
+    },
+    {
+      "id": "281e14a580f9",
+      "auditorId": "link-names",
+      "ruleId": "control-empty-name",
+      "title": "Link has no accessible name",
+      "criterion": "4.1.2",
+      "level": "A",
+      "impact": "critical",
+      "selector": "html > body > header > a:nth-of-type(2)",
+      "html": "<a href=\"cart.html\">",
+      "evidence": [
+        "no text, aria-label, aria-labelledby, title or image alt to name it",
+        "assistive tech announces it as just \"a\""
+      ],
+      "fixHint": "Add an aria-label describing the destination or action, or visible text. If it is an icon, the label is what the icon means, not what it looks like.",
+      "screenshot": "evidence/link-names-281e14a580f9.png"
+    },
+    {
+      "id": "a56496692fb5",
+      "auditorId": "link-names",
+      "ruleId": "link-ambiguous-text",
+      "title": "\"read more\" links to 2 different pages",
+      "criterion": "2.4.4",
+      "level": "A",
+      "impact": "moderate",
+      "selector": "html > body > main > ul > li:nth-of-type(1) > a",
+      "html": "<a>read more</a>",
+      "evidence": [
+        "2 distinct destinations share the link text \"read more\"",
+        "destination: product.html",
+        "destination: product-coat.html"
+      ],
+      "fixHint": "Make the link text name its destination (\"Read the returns policy\"), or add aria-label text that distinguishes them. Screen reader users navigate by link list, out of context.",
+      "screenshot": "evidence/link-names-a56496692fb5.png"
+    },
+    {
+      "id": "a839b3276d6f",
+      "auditorId": "axe",
+      "ruleId": "axe:color-contrast",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "criterion": "1.4.3",
+      "level": "AA",
+      "impact": "serious",
+      "selector": "html > body > main > p:nth-of-type(3)",
+      "html": "<p class=\"price-note\">Free returns within 30 days.</p>",
+      "evidence": [
+        "axe rule \"color-contrast\" (serious)",
+        "Element has insufficient color contrast of 2.84 (foreground color: #999999, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "fixHint": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "screenshot": "evidence/axe-a839b3276d6f.png"
+    },
+    {
+      "id": "5ac66024f236",
+      "auditorId": "axe",
+      "ruleId": "axe:html-has-lang",
+      "title": "<html> element must have a lang attribute",
+      "criterion": "3.1.1",
+      "level": "A",
+      "impact": "serious",
+      "selector": "html",
+      "html": "<html>",
+      "evidence": [
+        "axe rule \"html-has-lang\" (serious)",
+        "The <html> element does not have a lang attribute"
+      ],
+      "fixHint": "Ensure every HTML document has a lang attribute",
+      "screenshot": "evidence/axe-5ac66024f236.png"
+    },
+    {
+      "id": "fe24054cbf06",
+      "auditorId": "axe",
+      "ruleId": "axe:image-alt",
+      "title": "Images must have alternative text",
+      "criterion": "1.1.1",
+      "level": "A",
+      "impact": "critical",
+      "selector": "html > body > main > img",
+      "html": "<img class=\"product\" src=\"images/coat.png\" width=\"240\" height=\"240\">",
+      "evidence": [
+        "axe rule \"image-alt\" (critical)",
+        "Element does not have an alt attribute",
+        "aria-label attribute does not exist or is empty",
+        "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty",
+        "Element has no title attribute"
+      ],
+      "fixHint": "Ensure <img> elements have alternative text or a role of none or presentation",
+      "screenshot": "evidence/axe-fe24054cbf06.png"
+    },
+    {
+      "id": "8350b6b2f089",
+      "auditorId": "axe",
+      "ruleId": "axe:label",
+      "title": "Form elements must have labels",
+      "criterion": "4.1.2",
+      "level": "A",
+      "impact": "critical",
+      "selector": "html > body > main > form > input",
+      "html": "<input type=\"number\" name=\"quantity\" min=\"1\" value=\"1\">",
+      "evidence": [
+        "axe rule \"label\" (critical)",
+        "Element does not have an implicit (wrapped) <label>",
+        "Element does not have an explicit <label>",
+        "aria-label attribute does not exist or is empty",
+        "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+      ],
+      "fixHint": "Ensure every form element has a label",
+      "screenshot": "evidence/axe-8350b6b2f089.png"
+    },
+    {
+      "id": "edcd3b76f818",
+      "auditorId": "color-contrast",
+      "ruleId": "contrast-below-minimum",
+      "title": "Text contrast is below the WCAG 2.2 AA minimum",
+      "criterion": "1.4.3",
+      "level": "AA",
+      "impact": "serious",
+      "selector": "html > body > main > p:nth-of-type(3)",
+      "html": "\"Free returns within 30 days.\"",
+      "evidence": [
+        "measured contrast 2.85:1, required 4.5:1",
+        "text colour rgb(153, 153, 153) on background rgb(255, 255, 255)",
+        "font 14px at weight 400"
+      ],
+      "fixHint": "Darken the text colour or lighten the surface it sits on until the measured ratio clears the threshold. Change the design token, not this one element, or the same failure returns on the next page.",
+      "screenshot": "evidence/color-contrast-edcd3b76f818.png"
+    },
+    {
+      "id": "a50a55cc5de4",
+      "auditorId": "form-labels",
+      "ruleId": "control-no-name",
+      "title": "Form control has no accessible name",
+      "criterion": "4.1.2",
+      "level": "A",
+      "impact": "critical",
+      "selector": "html > body > main > form > input",
+      "html": "<input type=\"number\">",
+      "evidence": [
+        "no label element, aria-label, aria-labelledby or title",
+        "assistive tech announces this as an unlabelled field"
+      ],
+      "fixHint": "Give it a real <label for> (preferred) or an aria-label. Say what the field is for.",
+      "screenshot": "evidence/form-labels-a50a55cc5de4.png"
+    },
+    {
+      "id": "c9f0f32518d1",
+      "auditorId": "image-alt",
+      "ruleId": "img-missing-alt",
+      "title": "Image has no alt attribute",
+      "criterion": "1.1.1",
+      "level": "A",
+      "impact": "critical",
+      "selector": "html > body > main > img",
+      "html": "<img src=\"images/coat.png\">",
+      "evidence": [
+        "no alt attribute at all",
+        "a screen reader falls back to announcing the file name",
+        "source: images/coat.png"
+      ],
+      "fixHint": "Add alt text that says what the image shows in this context. If the image is purely decorative, use alt=\"\" so assistive tech skips it.",
+      "screenshot": "evidence/image-alt-c9f0f32518d1.png"
+    },
+    {
+      "id": "b3313529188e",
+      "auditorId": "keyboard-focus",
+      "ruleId": "focus-not-visible",
+      "title": "Focused element shows no visible focus indicator",
+      "criterion": "2.4.7",
+      "level": "AA",
+      "impact": "serious",
+      "selector": "html > body > main > form > button",
+      "html": "<button>",
+      "evidence": [
+        "outline, box-shadow, border, background and text-decoration are identical focused and unfocused",
+        "a keyboard user cannot tell where they are on the page"
+      ],
+      "fixHint": "Add a :focus-visible style with a clear outline (2px solid, offset 2px) on every interactive element. Do not remove outlines without replacing them.",
+      "screenshot": "evidence/keyboard-focus-b3313529188e.png"
+    },
+    {
+      "id": "a839b3276d6f",
+      "auditorId": "axe",
+      "ruleId": "axe:color-contrast",
+      "title": "Elements must meet minimum color contrast ratio thresholds",
+      "criterion": "1.4.3",
+      "level": "AA",
+      "impact": "serious",
+      "selector": "html > body > main > p:nth-of-type(3)",
+      "html": "<p class=\"price-note\">Free returns within 30 days.</p>",
+      "evidence": [
+        "axe rule \"color-contrast\" (serious)",
+        "Element has insufficient color contrast of 2.84 (foreground color: #999999, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+      ],
+      "fixHint": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "screenshot": "evidence/axe-a839b3276d6f.png"
+    },
+    {
+      "id": "5ac66024f236",
+      "auditorId": "axe",
+      "ruleId": "axe:html-has-lang",
+      "title": "<html> element must have a lang attribute",
+      "criterion": "3.1.1",
+      "level": "A",
+      "impact": "serious",
+      "selector": "html",
+      "html": "<html>",
+      "evidence": [
+        "axe rule \"html-has-lang\" (serious)",
+        "The <html> element does not have a lang attribute"
+      ],
+      "fixHint": "Ensure every HTML document has a lang attribute",
+      "screenshot": "evidence/axe-5ac66024f236.png"
+    },
+    {
+      "id": "fe24054cbf06",
+      "auditorId": "axe",
+      "ruleId": "axe:image-alt",
+      "title": "Images must have alternative text",
+      "criterion": "1.1.1",
+      "level": "A",
+      "impact": "critical",
+      "selector": "html > body > main > img",
+      "html": "<img class=\"product\" src=\"images/shirt.png\" width=\"240\" height=\"240\">",
+      "evidence": [
+        "axe rule \"image-alt\" (critical)",
+        "Element does not have an alt attribute",
+        "aria-label attribute does not exist or is empty",
+        "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty",
+        "Element has no title attribute"
+      ],
+      "fixHint": "Ensure <img> elements have alternative text or a role of none or presentation",
+      "screenshot": "evidence/axe-fe24054cbf06.png"
+    },
+    {
+      "id": "8350b6b2f089",
+      "auditorId": "axe",
+      "ruleId": "axe:label",
+      "title": "Form elements must have labels",
+      "criterion": "4.1.2",
+      "level": "A",
+      "impact": "critical",
+      "selector": "html > body > main > form > input",
+      "html": "<input type=\"number\" name=\"quantity\" min=\"1\" value=\"1\">",
+      "evidence": [
+        "axe rule \"label\" (critical)",
+        "Element does not have an implicit (wrapped) <label>",
+        "Element does not have an explicit <label>",
+        "aria-label attribute does not exist or is empty",
+        "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+      ],
+      "fixHint": "Ensure every form element has a label",
+      "screenshot": "evidence/axe-8350b6b2f089.png"
+    },
+    {
+      "id": "edcd3b76f818",
+      "auditorId": "color-contrast",
+      "ruleId": "contrast-below-minimum",
+      "title": "Text contrast is below the WCAG 2.2 AA minimum",
+      "criterion": "1.4.3",
+      "level": "AA",
+      "impact": "serious",
+      "selector": "html > body > main > p:nth-of-type(3)",
+      "html": "\"Free returns within 30 days.\"",
+      "evidence": [
+        "measured contrast 2.85:1, required 4.5:1",
+        "text colour rgb(153, 153, 153) on background rgb(255, 255, 255)",
+        "font 14px at weight 400"
+      ],
+      "fixHint": "Darken the text colour or lighten the surface it sits on until the measured ratio clears the threshold. Change the design token, not this one element, or the same failure returns on the next page.",
+      "screenshot": "evidence/color-contrast-edcd3b76f818.png"
+    },
+    {
+      "id": "a50a55cc5de4",
+      "auditorId": "form-labels",
+      "ruleId": "control-no-name",
+      "title": "Form control has no accessible name",
+      "criterion": "4.1.2",
+      "level": "A",
+      "impact": "critical",
+      "selector": "html > body > main > form > input",
+      "html": "<input type=\"number\">",
+      "evidence": [
+        "no label element, aria-label, aria-labelledby or title",
+        "assistive tech announces this as an unlabelled field"
+      ],
+      "fixHint": "Give it a real <label for> (preferred) or an aria-label. Say what the field is for.",
+      "screenshot": "evidence/form-labels-a50a55cc5de4.png"
+    },
+    {
+      "id": "c9f0f32518d1",
+      "auditorId": "image-alt",
+      "ruleId": "img-missing-alt",
+      "title": "Image has no alt attribute",
+      "criterion": "1.1.1",
+      "level": "A",
+      "impact": "critical",
+      "selector": "html > body > main > img",
+      "html": "<img src=\"images/shirt.png\">",
+      "evidence": [
+        "no alt attribute at all",
+        "a screen reader falls back to announcing the file name",
+        "source: images/shirt.png"
+      ],
+      "fixHint": "Add alt text that says what the image shows in this context. If the image is purely decorative, use alt=\"\" so assistive tech skips it.",
+      "screenshot": "evidence/image-alt-c9f0f32518d1.png"
+    },
+    {
+      "id": "b3313529188e",
+      "auditorId": "keyboard-focus",
+      "ruleId": "focus-not-visible",
+      "title": "Focused element shows no visible focus indicator",
+      "criterion": "2.4.7",
+      "level": "AA",
+      "impact": "serious",
+      "selector": "html > body > main > form > button",
+      "html": "<button>",
+      "evidence": [
+        "outline, box-shadow, border, background and text-decoration are identical focused and unfocused",
+        "a keyboard user cannot tell where they are on the page"
+      ],
+      "fixHint": "Add a :focus-visible style with a clear outline (2px solid, offset 2px) on every interactive element. Do not remove outlines without replacing them.",
+      "screenshot": "evidence/keyboard-focus-b3313529188e.png"
+    }
+  ],
+  "errors": [],
+  "startedAt": "2026-12-20T20:19:35.862Z",
+  "durationMs": 6106,
+  "toolVersion": "0.1.0",
+  "options": {
+    "maxPages": 3,
+    "concurrency": 3,
+    "fixer": "pending"
+  }
+}

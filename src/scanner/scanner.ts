@@ -1,0 +1,192 @@
+import { mkdir, writeFile } from "node:fs/promises";
+import { existsSync, statSync } from "node:fs";
+import { dirname, isAbsolute, join, resolve } from "node:path";
+import { pathToFileURL, fileURLToPath } from "node:url";
+import type { Page } from "playwright";
+import { Orchestrator, type OrchestratorEvent } from "../orchestrator/orchestrator.js";
+import { loadAuditorFiles } from "../auditors/index.js";
+import { launchBrowser } from "./browser.js";
+import { discoverPages } from "./crawl.js";
+import { CANONICAL_SELECTORS_SCRIPT, SELECTORS_TOKEN, SNAPSHOT_SCRIPT } from "./page-scripts.js";
+import type { Finding, PageSnapshot, RunError, ScanResult, ScannedPage } from "../types.js";
+import { TOOL_VERSION } from "../version.js";
+
+export interface ScanOptions {
+  /** An http(s) URL, or a local directory/file. */
+  target: string;
+  outDir: string;
+  maxPages?: number;
+  concurrency?: number;
+  auditorIds?: string[];
+  onEvent?: (event: OrchestratorEvent) => void;
+}
+
+export interface ResolvedTarget {
+  entryUrl: string;
+  /** Present when the target is local: the folder that holds the site's source. */
+  sourceDir?: string;
+}
+
+export function resolveTarget(target: string): ResolvedTarget {
+  if (/^https?:\/\//i.test(target)) return { entryUrl: target };
+
+  const absolute = isAbsolute(target) ? target : resolve(process.cwd(), target);
+  if (!existsSync(absolute)) {
+    throw new Error(`Target not found: ${absolute}. Pass an http(s) URL or a local file/directory.`);
+  }
+  const stats = statSync(absolute);
+  if (stats.isDirectory()) {
+    const index = ["index.html", "index.htm"].map((f) => join(absolute, f)).find((f) => existsSync(f));
+    if (!index) throw new Error(`No index.html in ${absolute}`);
+    return { entryUrl: pathToFileURL(index).href, sourceDir: absolute };
+  }
+  return { entryUrl: pathToFileURL(absolute).href, sourceDir: dirname(absolute) };
+}
+
+function sourcePathFor(url: string, sourceDir: string | undefined): string | undefined {
+  if (!sourceDir || !url.startsWith("file:")) return undefined;
+  try {
+    return fileURLToPath(url.split("#")[0]);
+  } catch {
+    return undefined;
+  }
+}
+
+function safeFileName(input: string): string {
+  return input.replace(/[^a-z0-9._-]+/gi, "-").slice(0, 80);
+}
+
+/** Element screenshot with breathing room, so the report shows the thing itself. */
+async function captureEvidence(page: Page, selector: string, filePath: string): Promise<boolean> {
+  try {
+    const target = selector.includes(">>>") ? selector.split(">>>").pop()!.trim() : selector;
+    const locator = page.locator(target).first();
+    await locator.scrollIntoViewIfNeeded({ timeout: 1500 }).catch(() => undefined);
+    const box = await locator.boundingBox();
+    if (!box || box.width < 1 || box.height < 1) return false;
+    const viewport = page.viewportSize() ?? { width: 1280, height: 800 };
+    const pad = 14;
+    const clip = {
+      x: Math.max(0, box.x - pad),
+      y: Math.max(0, box.y - pad),
+      width: Math.min(viewport.width - Math.max(0, box.x - pad), box.width + pad * 2),
+      height: Math.min(viewport.height - Math.max(0, box.y - pad), box.height + pad * 2),
+    };
+    if (clip.width < 2 || clip.height < 2) return false;
+    await page.screenshot({ path: filePath, clip });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * The deterministic half. No model, no API key: a browser, axe-core, a
+ * snapshot of the rendered DOM, and the auditor pool.
+ */
+export async function scanSite(options: ScanOptions): Promise<ScanResult> {
+  const startedAt = new Date();
+  const started = Date.now();
+  const maxPages = Math.max(1, options.maxPages ?? 3);
+  const concurrency = Math.max(1, options.concurrency ?? 3);
+  const { entryUrl, sourceDir } = resolveTarget(options.target);
+  const evidenceDir = join(options.outDir, "evidence");
+  await mkdir(evidenceDir, { recursive: true });
+
+  await loadAuditorFiles();
+  const orchestrator = new Orchestrator({ concurrency, auditorIds: options.auditorIds, onEvent: options.onEvent });
+
+  const { browser, note } = await launchBrowser();
+  const pages: ScannedPage[] = [];
+  const errors: RunError[] = [];
+
+  try {
+    const context = await browser.newContext({
+      viewport: { width: 1280, height: 900 },
+      reducedMotion: "reduce",
+      deviceScaleFactor: 1,
+    });
+    const page = await context.newPage();
+    page.setDefaultTimeout(15_000);
+
+    await page.goto(entryUrl, { waitUntil: "load" });
+    await page.waitForLoadState("networkidle", { timeout: 3_000 }).catch(() => undefined);
+
+    const urls = await discoverPages(page, entryUrl, maxPages);
+
+    for (let index = 0; index < urls.length; index++) {
+      const url = urls[index];
+      try {
+        if (index > 0) {
+          await page.goto(url, { waitUntil: "load" });
+          await page.waitForLoadState("networkidle", { timeout: 3_000 }).catch(() => undefined);
+        }
+        const snapshot = (await page.evaluate(SNAPSHOT_SCRIPT)) as PageSnapshot;
+        const { findings, errors: auditErrors } = await orchestrator.auditPage({ url, page, snapshot, pageIndex: index });
+        errors.push(...auditErrors);
+
+        // Evidence: one screenshot per distinct failure, plus the whole page.
+        const pageShots: string[] = [];
+        const pageShotName = `page-${index + 1}-${safeFileName(new URL(url).pathname.split("/").pop() || "index")}.png`;
+        const pageShotPath = join(evidenceDir, pageShotName);
+        try {
+          await page.screenshot({ path: pageShotPath, fullPage: true });
+          pageShots.push(pageShotName);
+        } catch {
+          /* a page that cannot be screenshotted still reports its findings */
+        }
+
+        // One selector dialect for the whole report, so dedupe can see that two
+        // engines found the same element.
+        const selectors = findings.map((f) => (f.selector.includes(">>>") ? f.selector.split(">>>").pop()!.trim() : f.selector));
+        let canonical: (string | null)[] = [];
+        try {
+          canonical = (await page.evaluate(
+            CANONICAL_SELECTORS_SCRIPT.replace(SELECTORS_TOKEN, JSON.stringify(selectors)),
+          )) as (string | null)[];
+        } catch {
+          canonical = [];
+        }
+        const normalized = findings.map((finding, i) => ({ ...finding, selector: canonical[i] ?? finding.selector }));
+
+        const withEvidence: Finding[] = [];
+        for (const finding of normalized) {
+          const name = `${safeFileName(finding.auditorId)}-${finding.id}.png`;
+          const captured = await captureEvidence(page, finding.selector, join(evidenceDir, name));
+          withEvidence.push(captured ? { ...finding, screenshot: `evidence/${name}` } : finding);
+        }
+
+        pages.push({
+          url,
+          title: snapshot.title,
+          sourcePath: sourcePathFor(url, sourceDir),
+          fullScreenshot: pageShots[0] ? `evidence/${pageShots[0]}` : undefined,
+          snapshot,
+          findings: withEvidence,
+          errors: auditErrors,
+        });
+      } catch (error) {
+        errors.push({ scope: url, message: (error as Error).message });
+      }
+    }
+
+    await context.close();
+  } finally {
+    await browser.close();
+  }
+
+  const result: ScanResult = {
+    entryUrl,
+    pages,
+    findings: pages.flatMap((p) => p.findings),
+    errors,
+    startedAt: startedAt.toISOString(),
+    durationMs: Date.now() - started,
+    toolVersion: TOOL_VERSION,
+    options: { maxPages, concurrency, fixer: "pending" },
+  };
+
+  await writeFile(join(options.outDir, "findings.json"), JSON.stringify(result, null, 2), "utf8");
+  await writeFile(join(options.outDir, "browser.txt"), `browser: ${note}\n`, "utf8");
+  return result;
+}

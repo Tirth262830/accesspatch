@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.accesspatch/
+report-out/
+*.log
+.DS_Store
+
+# generated working copies of the source the fixer edits
+examples/**/fixes/

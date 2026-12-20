@@ -1,0 +1,79 @@
+diff --git a/index.html b/index.html
+index 00265c8..9762ef1 100644
+--- a/index.html
++++ b/index.html
+@@ -10,15 +10,15 @@
+ <header>
+   <a class="logo" href="index.html">Northwind Outfitters</a>
+   <form class="search" action="index.html" role="search">
+-    <input type="search" name="q" placeholder="Search products">
++    <input type="search" name="q" placeholder="Search products" aria-label="Q">
+     <button type="submit">Search</button>
+   </form>
+-  <a class="cart" href="cart.html"><img src="images/cart.png" alt=""></a>
++  <a class="cart" href="cart.html" aria-label="Cart"><img src="images/cart.png" alt=""></a>
+ </header>
+ <main>
+   <h2>Winter collection</h2>
+   <p class="price-note">Prices include GST.</p>
+-  <img class="hero" src="images/hero.png" width="600" height="200">
++  <img class="hero" src="images/hero.png" width="600" height="200" alt="Hero">
+   <ul class="products">
+     <li>
+       <img src="images/shirt.png" width="120" height="120" alt="shirt.png">
+diff --git a/product-coat.html b/product-coat.html
+index fbf3f8d..8e53c93 100644
+--- a/product-coat.html
++++ b/product-coat.html
+@@ -12,11 +12,11 @@
+ </header>
+ <main>
+   <h1>Wool coat</h1>
+-  <img class="product" src="images/coat.png" width="240" height="240">
++  <img class="product" src="images/coat.png" width="240" height="240" alt="Coat">
+   <p class="price">Rs 2,400</p>
+   <p>Brushed cotton, relaxed fit. Made in India.</p>
+   <form action="product.html">
+-    <input type="number" name="quantity" min="1" value="1">
++    <input type="number" name="quantity" min="1" value="1" aria-label="Quantity">
+     <button type="submit">Add to cart</button>
+   </form>
+   <p class="price-note">Free returns within 30 days.</p>
+diff --git a/product.html b/product.html
+index af74d2b..8855371 100644
+--- a/product.html
++++ b/product.html
+@@ -12,11 +12,11 @@
+ </header>
+ <main>
+   <h1>Flannel shirt</h1>
+-  <img class="product" src="images/shirt.png" width="240" height="240">
++  <img class="product" src="images/shirt.png" width="240" height="240" alt="Shirt">
+   <p class="price">Rs 2,400</p>
+   <p>Brushed cotton, relaxed fit. Made in India.</p>
+   <form action="product.html">
+-    <input type="number" name="quantity" min="1" value="1">
++    <input type="number" name="quantity" min="1" value="1" aria-label="Quantity">
+     <button type="submit">Add to cart</button>
+   </form>
+   <p class="price-note">Free returns within 30 days.</p>
+diff --git a/style.css b/style.css
+index 14128e5..d89dbd3 100644
+--- a/style.css
++++ b/style.css
+@@ -12,3 +12,15 @@ main { padding: 24px; max-width: 760px; }
+ .products { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; list-style: none; padding: 0; }
+ .products li { display: flex; flex-direction: column; gap: 6px; }
+ footer { padding: 24px; border-top: 1px solid #ddd; display: flex; gap: 16px; }
++
++/* AccessPatch: visible focus indicator on every interactive element (WCAG 2.4.7) */
++a:focus-visible,
++button:focus-visible,
++input:focus-visible,
++select:focus-visible,
++textarea:focus-visible,
++summary:focus-visible,
++[tabindex]:focus-visible {
++  outline: 2px solid #1a1a1a;
++  outline-offset: 2px;
++}

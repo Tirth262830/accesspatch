@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accessibility failures and fixes: broken store</title>
+<style>
+:root{--ink:#16181d;--muted:#5c6470;--line:#e3e6ea;--bg:#fbfbfa;--card:#fff;--accent:#1f4d3a;--critical:#a3231b;--serious:#b8541a;--moderate:#8a6a00;--minor:#4a5568}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:0 auto;padding:48px 24px 96px}
+h1{font-size:34px;line-height:1.2;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:22px;letter-spacing:-.01em;margin:56px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:18px;margin:36px 0 12px}
+h4{font-size:16px;margin:24px 0 8px}
+p{margin:0 0 12px}
+.meta{color:var(--muted);font-size:14px;margin-bottom:28px}
+.disclaimer{background:#fff8e6;border:1px solid #f0dca8;border-left:4px solid #c99a12;padding:16px 18px;border-radius:6px;font-size:15px;margin:24px 0}
+.score{display:flex;align-items:baseline;gap:16px;margin:24px 0 8px}
+.score b{font-size:44px;letter-spacing:-.03em;line-height:1}
+.score span{color:var(--muted);font-size:15px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+td.num{font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 22px;margin:16px 0}
+.chip{display:inline-block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:4px;color:#fff}
+.critical{background:var(--critical)}.serious{background:var(--serious)}.moderate{background:var(--moderate)}.minor{background:var(--minor)}
+.kv{color:var(--muted);font-size:14px;margin:6px 0}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+code{background:#f1f2f4;padding:2px 5px;border-radius:4px;word-break:break-word}
+pre{background:#f6f7f8;border:1px solid var(--line);border-radius:6px;padding:12px 14px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+ul{margin:8px 0 12px;padding-left:22px}
+li{margin:4px 0}
+.shot{display:block;max-width:100%;border:1px solid var(--line);border-radius:6px;margin:12px 0}
+.note{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+</style></head><body><div class="wrap">
+<h1>Accessibility failures and fixes: broken store</h1>
+<p class="meta">Generated 2026-12-20T20:19:46.944Z by AccessPatch 0.1.0 &middot; 3 page(s) scanned &middot; 6.1s</p>
+<div class="disclaimer">AccessPatch finds specific WCAG 2.2 AA failures, shows the evidence, and proposes code. It does not certify compliance, does not call a site accessible, and is not an overlay. No automated tool can certify a site.</div>
+<h2>Score</h2>
+<div class="score"><b>30/100</b><span>16 distinct failure(s) across 16 rule(s) on this sample</span></div>
+<p class="note">Severity-weighted count of distinct failing rules per page (critical 8, serious 5, moderate 2, minor 1; 80 points is zero). A working number for prioritising fixes, not a compliance score, and not comparable with any other tool's number.</p>
+<table><thead><tr><th>Page</th><th>Score</th><th>Failures</th></tr></thead><tbody>
+<tr><td>Northwind Outfitters</td><td class="num">21/100</td><td class="num">15</td></tr>
+<tr><td>Wool coat - Northwind Outfitters</td><td class="num">35/100</td><td class="num">8</td></tr>
+<tr><td>Flannel shirt - Northwind Outfitters</td><td class="num">35/100</td><td class="num">8</td></tr>
+</tbody></table>
+<h2>What was checked</h2>
+<table><thead><tr><th>Check</th><th>Kind</th><th>WCAG criteria it can cite</th></tr></thead><tbody>
+<tr><td>axe-core automated rules<br><code>axe</code></td><td>browser</td><td>1.1.1, 1.3.1, 1.4.1, 1.4.3, 1.4.4, 1.4.10, 1.4.11, 1.4.12, 2.1.1, 2.1.2, 2.2.1, 2.2.2, 2.4.1, 2.4.2, 2.4.4, 2.4.6, 2.4.7, 2.5.3, 2.5.8, 3.1.1, 3.2.1, 3.2.2, 3.3.1, 3.3.2, 3.3.4, 4.1.2</td></tr>
+<tr><td>Colour contrast on rendered text<br><code>color-contrast</code></td><td>snapshot</td><td>1.4.3</td></tr>
+<tr><td>Form controls have labels<br><code>form-labels</code></td><td>snapshot</td><td>1.3.1, 3.3.2, 4.1.2</td></tr>
+<tr><td>Image alt text present and meaningful<br><code>image-alt</code></td><td>snapshot</td><td>1.1.1</td></tr>
+<tr><td>Keyboard focus order and visible focus<br><code>keyboard-focus</code></td><td>browser</td><td>2.4.3, 2.4.7</td></tr>
+<tr><td>Links and buttons have accessible names<br><code>link-names</code></td><td>snapshot</td><td>2.4.4, 4.1.2</td></tr>
+</tbody></table>
+<p class="note">15 duplicate detection(s) collapsed where two engines found the same element failing the same criterion.</p>
+<h2>Failures by WCAG criterion</h2>
+<h3>1.1.1 Non-text Content <span class="note">(level A &middot; 3 failure(s))</span></h3>
+<div class="card">
+<h4>Image has no alt attribute <span class="chip critical">critical</span></h4>
+<p class="kv">index.html &middot; <code>html &gt; body &gt; main &gt; img</code></p>
+<p class="kv">Detected by image-alt, axe</p>
+<pre>&lt;img src=&quot;images/hero.png&quot;&gt;</pre>
+<ul>
+<li>no alt attribute at all</li>
+<li>a screen reader falls back to announcing the file name</li>
+<li>source: images/hero.png</li>
+</ul>
+<img class="shot" alt="Image has no alt attribute" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQwAAAEMCAIAAAC+7h/EAAACy0lEQVR4nOzVsQ2EQBAEwfsXeSMiXyKABhdV2eO2ZpuZBVz7L+CWSCCIBIJIIIgEgkggiASCSCCIBIJIIIgEgkggiATC9mJ7HAs+Y98fDj0JBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCQSRQBAJBJFAEAkEkUAQCYTfzCzgmieBIBIIIoEgEggigSASCCKBIBIIIoEgEggigSASCCKBcAIAAP//mjsAGQAAAAZJREFUAwDFEgoW5mhfnwAAAABJRU5ErkJggg==">
+<p><strong>Fix:</strong> Add alt text that says what the image shows in this context. If the image is purely decorative, use alt=&quot;&quot; so assistive tech skips it.</p>
+</div>
+<div class="card">
+<h4>Alt text is a file name, not a description <span class="chip moderate">moderate</span></h4>
+<p class="kv">index.html &middot; <code>html &gt; body &gt; main &gt; ul &gt; li:nth-of-type(1) &gt; img</code></p>
+<p class="kv">Detected by image-alt</p>
+<pre>&lt;img src=&quot;images/shirt.png&quot; alt=&quot;shirt.png&quot;&gt;</pre>
+<ul>
+<li>alt=&quot;shirt.png&quot; reads as a file name</li>
+<li>source: images/shirt.png</li>
+</ul>
+<img class="shot" alt="Alt text is a file name, not a description" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUCAIAAAD6XpeDAAADbElEQVR4nOzYW2hPcQDA8UOj9uDyhmFpDBOZ6wMjlxe35RaKB7lPaLaZW+6yQshdNvfLzC2S8aLFUmzI9mpl77OaZi9T+zu1WovGpvbny/fTeTj/8/v9z/n1/3bOqX9MJBIJxNQxEJbxwIwHZjww44EZD8x4YMYDMx6Y8cCMB2Y8MOOBxbRh7t69gaJg9+5WTvTOAzMemPHAjAdmPDDjgRkPzHhgxgMzHpjxwIwHZjww44EZD8x4YMYDMx6Y8cCMB2Y8MOOBGQ/MeGDGAzMemPHAjAdmPDDjgRkPzHhgxgMzHpjxwIwHZjww44EZD8x4YMYDMx6Y8cCMB2Y8MOOBGQ/MeGDGAzMemPHAjAdmPDDjgRkPzHhgxgMzHpjxwIwHZjww44EZD8x4YMYDMx6Y8cCMB2Y8MOOBGQ/MeGDGAzMemPHAjAdmPDDjgRkPzHhgxgMzHpjxwIwHZjww44EZD8x4YMYDMx6Y8cCMB2Y8MOOBGQ/MeGDGAzMemPHAjAdmPDDjgRkPzHhgxgMzHpjxwIwHZjww44EZD8x4YMYDMx6Y8cCMB2Y8MOOBGQ+sQyQSCcTknQdmPDDjgRkPzHhgxgMzHpjxwNoW79Llqz16xX+3FRU9D4dKSkrD/bKy8uCP6hPf/+y53DZ9pa6uLlz51Ws3WprQu2/CT87Z0NBw5OjxN2/fBVEXE7TdqRPH4nrHNX0ckpQU/NNSUsbFxfVsaTSMd+jwka5du4weNTKIrt+Jl5w8PDFxQPDfKMi/HvyV2uudV1j4NCMzO2XilH4JA6dNT827cKnpT9TGx1Ru3sWsTVvGjB0/cPCwZStWV1VVtWa00fMXxamz5ycOGjp8xJi0tetraj63Zkmfqqt37NwzfsLkhAFJs1LnHsg5GF6r+YRbBbfnzFvw4xWbPzb37c9JHjn22bOiGTNn908ckr15WzgaHg/P3PgSuZlfEERLe8X7UFERGxubvmHdyePHwjs1/KXO515oPuH0mXPx8X0LCx/evX2z8mPlxozsVo4+fvxk4aIl3bt1O3woJytz4/uy8gWLFofPrl8uKS1t/avXJWlrVl25nLd1a3bnzp3q6782jYbLe/Dw0fJlS7My04uLX6ZnbGrpPLW1X3bs2rN9+5bS1y9XrVx+905+eDDcuX+vINymTpkURMs3AAAA///0SQx9AAAABklEQVQDADc2yp1E0+JpAAAAAElFTkSuQmCC">
+<p><strong>Fix:</strong> Replace the alt text with what the image shows and why it matters here.</p>
+</div>
+<div class="card">
+<h4>Alt text is generic <span class="chip minor">minor</span></h4>
+<p class="kv">index.html &middot; <code>html &gt; body &gt; main &gt; ul &gt; li:nth-of-type(2) &gt; img</code></p>
+<p class="kv">Detected by image-alt</p>
+<pre>&lt;img src=&quot;images/coat.png&quot; alt=&quot;Product photo&quot;&gt;</pre>
+<ul>
+<li>alt=&quot;Product photo&quot; tells the shopper nothing</li>
+<li>source: images/coat.png</li>
+</ul>
+<img class="shot" alt="Alt text is generic" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUCAIAAAD6XpeDAAADeklEQVR4nOzVzWsUdxyA8WkRckg9VCyhtPVgDWaLLa3Zl1RLKVZKSymtaIN6Mr6iiC8oCBqJioKoETz47iW+xfiuf4JvcXejSXwX9LBihKCgCSSHHLL+ZGH1uIsoPPB8GIaZLzM/Bp6d2RH5fD4S06eRsIwHZjww44EZD8x4YMYDMx6Y8cCMB2Y8MOOBGQ9sRBnXbtwY6SNoairxQt88MOOBGQ/MeGDGAzMemPHAjAdmPDDjgRkPzHhgxgMzHpjxwIwHZjww44EZD8x4YMYDMx6Y8cCMB2Y8MOOBGQ/MeGDGAzMemPHAjAdmPDDjgRkPzHhgxgMzHpjxwIwHZjww44EZD8x4YMYDMx6Y8cCMB2Y8MOOBGQ/MeGDGAzMemPHAjAdmPDDjgRkPzHhgxgMzHpjxwIwHZjww44EZD8x4YMYDMx6Y8cCMB2Y8MOOBGQ/MeGDGAzMemPHAjAdmPDDjgRkPzHhgxgMzHpjxwIwHZjww44EZD8x4YMYDMx6Y8cCMB2Y8MOOBGQ/MeGDGAzMemPHAjAdmPDDjgRkPzHhgxgMzHpjxwIwHZjww44EZD8x4YMYDMx6Y8cA+yefzkZh888CMB2Y8MOOBGQ/MeGDGAzMeWBnxzl+4WPXlmPb2dHHy8uWrMJnw/cR3L2tpORKG9x88jN7D12O+3bvvYPSxDA8PN+/c1XHjZoRSRryf61Jhn8lmi5Nr19pHjfr8+YsXjx49Lg4z2Y4vRo+O1YyPOEK8bdubOzu7IpQy4lVVVVVXj8tkOoqT0OmXyZO/i9WkM2+LXk9nUnXJSB9eef95dalkCBZ+p4XTbLYjkahNJOLForlc7unTnlQyUTjt7OqeNr2+evyEH35MzGmY39vb++5qJ9pOTpn659hxsbpJv65rbBoaGirtKaKenmcN8xbGk5PCyv/Xz245fLSUNfcfONQwd8FPtalw1/QZMy9dvlKY9/X1ffXN2HDQuH5D+OCH7XhrW0RQXrxkIt7f33/79p1wPDAw0NV9Kx6vjddOLH5L0+k3B4V4d+/e+/e/GRUVFc07tq5auSyXe/L3P9MGBwcLVx491rp8xerQfs/uXbNm1p87f2HR4qWlPEMoN/WPv8J+yeJF4d5UKnn5ytVS1uzuvhWL1WzZvKlx7ZqRIz8L1cMkzCsrK0+fag0HC+bPPXumLWy/T/ktIngNAAD//9Pke9EAAAAGSURBVAMAcBPSFGrppTsAAAAASUVORK5CYII=">
+<p><strong>Fix:</strong> Describe the specific product or content in the image.</p>
+</div>
+<h3>1.4.3 Contrast (Minimum) <span class="note">(level AA &middot; 2 failure(s))</span></h3>
+<div class="card">
+<h4>Text contrast is below the WCAG 2.2 AA minimum <span class="chip serious">serious</span></h4>
+<p class="kv">index.html &middot; <code>html &gt; body &gt; main &gt; p</code></p>
+<p class="kv">Detected by color-contrast, axe</p>
+<pre>&quot;Prices include GST.&quot;</pre>
+<ul>
+<li>measured contrast 2.85:1, required 4.5:1</li>
+<li>text colour rgb(153, 153, 153) on background rgb(255, 255, 255)</li>
+<li>font 14px at weight 400</li>
+</ul>
+<img class="shot" alt="Text contrast is below the WCAG 2.2 AA minimum" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAuQAAAAsCAIAAACi4jrCAAAG1klEQVR4nOzcV08UXRzH8aFZUBQbllWsGINYCNgwGPVCjeHGEk18Ab4o9ULjnRfGqFEkGBKFiC2xIWBJ6L33vs8ve/JMJrvLPrvAmvPI93NBzp4ZzpzZm/PL/8xsst/vdwAAAGyV6AAAAFiMsAIAAKxGWAEAAFYjrAAAAKsRVgAAgNUIKwAAwGqEFQAAYDXCCgAAsBphBQAAWI2wAgAArEZYAQAAViOsAAAAqxFWAACA1QgrAADAaoQVAABgtXiFlefPn7969cqJm/mM//nz5wcPHjgxKi0tLSsrcwAAwJ+VHNPZL1++/P37txoJCQmrV6/evn17Xl5ecnKYQdauXbts2TInbuI9/kIZHx+vrKxsbW0dHh7WF5WWlubz+XJzc5csWaKjExMTHz9+bGxsHBwc1KFNmzbt2rVramqqpKQk7GinT5/eu3evAwDAYhJbWJE1a9acOHFienq6oaFBJQqtrCdPngw97dixY048xXv8BTE0NPTw4UN9V9nZ2evXr1dPf3+/gkttbe2BAwf0sbi4eGRkZP/+/Up+iYmJPT09o6Oj27Ztu3jxohnhw4cP+nf3ZhXRHAAAFpmYw4pKAlu3blVDZZWZmZn6+nqFFa2pyi47d+6srq7WCn3z5k1t06xYseLUqVNOoH6g6kJTU9PY2FhGRkZOTs6OHTvUr7VZ/Z2dnX6/X2MWFhYuXbpU/V1dXRqwo6ND56t8cubMGa3fQdPwjn/79m3NQSUfDaXOQ4cO7du3z5w226Vd5eXlAwMDbjj49u3bly9fbty4ofbk5KSO6gaTkpKC/ksT/vTp048fP1QRUc5QpWTPnj2h35U2qhTmrl69umrVqtCj+vba2tp0C+5szRfrbWg+GsH9CADAIhRzWAmiZds0lDxSU1OLiopCd2eePXum8oC2MDZs2NDS0qLcoE5VFB4/fqyiQkFBgTaVVKR5+vTp5cuX1X79+rXOVP5ISUnRFknYbaYgWtSPHz+uOFJTU6OIsGXLFpMPwl46SpqGksr58+fT09PVVkVE+cwcevfunSamCpM2bpqbmysqKjTJoECjLKKQpApK2KQiKqUo+WlY7eyo7QAAgHDmHla6u7tVzNi9e7fbc/bsWfMohpcWbNVIrl27piXfCdRjTL/ixbp1644cOWI+qsBw584dnblx48bh4WHtm6Slpak/KyvLiYLOz8zMVOPw4cOqeahioYgw26WjobLKr1+/FICUe/RR1Z379++bQ0o/X79+VTHGHFI9qbe3t6qqKiisqGCjvwpJbs/du3dV6XEChRNTy1ExSTHo3r172lzTJHUXylsOAADwiDmstLe337p1y7S1subn55u2wkFoUhEt5Kq1mLjg1dfXp6KCO5TbqbCiLRUt4YoaWsJ9Pp96nP+ycuVKt60Cz+joaIRLR8NEDROAnMDmlzuN/v5+VU1UB/Keb6KVl0pE7l/j3Llz+kftcLk9inrKOtr2UtVH+2iPHj3SHtb/4nEcAAD+mDk+YKtti6D3caLZrAmiUoc2WUL7Vc/Q9oqKIlrCtbSr+pKbmxt5KG8mmA+FidmGdXdqTOeVK1dUGYowlNKbzjShxzCVGJWUvFfRsBkBqgm9fftWNZujR48u1O0AAPAXiPlRCfOArdbdKN8cVrgZGxtTNSKoX1lHmzVTU1Nh/0tbKlqzi4qKDh48qO0YZ05mu7TX8uXLvQ+yqBhjGuZBk87OTvPR7/er/mHa5s0dFUKciBQ4VCL6/v17UACKQPUhnaxtJgcAAPwr7s91KtmobFBaWqoyyeTkZH19fW1trfpzcnL0t6SkxLwN1N3d/ebNG/NIR3l5uTabnMC7PGrM9oDqnC/ttXnzZqUQVXGcwFM4Osf0p6SkKGq8f/++p6dHiUpTMnNzArUQ82RMdXW1go6OaliFktAJaENHR7W5o2GbAnSm7leD66gOFRcX19XVmUM/f/7UmNpsilCj0jRUfXEAAFhM5vs2UDQuXLigJbasrMz8MFpBQYE6VZi5dOlSZWXlixcvlAPS09NTU1PNVsvIyMiTJ09MQUJpI+zvuMzn0l4qEeXl5SnQDA0N+Xw+RaiamhpzqLCwUOFAM0lKSsrMzPQ+n5ufn6/5V1VVVVRUqDajikh2dnbo1XVH169f1z0qh2kCKpnoTNWKzI+saFhdUSlHeUihR99AVlaWYlCE21GcMm93AwCweCS47x4DAABYiJ/3AAAAViOsAAAAqxFWAACA1QgrAADAaoQVAABgNcIKAACwGmEFAABYjbACAACsRlgBAABWI6wAAACrEVYAAIDVCCsAAMBqhBUAAGA1wgoAALAaYQUAAFiNsAIAAKz2DwAAAP//eYwZqgAAAAZJREFUAwALZQnuuQ+RkgAAAABJRU5ErkJggg==">
+<p><strong>Fix:</strong> Darken the text colour or lighten the surface it sits on until the measured ratio clears the threshold. Change the design token, not this one element, or the same failure returns on the next page.</p>
+</div>
+<div class="card">
+<h4>Text contrast is below the WCAG 2.2 AA minimum <span class="chip serious">serious</span></h4>
+<p class="kv">product-coat.html &middot; <code>html &gt; body &gt; main &gt; p:nth-of-type(3)</code></p>
+<p class="kv">Detected by color-contrast, axe</p>
+<pre>&quot;Free returns within 30 days.&quot;</pre>
+<ul>
+<li>measured contrast 2.85:1, required 4.5:1</li>
+<li>text colour rgb(153, 153, 153) on background rgb(255, 255, 255)</li>
+<li>font 14px at weight 400</li>
+</ul>
+<img class="shot" alt="Text contrast is below the WCAG 2.2 AA minimum" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAuQAAAAsCAIAAACi4jrCAAAJcklEQVR4nOzd508UWxzG8bFgw94rFlTUtUZUFEHFxBaNYouY+NY/SnkDvlESu8ESEBIgiEizoSIoLiqCYEFsqNzvnZNM5jK76CJc5948nxdkdmb2zJmzJufhd2ZxYGdnpyUiIiLiV/0tERERER9TWBERERFfU1gRERERX1NYEREREV9TWBERERFfU1gRERERX1NYEREREV9TWBERERFfU1gRERERX1NYEREREV9TWBERERFfU1gRERERX1NYEREREV9TWBERERFfU1gRERERX1NY6StVVVVZWVkhD7148eLYsWPfvn3zHmpububQp0+frD8qJycnLy/PEhER8YGBEZ2dm5tbW1vr3rNz586pU6daf0hFRcXjx48PHDhg+U90dPT48ePNdnZ29siRI9evX//Td0VFRU2aNGnAgAFWJAoLC2tqajo6OoYOHTplypT4+PjRo0ebQ1+/fuVTe/XqVf/+/fmkNm7cOHBgZB+6iIjInxXxvDVmzJi1a9c6L535WLqYa7MiRMjYvXu3FSHCzaZNm0ghHz58qKurO3/+fFpa2qBBgzh06dIlYsrevXsp5FAvIbhs3brVEhER+e+IOKwwBU6fPt2958KFC2PHjv3y5cvz589HjRrFXNva2nrjxg1WNDo7Ozk5KSlp8ODBnMnLysrKR48etbW1ceaKFStCTue3bt169uzZ7Nmzq6urmX2PHj0askGOlpaWcj7rJvxct27dvHnzMjIy9uzZM3HiRNNUZmbmmjVr4uLiWHlh2t6yZcvNmzffv3+/bdu28vLycePGUXgIBoP9+vWjJ5zJvM67qNbcv3//9evXTPCkhx07dgwfPtzdw+Li4paWFqpKbHMmhQ0qFvPnz+fluXPn6CG1DZaBHj58ePDgQfJBQ0ODOZOfTh3o5cuX3BSdoRvkPwoqlr0MdPbs2SNHjlAjMeMQGxt77949hpe6CDc+bNgw74i54yOVlVOnTtF5zucSbJBUqOtwKCEh4cqVK1zRvHSjKsNd1NfXk3tmzZrlPnT79u2nT5/SDmNOZ1avXs0o0cjJkydTU1MnTJhgTrt7925ZWRk95yifCz1/8+bNjx8/YmJiGG1LRESkp3pnReDBgwckj8TERCaqjx8/El8CgQDpgRDAnE1KYL5km6BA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">
+<p><strong>Fix:</strong> Darken the text colour or lighten the surface it sits on until the measured ratio clears the threshold. Change the design token, not this one element, or the same failure returns on the next page.</p>
+</div>
+<h3>2.4.3 Focus Order <span class="note">(level A &middot; 2 failure(s))</span></h3>
+<div class="card">
+<h4>Positive tabindex overrides the natural focus order <span class="chip moderate">moderate</span></h4>
+<p class="kv">index.html &middot; <code>html &gt; body &gt; footer &gt; a:nth-of-type(1)</code></p>
+<p class="kv">Detected by keyboard-focus</p>
+<pre>&lt;a tabindex=&quot;1&quot;&gt;</pre>
+<ul>
+<li>tabindex=&quot;1&quot; moves this element ahead of everything with tabindex 0</li>
+<li>it sits at DOM position 7</li>
+</ul>
+<img class="shot" alt="Positive tabindex overrides the natural focus order" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGIAAAAvCAIAAACXAYjrAAAE7ElEQVR4nOyaW0gUXxzHz8zs7OzOrqtLV9xupA8WPVQPVtJFo6DSNqNEYq3MoJDwpQtBFxIpKpXoQhlSZIQa9aCV3V60y0tR0AWjl8qCysjSdW8zu7Mz8/9N639ntbAzC/XnX+fDIDNzzs6e8z2/3/f82NGkqioi/AwaETAgMmFBZMKCyIQFkQkLIhMWRCYsiExYEJmwIDJhQWTCgsiEBZEJCyITFkQmLIhMWCQpU3l5iKL6tm8XhtzfuVMYP96LfgHt7dHqahH9RyQjkyiiixcjcNLcHJZl9Hu4e1eqqflfyXTlSsTrVTdsMH/8qN6+LaG/gGRkamyMjB5NnThhs9u18+87dHUpZWXBMWO8U6b0nzoVTmx69EjOy/M7nV6Xy7tyZaC7W/8lvrQ0mJPjT+y8eLG/qCgAJ9u2CVVV4pcvKmQ6HJMn93//pa9eKdB0/bq+bHfuROHO06cDAX/1qgQPTEvzZmT0l5QEE3v+FBMySE+PeuuWtGULZ7OhoiJzczNEFp+WRsU7+Hxqfr5/3TqusNB84wb0DNls1Pr1Zmh69kyeP9+Xm8vW1/Nfv6p1deGcHF9nZyo8anjKy7neXqWlRWpttcMlxyGjgLWtWBHYscNSUWFxOKieHuXzZwPvSgzLdP58WJJQcbE27TVruHPnIpcuRTZt0gfu80GI8QUFLJy73Sy8uNm/XygpMTMMqqoSpk1jbt60x3quXm3OzOw/dkzctcsy/JdmZtITJtAsi3JzDQ84BlhbRgZdXW1FSWE46S5ciGRl0bNna8NduNDkclFD8o6m0ZIlbPxy6VIW0uHtWwXOIQwLCszxppEjqblzTe3tv8PdZswwvX6tbNwYvHZNSmLbMSbT48fy8+cyBFHsEgIEzu/di4IZxfvA5E0JSz5qlJaPHz4ovb1qKIRGjKASHwit794p6NdTWMi2tdlfvJDd7gCE8N69Aiwe/seNydTYqPnxvn1CzErhqK3VNumGBt2nwWjFhI37/XttNOPG0U4nZbGg7u5Bg4PW9PSBMVitlCwP8gvRSAEAH4e/iZEiioOelp/PPnjgEEXn2bO2jo5ocXEAYWNAJrAkKJfmzTN1dKQkHrNmMU1NkfjLY0VBra16GkKQg7NMnEhTFMrONrW06E2fPqngrDNnMrHLSZNoyE3p3xQMBtHLl/qkU1KoUGg4001Pp2DnffNGX4YnT36QXWD/4BXLl7OwAyrY8WTAEWEHhYkdOsQN8dGyMm7z5hDsvnl52n2HQws32E14noIMBedqaLAx36SoqeEXLPBVVIRWrdIcChzd5aL37Bmw1bVrucpKYevWUGWlFTJx924hHNZ1mTqVgZw9fTqclcXAVOfMGTpyWIbSUq62Vpg+nYHj8uXI8eN6NMJj+/pUt9sMQQ1F35kz4WXLWBo7SAxEE2RcaioV2+MS8Xi4bwXUQN6BQEeO8FAHQH1UVyeePMnHqgEgO5u5f9/R2SlDxeTxBKAnZEHcrSAcYL9/+DA6dqwXSgqoNmIbRQyY1eHD1vr6MNQ+Hk/whyM8eJBftIiFUgvqsrY26ehRPt4EFg7+COvndvsPHICdl2tqsiNsKPKvFjgYSDowbPRnAW7Y1ZWK05NEExbk9yYsiExYEJmwIDJhQWTCgsiEBZEJCyITFkQmLIhMWBCZsCAyYUFkwoLIhAWRCYt/AAAA//+XLEgoAAAABklEQVQDAKlU67J1UUMKAAAAAElFTkSuQmCC">
+<p><strong>Fix:</strong> Remove the positive tabindex and put the element in the right place in the DOM. Focus order should follow reading order, not a number.</p>
+</div>
+<div class="card">
+<h4>Tab order does not follow the visual order <span class="chip moderate">moderate</span></h4>
+<p class="kv">index.html &middot; <code>html &gt; body &gt; header &gt; a:nth-of-type(1)</code></p>
+<p class="kv">Detected by keyboard-focus</p>
+<pre>&lt;a&gt;</pre>
+<ul>
+<li>Tab reaches &lt;a&gt; (DOM position 0) after &lt;a&gt; (DOM position 6)</li>
+<li>a keyboard user is taken backwards up the page</li>
+</ul>
+<img class="shot" alt="Tab order does not follow the visual order" src="data:image/png;base64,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">
+<p><strong>Fix:</strong> Reorder the DOM, or use a positive tabindex only if the layout cannot be fixed. Reading order should match focus order.</p>
+</div>
+<h3>2.4.4 Link Purpose (In Context) <span class="note">(level A &middot; 2 failure(s))</span></h3>
+<div class="card">
+<h4>Links must have discernible text <span class="chip serious">serious</span></h4>
+<p class="kv">index.html &middot; <code>html &gt; body &gt; header &gt; a:nth-of-type(2)</code></p>
+<p class="kv">Detected by axe</p>
+<pre>&lt;a class=&quot;cart&quot; href=&quot;cart.html&quot;&gt;&lt;img src=&quot;images/cart.png&quot; alt=&quot;&quot;&gt;&lt;/a&gt;</pre>
+<ul>
+<li>axe rule &quot;link-name&quot; (serious)</li>
+<li>Fix all of the following:</li>
+<li>Element is in tab order and does not have accessible text</li>
+<li>Element does not have text that is visible to screen readers</li>
+<li>aria-label attribute does not exist or is empty</li>
+</ul>
+<img class="shot" alt="Links must have discernible text" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB0AAAAvCAIAAACQQ1b+AAAAN0lEQVR4nOzWoREAMAgEQZJJ41ROJBaD29M/q/9VVSx0Yycul8vlcrlcbpc53x6/j8vlcrmDPgAAAP//qzm89AAAAAZJREFUAwBXdwdcnJqpuAAAAABJRU5ErkJggg==">
+<p><strong>Fix:</strong> Ensure links have discernible text</p>
+</div>
+<div class="card">
+<h4>&quot;read more&quot; links to 2 different pages <span class="chip moderate">moderate</span></h4>
+<p class="kv">index.html &middot; <code>html &gt; body &gt; main &gt; ul &gt; li:nth-of-type(1) &gt; a</code></p>
+<p class="kv">Detected by link-names</p>
+<pre>&lt;a&gt;read more&lt;/a&gt;</pre>
+<ul>
+<li>2 distinct destinations share the link text &quot;read more&quot;</li>
+<li>destination: product.html</li>
+<li>destination: product-coat.html</li>
+</ul>
+<img class="shot" alt="&quot;read more&quot; links to 2 different pages" src="data:image/png;base64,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">
+<p><strong>Fix:</strong> Make the link text name its destination (&quot;Read the returns policy&quot;), or add aria-label text that distinguishes them. Screen reader users navigate by link list, out of context.</p>
+</div>
+<h3>2.4.7 Focus Visible <span class="note">(level AA &middot; 3 failure(s))</span></h3>
+<div class="card">
+<h4>Focused element shows no visible focus indicator <span class="chip serious">serious</span></h4>
+<p class="kv">index.html &middot; <code>html &gt; body &gt; header &gt; a:nth-of-type(2)</code></p>
+<p class="kv">Detected by keyboard-focus</p>
+<pre>&lt;a&gt;</pre>
+<ul>
+<li>outline, box-shadow, border, background and text-decoration are identical focused and unfocused</li>
+<li>a keyboard user cannot tell where they are on the page</li>
+</ul>
+<img class="shot" alt="Focused element shows no visible focus indicator" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB0AAAAvCAIAAACQQ1b+AAAAN0lEQVR4nOzWoREAMAgEQZJJ41ROJBaD29M/q/9VVSx0Yycul8vlcrlcbpc53x6/j8vlcrmDPgAAAP//qzm89AAAAAZJREFUAwBXdwdcnJqpuAAAAABJRU5ErkJggg==">
+<p><strong>Fix:</strong> Add a :focus-visible style with a clear outline (2px solid, offset 2px) on every interactive element. Do not remove outlines without replacing them.</p>
+</div>
+<div class="card">
+<h4>Focused element shows no visible focus indicator <span class="chip serious">serious</span></h4>
+<p class="kv">index.html &middot; <code>html &gt; body &gt; header &gt; form &gt; button</code></p>
+<p class="kv">Detected by keyboard-focus</p>
+<pre>&lt;button&gt;</pre>
+<ul>
+<li>outline, box-shadow, border, background and text-decoration are identical focused and unfocused</li>
+<li>a keyboard user cannot tell where they are on the page</li>
+</ul>
+<img class="shot" alt="Focused element shows no visible focus indicator" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGEAAAA7CAIAAADkcXNlAAAE/ElEQVR4nOyaWSh1XRjH95GhTCFTZplSkgglyRilyJAxmSJSZB6uxIVMGS4kZEySiCKJC5SQMSQ3pkyZZZ7i+2e/34nzOmdRW71H63dxWMNe5zz//axnrWftLfn6+spQRCLBUEhQjchQjchQjchQjchQjchQjchQjchQjchQjchQjchQjchQjchIjoyM4I+cnJyGhoa2traMjIyI3g8PD7u7u4eHh7e3t4x4IisrC0t1dHREW/oeHns2cn19DcvPzs4sLS2FXQyBFhcXFRUVVVRU8E2MeIK7CzMvLy+trKy+KBPv/fnRxsYGikZGRp92XV9ff3x8xB1gxB/MBikpKWNj4690/hCP1NXVj46OhHWFo8GDmF8BDBFhqQCS7wvy8vI3NzfCusJLxXeKCQBDvh5S6bpGhmpEhmpEhmpEhmpE5jdoND8/j53t3t4e8zNwr9HW1lZmZqaDg4OWlpa9vX1sbOzo6CgjznCsEbb5np6euKWFhYWrq6vFxcXYmgcEBCwtLTFiC8cazc3NHRwcVFdXu7m5KSkpOTs7t7S0FBUV8TefQ0ND7u7uSGhsbGzy8/OhIFs/OTkZFRVlZmaGhDEjI+Pi4oKtDwwMRDd/f39VVVUUn5+fMRquNTAwiImJ2dnZ4X81ckkXFxek5V5eXrOzswx3cKwRjMQnzODv9CUkJOLj49nMaGZmJjQ0FLbBrUpLS6FXQUEB85ZRJyQk2NraQqna2tqpqamcnBz2cmlp6Y6OjqCgoJWVFRQrKira29urqqrGxsYwMrS7u7tje9bU1JSUlEAp5Jv4CoY7ONZIT0+vu7t7bW3N1NTUyckJgWlwcJCfNtfV1WHehYWFIV1ydXXNyspqampi3k5menp6YBjqEcjCw8MnJib4Y5qbm4eEhGhqauL/xsbGuLg4R0dHfX19KJKUlHR/f892S0lJgcpqamoRERGIiaenpwxHcB+zPTw8BgYGcISQmpqKz+DgYG9vb9b5Nzc3Ozs7Ff8nMjLy6uoK9vB4PHiQn58fJEZ9dnY233LAP2mAyyDSmZiYsEUIiumprKzMFlkXZt5cj3nzTYYjfmrthwGwGT61vb2N7LGyspKtx52//AgiS29vb3JyMiYU3Ac1ZWVl74eSlPyTeLP+KOxlIH43zuFYo9bWVgSj9zW4z5gs7HGCoaHh8vIyv+n8/Pz4+Jh5i1PW1taYa7q6uihOT09/OjgCP0IyJjJbfHp6wroJV2V+GI41gg3QKDc3Fx4BXRYWFsrLyxFrfHx80IrgPT4+joiLZQuzDBEErajHmgV3Ozk5eXl5aWhoQBOuxeff40PH+vp6BGxMury8vObmZgQg5ofhWCMs+QjD+/v76enpWF+wgcQS1tbWFh0djVbE1K6urv7+fgsLC19fX8wybKNQn5iYiIlpZ2cHg+EXCO3oifiC3ZbA+IhxiGJpaWkI7Tjz6+vrU1BQYH4YnsD0xiMA7F8+7Yom7JuZ3wJmtDBLBaA5LRmqERmqERmqERmqEZkPGmH/jtRJWNdvPW/5x/nWc7APGiFZx2NIYV3R9PeGRUyBISIsFeCPRvAgbN6QK4t4VI1EAckUngKLtTfhx8MEGMLmPV+BNzw8zLydTkBX4tsUDw8PONaCu4n1eyOwFAJ9+70RigjoukaGakSGakSGakSGakSGakSGakSGakSGakSGakSGakSGakSGakTmPwAAAP//Wj6EAQAAAAZJREFUAwC+AzQnV6mqAgAAAABJRU5ErkJggg==">
+<p><strong>Fix:</strong> Add a :focus-visible style with a clear outline (2px solid, offset 2px) on every interactive element. Do not remove outlines without replacing them.</p>
+</div>
+<div class="card">
+<h4>Focused element shows no visible focus indicator <span class="chip serious">serious</span></h4>
+<p class="kv">product-coat.html &middot; <code>html &gt; body &gt; main &gt; form &gt; button</code></p>
+<p class="kv">Detected by keyboard-focus</p>
+<pre>&lt;button&gt;</pre>
+<ul>
+<li>outline, box-shadow, border, background and text-decoration are identical focused and unfocused</li>
+<li>a keyboard user cannot tell where they are on the page</li>
+</ul>
+<img class="shot" alt="Focused element shows no visible focus indicator" src="data:image/png;base64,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">
+<p><strong>Fix:</strong> Add a :focus-visible style with a clear outline (2px solid, offset 2px) on every interactive element. Do not remove outlines without replacing them.</p>
+</div>
+<h3>3.1.1 Language of Page <span class="note">(level A &middot; 1 failure(s))</span></h3>
+<div class="card">
+<h4>&lt;html&gt; element must have a lang attribute <span class="chip serious">serious</span></h4>
+<p class="kv">index.html &middot; <code>html</code></p>
+<p class="kv">Detected by axe</p>
+<pre>&lt;html&gt;</pre>
+<ul>
+<li>axe rule &quot;html-has-lang&quot; (serious)</li>
+<li>The &lt;html&gt; element does not have a lang attribute</li>
+</ul>
+<img class="shot" alt="&lt;html&gt; element must have a lang attribute" src="data:image/png;base64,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JIIADAAAQCIIwAAAACSCAAwAAEAiCMAAAAAkggAMAABAIgjAAAAAJIIADAAAQCIIwAAAACSCAAwAAEAiCMAAAAAkggAMAABAIgjAAAAAJIIADAAAQCIIwAAAACSCAAwAAEAiCMAAAAAkggAMAABAIgjAAAAAJIIADAAAQCIIwAAAACSCAAwAAEAiCMAAAAAkggAMAABAIgjAAAAAJIIADAAAQCIIwAAAACSCAAwAAEAiCMAAAAAkggAMAABAIgjAAAAAJIIADAAAQCIIwAAAACSCAAwAAEAiCMAAAAAkggAMAABAIgjAAAAAJIIADAAAQCIIwAAAACSCAAwAAEAiCMAAAAAkggAMAABAIgjAAAAAJIIADAAAQCIIwAAAACSCAAwAAEAiCMAAAAAkggAMAABAIgjAAAAAJIIADAAAQCIIwAAAACSCAAwAAEAiCMAAAAAkggAMAABAIgjAAAAAJIIADAAAQCIIwAAAACSCAAwAAEAiCMAAAAAkggAMAABAIgjAAAAAJIIADAAAQCIIwAAAACSCAAwAAEAiCMAAAAAkggAMAABAIgjAAAAAJIIADAAAQCIIwAAAACSCAAwAAEAiCMAAAAAkggAMAABAIgjAAAAAJIIADAAAQCIIwAAAACSCAAwAAEAiCMAAAAAkggAMAABAIgjAAAAAJIIADAAAQCIIwAAAACSCAAwAAEAiCMAAAAAkggAMAABAIgjAAAAAJIIADAAAQCIIwAAAACSCAAwAAEAiCMAAAAAkggAMAABAIgjAAAAAJIIADAAAQCIIwAAAACSCAAwAAEAiCMAAAAAkggAMAABAIgjAAAAAJIIADAAAQCIIwAAAACSCAAwAAEAiCMAAAAAkggAMAABAIgjAAAAAJIIADAAAQCIIwAAAACSCAAwAAEAiCMAAAAAkggAMAABAIgjAAAAAJIIADAAAQCIIwAAAACSCAAwAAEAiCMAAAAAkggAMAABAIgjAAAAAJIIADAAAQCIIwAAAACSCAAwAAEAiCMAAAAAkggAMAABAIgjAAAAAJIIADAAAQCIIwAAAACSCAAwAAEAiCMAAAAAkggAMAABAIgjAAAAAJIIADAAAQCIIwAAAACSCAAwAAEAiCMAAAAAkggAMAABAIgjAAAAAJIIADAAAQCIIwAAAACSCAAwAAEAiCMAAAAAkggAMAABAIgjAAAAAJIIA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n7/DQe169e6T6nnllde6HHPUmnXinvnzF9x2+51HdD4m7EI45qedfvaUKVPSJ8n6w5P1By9d+inQ8fv1+BNPXXTxpWF3wuQn/9/pc+bMiTbBpjw3i8Oefgr0RvcdAAD+0bZ8BTgWIuKQoUPvvOueUqVKNmvaJNW/ePGSq6657o7bb6mxxx4LFizIepKQcI448pimTZtcecVlpUuX+nXlryFwpk915NHHdup42B133Priiy+HyFRl98oNG+4VVv32228dO3WeOnXamWecVq1a1Y8+/uT0M87JlTNXXPf78sshJ5z4f+3aHXBBt3NnzprV7fyLli9fXrvW+q/GDFOFbQjVyJNOPKF27ZqTJk1+6+13VqxYnidP7jFjxh562BHNmjXpceet8+fNf+bZ5w86uOOnH7+fL1++2265+eLulxUqWPCii84PkxQrWjRXrlzzFyx48823n33midCz0047xfOHV3/3vQ/OOvP0WrVqfPLJZyFpr1y58ozT/7gm8/obbjr33HMeevDez78Y3PXc84sUKXJu17OjTfPQw492OKj9GwN6z5wxs1Chgm+88VbIbPu33e+O229etGhxWNv5qC7vvNU/e/aM34P8FPLTnJ+POeao8PYNHfp17z59p02f/vSTj4VV1atVu+H6ay6+5LLWrVu1bLH3198Mu/ue+y+79OK4Tpv1S9x3/4N39rj7tFNPad686bBhwzsfeWw4vOvd8rPPOqNGjT1C3L37rjvKly+XOlZxI5SF13swN0XHjof+36lnLly4cOeddx48eEjYr8M7dXzrrXdSA8KHYfTosa1b7XvGGad+++34sEeHdTpy0MCP8+XNG23sw5P1B2+jHnzokZNPOuHNN/teLzClAAAQAElEQVTOmrl25vMvuOS/LzwTbZosnrvphz3rfQcAgH+6LR+AQ6U01a5UqWKf118NZbdUTygkhiy3d/NmoV248K5Z3yJr9JgxoW55zVWXly//+5Wf++7bMn2q2279T3xy9X5tWjVs3Py113vHAfiFF14cPnzkgP69G+7VICweeMD+v636LRQq4xxy9733NWnSKI5zwT4tW4QC8oYCcJgq1DZDrI2vPt2vTetUOg3xvnr1ai+/+Hy82KHDQaHI9tjjT57f7dy6deuE9Ltr4V3Tz/0us1vpXLlypveEmV/r1fvppx5v3+6AsBhyYzhW99x7/7Fdji5QoEA85qijOnfqeGhotDtw/9D/2mu9Nz0A71a69H9uuj5al8BDrr7muhvatGn1/HNPxWtbtdqnabN9+g9449BDDs7wxLCb4RG3w1aFvBdK3z/8MCU+CMcf1+XTTwee0/X8t97oe9bZ5zVs2KDrOWeF/qxfIrxfDz/yWLfzzrm0+8XxtGXKlAkF/PVueZUqu/+0roZZp3atWv97a/LkyRM3KlaskPlgbqKQ7goUyN+nb/8TTzju9T59Q4YPIT99QFhMbX/b/dqcftr/hVponz79QqE42tiHJ+sP3kbVq7tnt/O6Ruver0suvjAUckO1tkSJEn/nuZt12LPedwAA+KfbWjfBeu3Vl2668boihQuH8un4CRNSa0MhtE3rVps4VeVKlUIO7HbBxS+/0nPRokUZ1oZCa6q2HKatX79eSGjx4seffhYiaBxCYge1bzd23LfxyZ8DB37eat99UqtC1oovWl6vdVP9ce+ldB999PH+bdukFosUKdy4UcMwebTJBg76Ilu2bOmTtG3bJtS90wvde6XtRcWKFSZNnrx69epo07Rp88eXEaGgN336jOOPOzbVU7ZMmXDQPv/iy8xP/OWX5aFsGJ/JXKJUuZB+Q+fkyd+nBtzV47b8+fPt23r/uXPnPnD/PXGBN+uXGPft+LBr++7zx1cYIYtG21B8nnOOHDmOOLxT3779f/311/793+i47suFDPr07XfUMcfVrd8o7Hu5ClXCtzCpb2qy/vBk/cHbqAYN6qfaFStVjNbeo2tTz0De0HM397Bnse8AAPBPtxVvgtVi7+ZHdj68bv3GDz/82D133xmvDSkxZ85NfdHddisdaoy33n5nt/Mvvurq6zsedkinjoc1bfr7jXN33rlQ+o2L8ubJ8/PPc+P2zJkzQyEu/A8+w4RTpkzNnTvPqlWrihYtmt5fonjxDW1DmKps2bKZ++fPXxBS4q7rLnJOKVK0yODBQ6JN9uOPP4bvCNIPSLF1GzZjxoxUz86FCqXaIbyF2LZy5a958uTehOmjokWLpNozZs4KfzP/4E3IsZmfeMON/3nzrbfPOP20k048vnjxYosWLjrl1DPmzZ+fGlCwYMFQO332uRfOOfvMkHI35SXmzPl57Q4WK5bqL1asaLQ9hE/Ro4898eRTz4R38JCDD8qwtl//AaG4fW7Xs8LnrVTJkjlz5brggkvi0/UXLFiY9Ycniw/ephRyC6W91zlz5IjWfhPxS7RpNvTczTrsWew7AAD8C2yta4BjO++8c7myZb/7blKqJ8O9duOTWtOvSFzxv/tLxapWrfLUE4+GmufYseMef+Lpo7scN/iLgSVLbiRLhMiaPVv2q666PEN/tWpVQ04I5eLFixen9y9ctKhAgfzrnap06dLrvRfRLrvsnDt37tmzf0rvnDVz1ka3LV2IInPnzVu+fEUq0M6YOTP8LVmiZLQlpB/tcmXXxtSb/3ND9ep/+s2b9ICd0rdf//875eSzzzo9XgyhLsOAjz76JKTfUO185tnnuxxz1O67V97oS8S5K/3IL168JNoewmbvUb3azbfcfnCH9unn58f69hvQrGmTyy69JNXz89zfv1gJ37lk/eHJ4oMXbSebddiz2HcAAPgX2Lp3gV64cOHUadOKFCmyoQEhLubLly/Ux1I9o0aPzjwse/bstWrVPO64Y0JWnPjdd9HGtG617/gJE0P9s3mzpumPEMhDJmzevOlnnw1KDZ4xY+aEtJO0M9i3ZYthw0ZMmjQ5Q3+Yp169PUOZNNXz008/fTZwUJ3av/9mT4ECBTKE+QL5C2Qo6NWuVWvNmjUD3vjj54LfeuudUBDeY48t/7us4auEihUrjBw5OsMxqbW+i59//XVVeF9Si2+8+Vb62rlz5513/kWtWu3zRv8+VavsfsZZXePbYmf9EiFzhrrxoM//OON64MBB0V+V+WBultNPP7Vxo4ZduhydedXq335Lr4p/+OHHS5cujdsb/fBk8cGLtpPNOuxZ7DsAAPwLbPkAPHz4iEGffxEeIQ2edsY5y5YtO+ywQzY0OCSKo4/q/NDDj4bxIS0//8KLocybWtvr9T7HHX/yf198Oaz95JNP77jz7hCY69SutdFtOOboIxvUr3fwIYf/5+bb3n3v/fDcG2+65dCOR8RrL+h23gcffhR6FixYOHr0mBNPPjV79hwbmuq447rUrLHH8See8t77H4Q9evSxJw7r1Dlsalh17TVXTZ067fIrro7398yzzi1VquQF558XP7FKld2HDRv+/gcfhlUTJkwMPVWrVfnll+XPPvt86Bn61dfRunt6HXzwQTfcePM7774XOp97/r+hoHpp94s28b5H53TtdsWV10SbJpQub7vlptd6vd75yC7hOA8c9PlLL/c84cT/C38zD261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Ub9+/ULrzJ8/f8WKFfGYkNtz584dAQAAWRKAIXr22WdXrlx5xBFHxNnyoIMOWrVq1ZNPPpkakD377/9SQmpNf2Kq/68JxeQME2ahS5cuP/zww6OPPjpnzpxFixYVL148tSpnzpwRAACwMQIwSRey7nPPPXf88ce/keb0009//vnnw6rddtstjJkxY0Y8eOTIkaknhlWzZs1KLY4ePTrrF4rvgj5u3Lh48bfffguzpdeQU8MmTZq0fPnyePHDDz8MWxISbxh87rnnNmzYMBR7wyQ//fRTBAAAbA4BmKTr37//9OnTL7744hZpunfvPnv27L59+9arV2/33Xe/5pprQgYeO3bsQYadkQAADdVJREFUvffemydPnviJHTp0CM/t3bv3/PnzQw05rF3v/CVKlAhTzZs3r2rVqq1atbr++uvHjBnz888/h8aSJUtOOumkDOM7deqUK1euq6++OlR633rrrQsuuGDBggX58uUrWLDg8OHDw4CwtT169AizhQHrfblQzQ6r4lO4AQCAlG0UgGvUqJEtW7aQK0K7VKlSoX3mmWdGsAN4+umnDzrooAw/Ul28ePEQREOszZ49e/i7cOHCkIRD4j3uuOMKFSoUirdhzDHHHHPOOeeEpFq+fPn33nsvfKTj/gxC/4ABA+rXrx+KuuG1wgsdddRRDRo0GDFiROgPeTXD+J133rlPnz4TJkwIT7nhhhvOOOOMrl275syZs2fPnu+///4uu+wSNuOSSy45//zzH3vssRtvvDHD05s1a9a+fftQWH7xxRcjAAAgTbb03zv9O8J/zffbb78ItqvMn8PQ07hx44hMBg8e7N8sAACJ4hRoAAAAEkEABgAAIBEEYAAAABJBAAYAACARBGAAAAASYYsF4Pz58y9dujSC7WfJkiXhc5ihM1++fMuWLYv4s19++SUcmQgAAJJkiwXgEiVKzJ49O4Lt56effipevHiGztAzb968iD+bO3du5p8gBgCAf7ctFoB322238F/qyZMnhypcBNtW+NSFz174BJYpUybDqrJlyy5atGj69OnqwLFwHMLRCMck87ECAIB/t2xr1qyJtpAVK1aE/1iHKpxzodnG8ufPHyq9IdHlzp0789rwyZw2bVr4ZMrA0bpzwsOxCt8LrPdYAQDAv9iWDMAAAACww3IXaAAAABJBAAYAACARBGAAAAASQQAGAAAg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">
+<p><strong>Fix:</strong> Ensure every HTML document has a lang attribute</p>
+</div>
+<h3>3.3.2 Labels or Instructions <span class="note">(level A &middot; 1 failure(s))</span></h3>
+<div class="card">
+<h4>Form control is labelled by its placeholder only <span class="chip serious">serious</span></h4>
+<p class="kv">index.html &middot; <code>html &gt; body &gt; header &gt; form &gt; input</code></p>
+<p class="kv">Detected by form-labels</p>
+<pre>&lt;input type=&quot;search&quot;&gt;</pre>
+<ul>
+<li>only name available is the placeholder &quot;Search products&quot;</li>
+<li>the label vanishes once the shopper starts typing</li>
+</ul>
+<img class="shot" alt="Form control is labelled by its placeholder only" src="data:image/png;base64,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">
+<p><strong>Fix:</strong> Add a visible &lt;label&gt;. Keep the placeholder as a hint, not as the label.</p>
+</div>
+<h3>4.1.2 Name, Role, Value <span class="note">(level A &middot; 2 failure(s))</span></h3>
+<div class="card">
+<h4>Link has no accessible name <span class="chip critical">critical</span></h4>
+<p class="kv">index.html &middot; <code>html &gt; body &gt; header &gt; a:nth-of-type(2)</code></p>
+<p class="kv">Detected by link-names</p>
+<pre>&lt;a href=&quot;cart.html&quot;&gt;</pre>
+<ul>
+<li>no text, aria-label, aria-labelledby, title or image alt to name it</li>
+<li>assistive tech announces it as just &quot;a&quot;</li>
+</ul>
+<img class="shot" alt="Link has no accessible name" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB0AAAAvCAIAAACQQ1b+AAAAN0lEQVR4nOzWoREAMAgEQZJJ41ROJBaD29M/q/9VVSx0Yycul8vlcrlcbpc53x6/j8vlcrmDPgAAAP//qzm89AAAAAZJREFUAwBXdwdcnJqpuAAAAABJRU5ErkJggg==">
+<p><strong>Fix:</strong> Add an aria-label describing the destination or action, or visible text. If it is an icon, the label is what the icon means, not what it looks like.</p>
+</div>
+<div class="card">
+<h4>Form control has no accessible name <span class="chip critical">critical</span></h4>
+<p class="kv">product-coat.html &middot; <code>html &gt; body &gt; main &gt; form &gt; input</code></p>
+<p class="kv">Detected by form-labels, axe</p>
+<pre>&lt;input type=&quot;number&quot;&gt;</pre>
+<ul>
+<li>no label element, aria-label, aria-labelledby or title</li>
+<li>assistive tech announces this as an unlabelled field</li>
+</ul>
+<img class="shot" alt="Form control has no accessible name" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPUAAAA7CAIAAAAsMVv2AAACN0lEQVR4nOzdsariQBSA4clyQUjEwiJBooXaWfgGYm1r6RP4jla+gVjYmcYIJpAUEgVt3AMLF0ncZbME4x7+rxAZgza/wxjj+PV4PAyg1A8D6EXf0Iy+oRl9QzP6hmb0Dc3oG5rRNzSjb2hG39CMvqEZfUMz+oZmX6WOvt1ux+MxiqLL5WKAN3Icx/M83/cbjUbxUSkzDEMp83q9Po9bf399rDzFdrttt9vyMs1m0wBvlGWZ5Jum6Xg8ziUuZW42m1arJXHatv38UIm+gyCQ28FgYICaSIRS7HA4fB7c7/f3+73b7RaPL7H+lnePzNwGqI/runEc5walTJm5Xx5fYv0ta25ZAxmgPrIwLn72kzV3blnyjfMn0Iy+oRl9QzP6hmb0Dc3oG5pV2becmJzNZpZlnU4nA3yAyvper9fT6bTf7xvgY1TWd5Ikq9VqsVgY4GNU1vd8Pn95AQBQIz5fQjP6hmb0Dc3oG5rRNzSrrO/RaCTf7EwmE7nf6XTk/nK5NECtyv2++A92u50BPgzrE2hG39CMvqEZfUMz+oZmJfp2HCfLMgPURwosblJi23ZuW7ZvJfr2PC+KIgPUJ45j13VzgzKSpunL40v07fu+PEsQBMzieD+pTtpLkqR4GXav1zufz2EYFmdxq9T/z//apVPeQ+wfizeTZYnM0xL37/aPPRwOUua/7x8L/Hc4fwLN6Bua0Tc0o29oRt/QjL6hGX1DM/qGZvQNzegbmtE3NKNvaEbf0OwnAAAA//8c9YhFAAAABklEQVQDAPKTtaQtUY7nAAAAAElFTkSuQmCC">
+<p><strong>Fix:</strong> Give it a real &lt;label for&gt; (preferred) or an aria-label. Say what the field is for.</p>
+</div>
+<h2>Proposed fixes</h2>
+<div class="card">
+<h4>Deterministic fixes: 3 alt attribute(s), 3 control name(s), 1 icon-only control name(s), focus style added</h4>
+<p class="kv">Fixer <code>fake</code> &middot; status proposed &middot; <code>index.html</code> <code>product-coat.html</code> <code>product.html</code> <code>style.css</code></p>
+<ul>
+<li>Added a :focus-visible rule to style.css. Check it against the store&#39;s brand colours.</li>
+<li>Not touched by the deterministic fixer, needs a person: axe:color-contrast, axe:html-has-lang, contrast-below-minimum, img-alt-is-filename, img-alt-generic, positive-tabindex, focus-order-mismatch, link-ambiguous-text. Contrast, alt-text meaning and ambiguous link text depend on content or design intent, so a machine should not invent them.</li>
+<li>Added aria-label to 3 form control(s). A visible &lt;label&gt; is the better long-term fix.</li>
+</ul>
+<pre>diff --git a/index.html b/index.html
+index 00265c8..9762ef1 100644
+--- a/index.html
++++ b/index.html
+@@ -10,15 +10,15 @@
+ &lt;header&gt;
+   &lt;a class=&quot;logo&quot; href=&quot;index.html&quot;&gt;Northwind Outfitters&lt;/a&gt;
+   &lt;form class=&quot;search&quot; action=&quot;index.html&quot; role=&quot;search&quot;&gt;
+-    &lt;input type=&quot;search&quot; name=&quot;q&quot; placeholder=&quot;Search products&quot;&gt;
++    &lt;input type=&quot;search&quot; name=&quot;q&quot; placeholder=&quot;Search products&quot; aria-label=&quot;Q&quot;&gt;
+     &lt;button type=&quot;submit&quot;&gt;Search&lt;/button&gt;
+   &lt;/form&gt;
+-  &lt;a class=&quot;cart&quot; href=&quot;cart.html&quot;&gt;&lt;img src=&quot;images/cart.png&quot; alt=&quot;&quot;&gt;&lt;/a&gt;
++  &lt;a class=&quot;cart&quot; href=&quot;cart.html&quot; aria-label=&quot;Cart&quot;&gt;&lt;img src=&quot;images/cart.png&quot; alt=&quot;&quot;&gt;&lt;/a&gt;
+ &lt;/header&gt;
+ &lt;main&gt;
+   &lt;h2&gt;Winter collection&lt;/h2&gt;
+   &lt;p class=&quot;price-note&quot;&gt;Prices include GST.&lt;/p&gt;
+-  &lt;img class=&quot;hero&quot; src=&quot;images/hero.png&quot; width=&quot;600&quot; height=&quot;200&quot;&gt;
++  &lt;img class=&quot;hero&quot; src=&quot;images/hero.png&quot; width=&quot;600&quot; height=&quot;200&quot; alt=&quot;Hero&quot;&gt;
+   &lt;ul class=&quot;products&quot;&gt;
+     &lt;li&gt;
+       &lt;img src=&quot;images/shirt.png&quot; width=&quot;120&quot; height=&quot;120&quot; alt=&quot;shirt.png&quot;&gt;
+diff --git a/product-coat.html b/product-coat.html
+index fbf3f8d..8e53c93 100644
+--- a/product-coat.html
++++ b/product-coat.html
+@@ -12,11 +12,11 @@
+ &lt;/header&gt;
+ &lt;main&gt;
+   &lt;h1&gt;Wool coat&lt;/h1&gt;
+-  &lt;img class=&quot;product&quot; src=&quot;images/coat.png&quot; width=&quot;240&quot; height=&quot;240&quot;&gt;
++  &lt;img class=&quot;product&quot; src=&quot;images/coat.png&quot; width=&quot;240&quot; height=&quot;240&quot; alt=&quot;Coat&quot;&gt;
+   &lt;p class=&quot;price&quot;&gt;Rs 2,400&lt;/p&gt;
+   &lt;p&gt;Brushed cotton, relaxed fit. Made in India.&lt;/p&gt;
+   &lt;form action=&quot;product.html&quot;&gt;
+-    &lt;input type=&quot;number&quot; name=&quot;quantity&quot; min=&quot;1&quot; value=&quot;1&quot;&gt;
++    &lt;input type=&quot;number&quot; name=&quot;quantity&quot; min=&quot;1&quot; value=&quot;1&quot; aria-label=&quot;Quantity&quot;&gt;
+     &lt;button type=&quot;submit&quot;&gt;Add to cart&lt;/button&gt;
+   &lt;/form&gt;
+   &lt;p class=&quot;price-note&quot;&gt;Free returns within 30 days.&lt;/p&gt;
+diff --git a/product.html b/product.html
+index af74d2b..8855371 100644
+--- a/product.html
++++ b/product.html
+@@ -12,11 +12,11 @@
+ &lt;/header&gt;
+ &lt;main&gt;
+   &lt;h1&gt;Flannel shirt&lt;/h1&gt;
+-  &lt;img class=&quot;product&quot; src=&quot;images/shirt.png&quot; width=&quot;240&quot; height=&quot;240&quot;&gt;
++  &lt;img class=&quot;product&quot; src=&quot;images/shirt.png&quot; width=&quot;240&quot; height=&quot;240&quot; alt=&quot;Shirt&quot;&gt;
+   &lt;p class=&quot;price&quot;&gt;Rs 2,400&lt;/p&gt;
+   &lt;p&gt;Brushed cotton, relaxed fit. Made in India.&lt;/p&gt;
+   &lt;form action=&quot;product.html&quot;&gt;
+-    &lt;input type=&quot;number&quot; name=&quot;quantity&quot; min=&quot;1&quot; value=&quot;1&quot;&gt;
++    &lt;input type=&quot;number&quot; name=&quot;quantity&quot; min=&quot;1&quot; value=&quot;1&quot; aria-label=&quot;Quantity&quot;&gt;
+     &lt;button type=&quot;submit&quot;&gt;Add to cart&lt;/button&gt;
+   &lt;/form&gt;
+   &lt;p class=&quot;price-note&quot;&gt;Free returns within 30 days.&lt;/p&gt;
+diff --git a/style.css b/style.css
+index 14128e5..d89dbd3 100644
+--- a/style.css
++++ b/style.css
+@@ -12,3 +12,15 @@ main { padding: 24px; max-width: 760px; }
+ .products { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; list-style: none; padding: 0; }
+ .products li { display: flex; flex-direction: column; gap: 6px; }
+ footer { padding: 24px; border-top: 1px solid #ddd; display: flex; gap: 16px; }
++
++/* AccessPatch: visible focus indicator on every interactive element (WCAG 2.4.7) */
++a:focus-visible,
++button:focus-visible,
++input:focus-visible,
++select:focus-visible,
++textarea:focus-visible,
++summary:focus-visible,
++[tabindex]:focus-visible {
++  outline: 2px solid #1a1a1a;
++  outline-offset: 2px;
++}</pre>
+</div>
+<h2>Before and after</h2>
+<p>Patch applied to a clean copy and rescanned: <strong>31</strong> failure(s) before, <strong>15</strong> after.</p>
+<p><strong>No longer reproduce:</strong></p><ul>
+<li>1.1.1 Non-text Content: Images must have alternative text on <code>html &gt; body &gt; main &gt; img</code></li>
+<li>2.4.4 Link Purpose (In Context): Links must have discernible text on <code>html &gt; body &gt; header &gt; a:nth-of-type(2)</code></li>
+<li>3.3.2 Labels or Instructions: Form control is labelled by its placeholder only on <code>html &gt; body &gt; header &gt; form &gt; input</code></li>
+<li>1.1.1 Non-text Content: Image has no alt attribute on <code>html &gt; body &gt; main &gt; img</code></li>
+<li>2.4.7 Focus Visible: Focused element shows no visible focus indicator on <code>html &gt; body &gt; header &gt; form &gt; button</code></li>
+<li>4.1.2 Name, Role, Value: Link has no accessible name on <code>html &gt; body &gt; header &gt; a:nth-of-type(2)</code></li>
+<li>1.1.1 Non-text Content: Images must have alternative text on <code>html &gt; body &gt; main &gt; img</code></li>
+<li>4.1.2 Name, Role, Value: Form elements must have labels on <code>html &gt; body &gt; main &gt; form &gt; input</code></li>
+<li>4.1.2 Name, Role, Value: Form control has no accessible name on <code>html &gt; body &gt; main &gt; form &gt; input</code></li>
+<li>1.1.1 Non-text Content: Image has no alt attribute on <code>html &gt; body &gt; main &gt; img</code></li>
+<li>2.4.7 Focus Visible: Focused element shows no visible focus indicator on <code>html &gt; body &gt; main &gt; form &gt; button</code></li>
+<li>1.1.1 Non-text Content: Images must have alternative text on <code>html &gt; body &gt; main &gt; img</code></li>
+<li>4.1.2 Name, Role, Value: Form elements must have labels on <code>html &gt; body &gt; main &gt; form &gt; input</code></li>
+<li>4.1.2 Name, Role, Value: Form control has no accessible name on <code>html &gt; body &gt; main &gt; form &gt; input</code></li>
+<li>1.1.1 Non-text Content: Image has no alt attribute on <code>html &gt; body &gt; main &gt; img</code></li>
+<li>2.4.7 Focus Visible: Focused element shows no visible focus indicator on <code>html &gt; body &gt; main &gt; form &gt; button</code></li>
+</ul>
+<p><strong>Still reproduce:</strong></p><ul>
+<li>1.4.3 Contrast (Minimum): Elements must meet minimum color contrast ratio thresholds on <code>html &gt; body &gt; main &gt; p</code></li>
+<li>3.1.1 Language of Page: &lt;html&gt; element must have a lang attribute on <code>html</code></li>
+<li>1.4.3 Contrast (Minimum): Text contrast is below the WCAG 2.2 AA minimum on <code>html &gt; body &gt; main &gt; p</code></li>
+<li>1.1.1 Non-text Content: Alt text is a file name, not a description on <code>html &gt; body &gt; main &gt; ul &gt; li:nth-of-type(1) &gt; img</code></li>
+<li>1.1.1 Non-text Content: Alt text is generic on <code>html &gt; body &gt; main &gt; ul &gt; li:nth-of-type(2) &gt; img</code></li>
+<li>2.4.3 Focus Order: Positive tabindex overrides the natural focus order on <code>html &gt; body &gt; footer &gt; a:nth-of-type(1)</code></li>
+<li>2.4.3 Focus Order: Tab order does not follow the visual order on <code>html &gt; body &gt; header &gt; a:nth-of-type(1)</code></li>
+<li>2.4.7 Focus Visible: Focused element shows no visible focus indicator on <code>html &gt; body &gt; header &gt; a:nth-of-type(2)</code></li>
+<li>2.4.4 Link Purpose (In Context): &quot;read more&quot; links to 2 different pages on <code>html &gt; body &gt; main &gt; ul &gt; li:nth-of-type(1) &gt; a</code></li>
+<li>1.4.3 Contrast (Minimum): Elements must meet minimum color contrast ratio thresholds on <code>html &gt; body &gt; main &gt; p:nth-of-type(3)</code></li>
+<li>3.1.1 Language of Page: &lt;html&gt; element must have a lang attribute on <code>html</code></li>
+<li>1.4.3 Contrast (Minimum): Text contrast is below the WCAG 2.2 AA minimum on <code>html &gt; body &gt; main &gt; p:nth-of-type(3)</code></li>
+<li>1.4.3 Contrast (Minimum): Elements must meet minimum color contrast ratio thresholds on <code>html &gt; body &gt; main &gt; p:nth-of-type(3)</code></li>
+<li>3.1.1 Language of Page: &lt;html&gt; element must have a lang attribute on <code>html</code></li>
+<li>1.4.3 Contrast (Minimum): Text contrast is below the WCAG 2.2 AA minimum on <code>html &gt; body &gt; main &gt; p:nth-of-type(3)</code></li>
+</ul>
+<h2>What automated checking cannot catch</h2><ul>
+<li>Whether alt text actually describes the product. A machine can tell that alt text is missing or is a file name; it cannot tell that &quot;blue shirt&quot; is the wrong description for a red one.</li>
+<li>Whether the reading order makes sense to a person. Focus order can be measured; comprehension cannot.</li>
+<li>Anything behind a login, a checkout, a payment step or a captcha. This run only sees pages it can open without credentials.</li>
+<li>Interaction that needs a real user: drag and drop, hover-only menus, live chat, video captions, error recovery after a failed payment.</li>
+<li>Contrast for text painted over a photograph or gradient. That was skipped here rather than guessed.</li>
+<li>Cognitive load, plain language, consistent help and error-message quality, which need a person reading the page with a task in mind.</li>
+</ul>
+<h2>What this is not</h2><ul>
+<li>Not a compliance certificate, and not evidence of one.</li>
+<li>Not an overlay: every fix here is a change to the site's own code, not a script that patches the page at runtime.</li>
+<li>Not a statement that any page is accessible. It is a list of failures found on a sample of pages by specific automated checks, with the evidence for each.</li>
+</ul>
+<h2>Run details</h2><ul>
+<li>Entry: <code>file:///downloads/accesspatch/fixtures/broken-store/index.html</code></li>
+<li>Pages scanned: 3 (a sample, not a crawl of the whole store)</li>
+<li>Fixer: fake (deterministic fixer, no model, no key)</li>
+</ul>
+<footer>AccessPatch 0.1.0 &middot; 2026-12-20T20:19:46.944Z</footer>
+</div></body></html>
