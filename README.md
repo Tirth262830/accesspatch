@@ -30,13 +30,20 @@ Patch:  examples/demo-report/patches/all.patch
 Verified: 16 of 31 failure(s) no longer reproduce after the patch
 ```
 
-## The thing nobody sells
+## Where this sits
 
-Every accessibility product on the market sells the same two things: a badge, or a script that rewrites your page after it loads. Both let a store say "we handle accessibility" without changing a line of code. One of them got its vendor fined.
+Source-level accessibility remediation is not a new idea and this repo does not invent it. TestParty's Bouncer Plus already scans a repository and opens pull requests with AI-generated fixes for a team to review ([docs.testparty.ai](https://docs.testparty.ai)), and their write-up on the approach describes exactly this shape of work: repair the code the browser actually reads, then have the store's own people review the patch ([testparty.ai](https://testparty.ai/blog/source-code-accessibility-remediation)). Overlays and audit-only scanners are the other two categories. All three exist.
 
-In January 2025 the FTC ordered accessiBe to pay $1 million over claims that its automated widget could make a website compliant with WCAG, and the order bans that claim outright ([FTC press release](https://www.ftc.gov/news-events/news/press-releases/2025/01?page=2), [the order itself](https://search.ftc.gov/system/files/ftc_gov/pdf/d-o.222_3156_-_accessibe_final_consent_package_without_signatures-2.pdf)). In December 2026 the FTC opened a claims process for businesses that bought it ([FTC](https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-announces-claims-process-companies-harmed-accessibes-deceptive-promises-about-its-automated-web)).
+What this repo demonstrates is a small, honest version of the source-fix loop that runs on one machine with no account and no API key:
 
-A store still has a shopper who cannot check out with a keyboard, and a developer who has to fix it. That is the work AccessPatch sells: the fix, in the store's own code, with the evidence that it was broken and the evidence that it is not.
+- a deterministic scan of a deliberately broken storefront: three pages, 31 reproduced automated findings, 16 distinct after dedupe, the same 31 on a second run;
+- a patch generated from those findings that applies cleanly to an untouched copy of the site;
+- a rescan of the patched copy: 15 findings, so the before-and-after is measured rather than asserted;
+- a report that cannot claim a site is accessible or compliant, because a guard refuses to write one that does.
+
+That is the whole claim. Not that the problem is unsolved, not that this beats a funded product with a sales team and a support desk, and not a statement about any real store: every number above comes from fixtures in this repository.
+
+The compliance claim is the part worth being careful about. The FTC's final order against accessiBe, issued 21 April 2025 in docket C-4817, requires $1,000,000 and bans any representation that its automated product can make a website compliant with WCAG ([the order](https://search.ftc.gov/system/files/ftc_gov/pdf/d-o.222_3156_-_accessibe_final_consent_package_without_signatures-2.pdf)). The settlement was announced in January 2025 ([FTC press release](https://www.ftc.gov/news-events/news/press-releases/2025/01?page=2)), and in December 2026 the FTC opened a compensation claims process for businesses that bought it ([FTC](https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-announces-claims-process-companies-harmed-accessibes-deceptive-promises-about-its-automated-web)). Whatever an automated tool does, that is not a claim it should be making. AccessPatch does not make it, and `assertNoClaims()` stops a report that tries.
 
 ## What it does
 
@@ -149,10 +156,10 @@ And the product never says a site is accessible or compliant. It says: this elem
 - It does not certify anything, and it is not evidence of compliance with WCAG, the ADA, the EAA or any other law.
 - It does not catch what automation cannot: whether alt text describes the right thing, whether the reading order makes sense, anything behind a login or a payment step, captions, or plain language.
 - It samples a few pages. It is not a crawl of a whole store, and a clean result on three pages is not a clean store.
-- It does not open pull requests yet. It writes a patch that applies with `git apply`, plus the branch-and-PR commands. Wiring it to a store's own GitHub repository is the next piece.
+- It does not open pull requests. It writes a patch that applies with `git apply`, plus the branch-and-PR commands. Opening a draft pull request against a store's repository is future work, and it is table stakes in this category rather than a differentiator.
 
 ## Status
 
-Working end to end against local fixtures, with 41 tests and no network in the suite. The scanner, orchestrator, report and deterministic fixer are exercised in CI-style tests. The Claude Code fixer is exercised up to the point where a real `claude` binary and a real subscription are needed, which is the honest boundary: everything up to the model call is tested, and the model call itself needs your account.
+Working end to end against the local fixtures in this repository, with 41 tests and no network in the suite. Every finding and every number quoted here comes from those fixtures; nothing here has been run against a real store. The scanner, orchestrator, report and deterministic fixer are exercised in CI-style tests. The Claude Code fixer is exercised up to the point where a real `claude` binary and a real subscription are needed, which is the honest boundary: everything up to the model call is tested, and the model call itself needs your account.
 
 MIT.

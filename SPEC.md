@@ -91,7 +91,7 @@ AccessPatch does not, and must not:
 
 `src/report/claims.ts` enforces the wording. Every generated report is scanned for compliance claims, certificate claims, guarantee claims and overlay language before it is written; if any appear, report generation throws instead of shipping. The negation forms the report itself uses ("not an overlay", "does not certify compliance") are allowed.
 
-The rule exists because the law now says so. The FTC's January 2025 order against accessiBe bans the claim that an automated product "can make any website compliant with WCAG" ([order](https://search.ftc.gov/system/files/ftc_gov/pdf/d-o.222_3156_-_accessibe_final_consent_package_without_signatures-2.pdf)). A product that sells fixes instead of certificates does not need that claim.
+The rule exists because the law now says so. The FTC's final order against accessiBe, issued 21 April 2025 in docket C-4817, bans the claim that an automated product "can make any website compliant with WCAG" ([order](https://search.ftc.gov/system/files/ftc_gov/pdf/d-o.222_3156_-_accessibe_final_consent_package_without_signatures-2.pdf)). A product that sells fixes instead of certificates does not need that claim.
 
 ## 7. What automated checking cannot catch
 
