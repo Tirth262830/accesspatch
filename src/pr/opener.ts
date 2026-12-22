@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { cp, mkdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { stageEvidence, type EvidenceImage } from "./evidence.js";
+import { createGitAuth } from "./git-auth.js";
 import { PatchDoesNotApplyError, PullRequestError, type PullRequestClient } from "./types.js";
 
 /**
@@ -38,6 +39,8 @@ export interface OpenPullRequestInput {
   evidenceCommitMessage?: string;
   renderTitle: () => string;
   renderBody: (context: { headSha: string; images: EvidenceImage[] }) => string;
+  /** A token for a private repository's clone and push. Never written to the checkout. */
+  token?: string;
   /** Prepare and check everything, then stop before pushing anything. */
   dryRun?: boolean;
   log?: (line: string) => void;
@@ -60,13 +63,13 @@ export interface OpenedPullRequest {
 
 const IDENTITY = ["-c", "user.name=AccessPatch", "-c", "user.email=accesspatch@users.noreply.github.com"];
 
-function git(args: string[], cwd: string): string {
+function git(args: string[], cwd: string, env: NodeJS.ProcessEnv): string {
   return execFileSync("git", args, {
     cwd,
     encoding: "utf8",
     maxBuffer: 32 * 1024 * 1024,
     stdio: ["ignore", "pipe", "pipe"],
-    env: { ...process.env, GIT_TERMINAL_PROMPT: "0", GIT_CONFIG_NOSYSTEM: "1" },
+    env,
   });
 }
 
@@ -83,8 +86,8 @@ function failingFiles(detail: string): string[] {
   return [...files];
 }
 
-function changedSomething(dir: string): boolean {
-  return git(["status", "--porcelain"], dir).trim().length > 0;
+function changedSomething(dir: string, env: NodeJS.ProcessEnv): boolean {
+  return git(["status", "--porcelain"], dir, env).trim().length > 0;
 }
 
 export async function openDraftPullRequest(input: OpenPullRequestInput): Promise<OpenedPullRequest> {
@@ -96,18 +99,21 @@ export async function openDraftPullRequest(input: OpenPullRequestInput): Promise
   }
 
   const repo = await input.client.getRepository();
+  const auth = await createGitAuth(input.token);
+  const env = auth.env;
   const work = join(input.scratchDir, "repo");
   await mkdir(input.scratchDir, { recursive: true });
   await rm(work, { recursive: true, force: true });
 
+  try {
   if (input.checkout.kind === "clone") {
     const url = `https://github.com/${repo.owner}/${repo.repo}.git`;
     log(`Cloning ${repo.owner}/${repo.repo} at ${input.base}`);
-    git(["clone", "--quiet", "--depth", "1", "--branch", input.base, url, work], input.scratchDir);
-    git(["checkout", "-q", "-b", input.branch], work);
+    git(["clone", "--quiet", "--depth", "1", "--branch", input.base, url, work], input.scratchDir, env);
+    git(["checkout", "-q", "-b", input.branch], work, env);
   } else {
     await cp(input.checkout.dir, work, { recursive: true });
-    git(["checkout", "-q", "-B", input.branch], work);
+    git(["checkout", "-q", "-B", input.branch], work, env);
   }
 
   const directory = normaliseRepoPath(input.repoPath);
@@ -120,7 +126,7 @@ export async function openDraftPullRequest(input: OpenPullRequestInput): Promise
   };
 
   try {
-    git(applyArgs(true), work);
+    git(applyArgs(true), work, env);
   } catch (error) {
     const stderr = String((error as { stderr?: string }).stderr ?? "");
     const detail = (stderr || (error as Error).message).trim();
@@ -134,14 +140,14 @@ export async function openDraftPullRequest(input: OpenPullRequestInput): Promise
     );
   }
 
-  git(applyArgs(false), work);
-  git(["add", "-A"], work);
-  if (!changedSomething(work)) {
+  git(applyArgs(false), work, env);
+  git(["add", "-A"], work, env);
+  if (!changedSomething(work, env)) {
     throw new PullRequestError(
       "The patch applied but changed nothing in the checkout, so there is nothing to open a pull request for.",
     );
   }
-  git([...IDENTITY, "commit", "-q", "-m", input.commitMessage], work);
+  git([...IDENTITY, "commit", "-q", "-m", input.commitMessage], work, env);
 
   let evidencePaths: string[] = [];
   const images = input.images ?? [];
@@ -149,7 +155,7 @@ export async function openDraftPullRequest(input: OpenPullRequestInput): Promise
     evidencePaths = await stageEvidence(work, images);
     // -f because a store's .gitignore may exclude dot-directories; evidence that
     // silently does not get committed would leave broken images in the body.
-    git(["add", "-f", ...evidencePaths], work);
+    git(["add", "-f", ...evidencePaths], work, env);
     git(
       [
         ...IDENTITY,
@@ -160,6 +166,7 @@ export async function openDraftPullRequest(input: OpenPullRequestInput): Promise
           "chore(accesspatch): add the before and after screenshots for this scan\n\nEvidence only. This commit can be dropped before merging.",
       ],
       work,
+      env,
     );
   }
 
@@ -183,8 +190,18 @@ export async function openDraftPullRequest(input: OpenPullRequestInput): Promise
     };
   }
 
-  log(`Pushing ${input.branch}`);
-  const { sha } = await input.client.pushBranch({ dir: work, branch: input.branch });
+  // The branch name carries a hash of the patch, so a branch that already exists
+  // holds the same change. Push once and reuse it: AccessPatch never force-pushes,
+  // and a second push of a new commit on the same base would be rejected anyway.
+  const alreadyPushed = await input.client.getBranchSha(input.branch);
+  let sha: string;
+  if (alreadyPushed) {
+    log(`Branch ${input.branch} is already on the remote at ${alreadyPushed.slice(0, 7)}; reusing it instead of pushing again.`);
+    sha = alreadyPushed;
+  } else {
+    log(`Pushing ${input.branch}`);
+    sha = (await input.client.pushBranch({ dir: work, branch: input.branch })).sha;
+  }
   const body = input.renderBody({ headSha: sha, images });
 
   const existing = await input.client.findOpenPullRequest({ head: input.branch, base: input.base });
@@ -199,7 +216,7 @@ export async function openDraftPullRequest(input: OpenPullRequestInput): Promise
       url: updated.url,
       draft: updated.draft,
       reused: true,
-      pushed: true,
+      pushed: !alreadyPushed,
       dryRun: false,
       title,
       body,
@@ -241,10 +258,13 @@ export async function openDraftPullRequest(input: OpenPullRequestInput): Promise
     url: opened.url,
     draft: opened.draft,
     reused: false,
-    pushed: true,
+    pushed: !alreadyPushed,
     dryRun: false,
     title,
     body,
     evidencePaths,
   };
+  } finally {
+    await auth.cleanup();
+  }
 }

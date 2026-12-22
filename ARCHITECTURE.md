@@ -181,6 +181,7 @@ patch --> clone base --> git apply --check --> apply --> commit --> push --> dra
 | --- | --- |
 | `src/pr/branch.ts` | The branch name: deterministic from target, date and patch, and valid as a git ref |
 | `src/pr/token.ts` | Reading the token from the environment, redacting it, fingerprinting it for a log line |
+| `src/pr/git-auth.ts` | The askpass helper: the token reaches git through the child's environment, never a remote URL or the checkout |
 | `src/pr/body.ts` | The pull request body, in the required order, with `assertNoClaims()` at the end |
 | `src/pr/diff-summary.ts` | Parsing the patch, and pairing a failing element with the line that replaced it |
 | `src/pr/evidence.ts` | Collecting the before and after screenshots and putting them on the branch |

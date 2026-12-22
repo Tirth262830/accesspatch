@@ -137,7 +137,8 @@ That creates `accesspatch/<target>-<date>-<hash>`, clones the base branch, appli
 
 - **If the patch does not apply cleanly, it stops.** Nothing is pushed and no pull request is opened; the error names the files that failed. There is no three-way merge and no improvisation.
 - **It never merges, never force-pushes, and never commits to the base branch.** Opening a pull request as a draft is the end of the flow.
-- **A re-run updates the pull request it already opened.** The branch name is derived from the target, the date and the patch, so the same change lands on the same branch and the same pull request instead of a second one.
+- **A re-run updates the pull request it already opened.** The branch name is derived from the target, the date and the patch, so the same change lands on the same branch and the same pull request instead of a second one. A branch that is already on the remote is reused rather than pushed again, because a second push from a fresh clone could only be a force-push.
+- **A private repository works the same way.** The token authenticates the clone as well as the push, through the same askpass helper.
 - **`--dry-run`** does everything except the push: it clones the base branch, checks that the patch applies, builds the commit, and writes the title and body to `report-dir/pr-title.txt` and `pr-body.md`.
 
 The body is the part a reviewer reads, in this order:
@@ -205,6 +206,6 @@ And the product never says a site is accessible or compliant. It says: this elem
 
 ## Status
 
-Working end to end against the local fixtures in this repository, with 72 tests and no network in the suite. The pull request path is exercised against a fake GitHub client and a local git repository, so the branch, the commit, the patch-applies check, the draft flag, the comment reuse and the does-not-apply path all run in the suite without a token or a network call. Every finding and every number quoted here comes from those fixtures; nothing here has been run against a real store. The scanner, orchestrator, report, deterministic fixer and pull request flow are exercised in CI-style tests. The Claude Code fixer is exercised up to the point where a real `claude` binary and a real subscription are needed, which is the honest boundary: everything up to the model call is tested, and the model call itself needs your account.
+Working end to end against the local fixtures in this repository, with 73 tests and no network in the suite. The pull request path is exercised against a fake GitHub client and a local git repository, so the branch, the commit, the patch-applies check, the draft flag, the comment reuse and the does-not-apply path all run in the suite without a token or a network call. Every finding and every number quoted here comes from those fixtures; nothing here has been run against a real store. The scanner, orchestrator, report, deterministic fixer and pull request flow are exercised in CI-style tests. The Claude Code fixer is exercised up to the point where a real `claude` binary and a real subscription are needed, which is the honest boundary: everything up to the model call is tested, and the model call itself needs your account.
 
 MIT.

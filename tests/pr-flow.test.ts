@@ -194,6 +194,16 @@ describe("opening a pull request", () => {
     expect(client.pullRequests).toHaveLength(1);
   });
 
+  it("reuses a branch that is already pushed instead of pushing it again", async () => {
+    const client = new FakeGitHubClient({ branches: { [BRANCH]: "c".repeat(40) } });
+    const { result } = await run({ client });
+    expect(result.pushed).toBe(false);
+    expect(result.headSha).toBe("c".repeat(40));
+    expect(client.callsTo("pushBranch")).toHaveLength(0);
+    expect(client.callsTo("openPullRequest")).toHaveLength(1);
+    expect(result.body).toBe(`body for ${"c".repeat(40)}`);
+  });
+
   it("says which permission is missing when the token cannot open pull requests", async () => {
     class NoPullRequestPermission extends FakeGitHubClient {
       override async openPullRequest(): Promise<never> {

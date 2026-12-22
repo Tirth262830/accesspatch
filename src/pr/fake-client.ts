@@ -19,6 +19,8 @@ export interface FakeClientOptions {
   viewerLogin?: string;
   comments?: IssueComment[];
   pullRequests?: PullRequestRef[];
+  /** Branches that already exist on the "remote", with their head sha. */
+  branches?: Record<string, string>;
 }
 
 export interface RecordedCall {
@@ -36,6 +38,7 @@ export class FakeGitHubClient implements PullRequestClient {
   private readonly repo: string;
   private readonly defaultBranch: string;
   private readonly viewerLogin: string;
+  private readonly branches: Record<string, string>;
   private shaCounter = 0;
   private commentCounter = 1000;
 
@@ -44,6 +47,7 @@ export class FakeGitHubClient implements PullRequestClient {
     this.repo = options.repo ?? "storefront";
     this.defaultBranch = options.defaultBranch ?? "main";
     this.viewerLogin = options.viewerLogin ?? "accesspatch-bot";
+    this.branches = { ...(options.branches ?? {}) };
     this.comments = options.comments ? [...options.comments] : [];
     this.pullRequests = options.pullRequests ? [...options.pullRequests] : [];
   }
@@ -72,6 +76,7 @@ export class FakeGitHubClient implements PullRequestClient {
 
   async getBranchSha(branch: string): Promise<string | null> {
     this.record("getBranchSha", { branch });
+    if (this.branches[branch]) return this.branches[branch];
     return branch === this.defaultBranch ? "b".repeat(40) : null;
   }
 

@@ -235,9 +235,10 @@ async function runPrMode(context: PrContext): Promise<number> {
     afterEvidenceDir: join(outDir, "evidence-after"),
   });
 
+  const token = args.dryRun ? "" : resolveToken({ name: args.tokenEnv });
   const client: PullRequestClient = args.dryRun
     ? new FakeGitHubClient({ owner: repository.owner, repo: repository.repo })
-    : new GitHubApiClient({ owner: repository.owner, repo: repository.repo, token: resolveToken({ name: args.tokenEnv }) });
+    : new GitHubApiClient({ owner: repository.owner, repo: repository.repo, token });
 
   const base = args.base ?? (await client.getRepository()).defaultBranch;
   // A dry run has no token, so it clones the base branch the way anyone could.
@@ -266,6 +267,7 @@ async function runPrMode(context: PrContext): Promise<number> {
       checkout,
       scratchDir: join(outDir, "pr"),
       images,
+      token: args.dryRun ? undefined : token,
       renderTitle: () => {
         lastTitle = buildPullRequestTitle({
           model,
