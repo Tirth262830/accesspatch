@@ -133,6 +133,10 @@ pnpm dev scan https://shop.example.com --site-dir ./store --fixer claude-code \
   --pr --repo the-store/storefront --base main --repo-path storefront
 ```
 
+**Where this is proven, and where it stops.** Run against this repository with its own fine-grained token: `Contents: read and write` was enough for the clone, the commit and the push, and all three happened for real on `github.com`. Creation was refused on both routes, `POST /pulls` and the GraphQL `createPullRequest` mutation, with `Resource not accessible by personal access token`. For the command above to open its own pull request, the operator needs a token saved with **Pull requests: read and write** on the target repository, or a GitHub App installation with that permission. No code in `src/pr/` substitutes for it.
+
+[Pull request #2](https://github.com/Tirth262830/accesspatch/pull/2) is the review experience end to end: the body, the table, the inline before and after screenshots, the re-scan, and the findings comment the Action posts. Two identities did that work and it is worth knowing which: **AccessPatch produced the evidence, the body and the branch, and pushed them; the connected GitHub integration opened the draft**, because the token could not.
+
 That creates `accesspatch/<target>-<date>-<hash>`, clones the base branch, applies the patch to it, commits, pushes the branch, and opens a **draft** pull request against the base.
 
 - **If the patch does not apply cleanly, it stops.** Nothing is pushed and no pull request is opened; the error names the files that failed. There is no three-way merge and no improvisation.
