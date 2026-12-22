@@ -21,6 +21,8 @@ export interface FakeClientOptions {
   pullRequests?: PullRequestRef[];
   /** Branches that already exist on the "remote", with their head sha. */
   branches?: Record<string, string>;
+  /** Make `getViewer()` fail, the way an Actions installation token does. */
+  viewerUnavailable?: boolean;
 }
 
 export interface RecordedCall {
@@ -39,6 +41,7 @@ export class FakeGitHubClient implements PullRequestClient {
   private readonly defaultBranch: string;
   private readonly viewerLogin: string;
   private readonly branches: Record<string, string>;
+  private readonly viewerUnavailable: boolean;
   private shaCounter = 0;
   private commentCounter = 1000;
 
@@ -48,6 +51,7 @@ export class FakeGitHubClient implements PullRequestClient {
     this.defaultBranch = options.defaultBranch ?? "main";
     this.viewerLogin = options.viewerLogin ?? "accesspatch-bot";
     this.branches = { ...(options.branches ?? {}) };
+    this.viewerUnavailable = options.viewerUnavailable ?? false;
     this.comments = options.comments ? [...options.comments] : [];
     this.pullRequests = options.pullRequests ? [...options.pullRequests] : [];
   }
@@ -125,6 +129,9 @@ export class FakeGitHubClient implements PullRequestClient {
 
   async getViewer(): Promise<{ login: string }> {
     this.record("getViewer", {});
+    if (this.viewerUnavailable) {
+      throw new Error("GitHub refused GET /user: 403 Resource not accessible by integration");
+    }
     return { login: this.viewerLogin };
   }
 

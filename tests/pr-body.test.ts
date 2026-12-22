@@ -401,6 +401,28 @@ describe("the pull request comment", () => {
     expect(client.callsTo("updateComment")).toHaveLength(0);
   });
 
+  it("still finds its own comment when the token cannot say who it is, as in Actions", async () => {
+    const client = new FakeGitHubClient({
+      viewerUnavailable: true,
+      comments: [{ id: 42, body: `${SCAN_COMMENT_MARKER}\nfirst run`, author: "github-actions[bot]", url: "" }],
+    });
+    const result = await upsertScanComment(client, 7, `${SCAN_COMMENT_MARKER}\nsecond run`);
+    expect(result.action).toBe("updated");
+    expect(result.id).toBe(42);
+    expect(client.comments).toHaveLength(1);
+    expect(client.calledMethods()).not.toContain("createComment");
+  });
+
+  it("leaves a person's marked comment alone when it cannot tell who it is", async () => {
+    const client = new FakeGitHubClient({
+      viewerUnavailable: true,
+      comments: [{ id: 43, body: `${SCAN_COMMENT_MARKER}\nhand written`, author: "someone", url: "" }],
+    });
+    const result = await upsertScanComment(client, 7, `${SCAN_COMMENT_MARKER}\nmine`);
+    expect(result.action).toBe("created");
+    expect(client.comments.find((c) => c.id === 43)?.body).toContain("hand written");
+  });
+
   it("refuses a comment it could not find again", async () => {
     const client = new FakeGitHubClient();
     await expect(upsertScanComment(client, 7, "no marker here")).rejects.toThrow(/must start with/);

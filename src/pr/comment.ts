@@ -83,6 +83,22 @@ export interface CommentUpsertResult {
 }
 
 /**
+ * Who is posting. A personal token can ask (`GET /user`); the Actions
+ * installation token cannot, and refuses with 403. When the identity is
+ * unknown, an existing comment only counts as ours if it was written by a bot
+ * account, so a person's comment that happens to carry the marker is never
+ * edited.
+ */
+async function resolveViewer(client: PullRequestClient): Promise<string | null> {
+  try {
+    const viewer = await client.getViewer();
+    return viewer.login || null;
+  } catch {
+    return null;
+  }
+}
+
+/**
  * One comment per pull request. The previous run's comment is edited in place
  * when it is ours and carries the marker; anything else is left alone and a new
  * comment is created.
@@ -95,9 +111,10 @@ export async function upsertScanComment(
   if (!body.startsWith(SCAN_COMMENT_MARKER)) {
     throw new Error(`A scan comment must start with ${SCAN_COMMENT_MARKER} so a later run can find it again.`);
   }
-  const viewer = await client.getViewer();
+  const viewer = await resolveViewer(client);
   const comments = await client.listComments(issueNumber);
-  const mine = comments.filter((comment) => comment.author === viewer.login && comment.body.includes(SCAN_COMMENT_MARKER));
+  const marked = comments.filter((comment) => comment.body.includes(SCAN_COMMENT_MARKER));
+  const mine = viewer ? marked.filter((comment) => comment.author === viewer) : marked.filter((comment) => comment.author.endsWith("[bot]"));
   const existing = mine[mine.length - 1];
   if (existing) {
     const updated = await client.updateComment(existing.id, body);
