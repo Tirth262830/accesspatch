@@ -16,6 +16,8 @@ export interface RepositoryRef {
 
 export interface PullRequestRef {
   number: number;
+  /** GraphQL node id, when the host gave us one. */
+  nodeId?: string;
   url: string;
   title: string;
   body: string;
@@ -26,6 +28,7 @@ export interface PullRequestRef {
 
 export interface IssueComment {
   id: number;
+  nodeId?: string;
   body: string;
   author: string;
   url: string;

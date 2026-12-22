@@ -168,7 +168,7 @@ interface PullRequestClient {
 }
 ```
 
-`GitHubApiClient` implements it with `fetch` and one `git push`. `FakeGitHubClient` records every call and returns plausible answers. The git work itself (clone, `git apply --check`, commit) stays in `opener.ts` because it is the same for any host.
+`GitHubApiClient` implements it with `fetch` and one `git push`. Creating a pull request goes through GraphQL first and falls back to `POST /pulls`, because a token can be allowed on one and refused on the other; the fallback checks for an existing pull request first, so a lost response never becomes a second one. `FakeGitHubClient` records every call and returns plausible answers. The git work itself (clone, `git apply --check`, commit) stays in `opener.ts` because it is the same for any host.
 
 ```
 patch --> clone base --> git apply --check --> apply --> commit --> push --> draft PR

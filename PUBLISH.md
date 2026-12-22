@@ -40,7 +40,7 @@ gh repo create Tirth262830/accesspatch --public --source=. --push
 ```bash
 pnpm install
 pnpm exec playwright install chromium
-pnpm test          # 75 tests, local fixtures, no network
+pnpm test          # 79 tests, local fixtures, no network
 pnpm dev scan fixtures/broken-store --fixer fake
 ```
 
