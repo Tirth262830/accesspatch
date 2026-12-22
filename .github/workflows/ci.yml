@@ -10,9 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Pinned to the pnpm that made pnpm-lock.yaml. pnpm 9 rejects this repo's
+      # pnpm-workspace.yaml ("packages field missing or empty"), which made
+      # setup-node fail while resolving its cache directory.
       - uses: pnpm/action-setup@v4
         with:
-          version: 9
+          version: 12.30.1
       - uses: actions/setup-node@v4
         with:
           node-version: 22
