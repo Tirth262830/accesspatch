@@ -12,3 +12,15 @@ main { padding: 24px; max-width: 760px; }
 .products { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; list-style: none; padding: 0; }
 .products li { display: flex; flex-direction: column; gap: 6px; }
 footer { padding: 24px; border-top: 1px solid #ddd; display: flex; gap: 16px; }
+
+/* AccessPatch: visible focus indicator on every interactive element (WCAG 2.4.7) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #1a1a1a;
+  outline-offset: 2px;
+}
