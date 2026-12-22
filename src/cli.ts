@@ -244,35 +244,65 @@ async function runPrMode(context: PrContext): Promise<number> {
   const checkout: CheckoutSource = { kind: "clone" };
 
   log(`${args.dryRun ? "Preparing (dry run)" : "Preparing"} a pull request into ${repository.owner}/${repository.repo}@${base}`);
-  const result = await openDraftPullRequest({
-    client,
-    base,
-    branch,
-    commitMessage: commitMessage(model, verification),
-    patchPath: join(outDir, patches.combined),
-    repoPath: args.repoPath,
-    checkout,
-    scratchDir: join(outDir, "pr"),
-    images,
-    renderTitle: () => buildPullRequestTitle({ model, owner: repository.owner, repo: repository.repo, branch, base, headSha: "", images, diff: patchText }),
-    renderBody: ({ headSha, images: rendered }) =>
-      buildPullRequestBody({
-        model,
-        owner: repository.owner,
-        repo: repository.repo,
-        branch,
-        base,
-        headSha,
-        repoPath: args.repoPath,
-        images: rendered,
-        diff: patchText,
-      }),
-    dryRun: args.dryRun,
-    log: (line) => log(`  ${line}`),
-  });
+  // The body is the product, so it is kept even when opening the pull request
+  // fails: a reviewer can read exactly what would have been posted.
+  let lastTitle = "";
+  let lastBody = "";
+  const keep = async (): Promise<void> => {
+    if (!lastBody) return;
+    await writeFile(join(outDir, "pr-body.md"), lastBody, "utf8");
+    await writeFile(join(outDir, "pr-title.txt"), lastTitle + "\n", "utf8");
+  };
 
-  await writeFile(join(outDir, "pr-body.md"), result.body, "utf8");
-  await writeFile(join(outDir, "pr-title.txt"), result.title + "\n", "utf8");
+  let result;
+  try {
+    result = await openDraftPullRequest({
+      client,
+      base,
+      branch,
+      commitMessage: commitMessage(model, verification),
+      patchPath: join(outDir, patches.combined),
+      repoPath: args.repoPath,
+      checkout,
+      scratchDir: join(outDir, "pr"),
+      images,
+      renderTitle: () => {
+        lastTitle = buildPullRequestTitle({
+          model,
+          owner: repository.owner,
+          repo: repository.repo,
+          branch,
+          base,
+          headSha: "",
+          images,
+          diff: patchText,
+        });
+        return lastTitle;
+      },
+      renderBody: ({ headSha, images: rendered }) => {
+        lastBody = buildPullRequestBody({
+          model,
+          owner: repository.owner,
+          repo: repository.repo,
+          branch,
+          base,
+          headSha,
+          repoPath: args.repoPath,
+          images: rendered,
+          diff: patchText,
+        });
+        return lastBody;
+      },
+      dryRun: args.dryRun,
+      log: (line) => log(`  ${line}`),
+    });
+  } catch (error) {
+    await keep();
+    if (lastBody) log(`  the title and body it would have posted are in ${outDir}/pr-title.txt and pr-body.md`);
+    throw error;
+  }
+
+  await keep();
 
   process.stdout.write("\n");
   process.stdout.write(`Branch: ${result.branch} -> ${result.base}\n`);

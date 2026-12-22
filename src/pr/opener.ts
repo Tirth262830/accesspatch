@@ -207,13 +207,27 @@ export async function openDraftPullRequest(input: OpenPullRequestInput): Promise
     };
   }
 
-  const opened = await input.client.openPullRequest({
-    head: input.branch,
-    base: input.base,
-    title,
-    body,
-    draft: true,
-  });
+  let opened;
+  try {
+    opened = await input.client.openPullRequest({
+      head: input.branch,
+      base: input.base,
+      title,
+      body,
+      draft: true,
+    });
+  } catch (error) {
+    // A 403 here is almost always the token's permissions rather than the code,
+    // and the branch is already pushed, so say what to fix and what survived.
+    if (error instanceof PullRequestError && error.status === 403) {
+      throw new PullRequestError(
+        `${error.message}\n\nThe token can push but it cannot open pull requests: it needs "Pull requests: read and write" on this repository. ` +
+          `The branch ${input.branch} (${sha}) is pushed, so nothing is lost: give the token that permission and run the same command again.`,
+        403,
+      );
+    }
+    throw error;
+  }
   if (opened.draft !== true) {
     throw new PullRequestError(
       `The pull request was opened but not as a draft: ${opened.url}. Convert it to a draft before anyone reviews it.`,

@@ -194,6 +194,25 @@ describe("opening a pull request", () => {
     expect(client.pullRequests).toHaveLength(1);
   });
 
+  it("says which permission is missing when the token cannot open pull requests", async () => {
+    class NoPullRequestPermission extends FakeGitHubClient {
+      override async openPullRequest(): Promise<never> {
+        throw new PullRequestError("GitHub refused POST /pulls: 403 Resource not accessible by personal access token", 403);
+      }
+    }
+    const client = new NoPullRequestPermission();
+    let message = "";
+    try {
+      await run({ client });
+    } catch (error) {
+      message = (error as Error).message;
+    }
+    expect(message).toContain("Pull requests: read and write");
+    expect(message).toContain("nothing is lost");
+    expect(message).toContain(BRANCH);
+    expect(client.callsTo("pushBranch")).toHaveLength(1);
+  });
+
   it("prepares everything and pushes nothing in a dry run", async () => {
     const { result, client } = await run({ dryRun: true });
     expect(result.dryRun).toBe(true);
