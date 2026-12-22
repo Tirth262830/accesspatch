@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { cp, mkdtemp, rm } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { scanSite } from "../scanner/scanner.js";
@@ -20,6 +20,12 @@ export async function verifyPatch(options: {
   patchPath: string;
   before: ScanResult;
   maxPages?: number;
+  /**
+   * Where to keep the after-screenshots. The rescan runs in a scratch copy that
+   * is deleted, so without this the "after" evidence would be gone by the time a
+   * pull request needs it.
+   */
+  evidenceDir?: string;
 }): Promise<VerificationSummary> {
   const scratch = await mkdtemp(join(tmpdir(), "accesspatch-verify-"));
   const siteCopy = join(scratch, "site");
@@ -56,6 +62,8 @@ export async function verifyPatch(options: {
       .map((f) => ({ ruleId: f.ruleId, criterion: f.criterion, selector: f.selector, title: f.title }));
     const introduced = after.findings.filter((f) => !beforeKeys.has(key(f)));
 
+    const afterScreenshots = await keepAfterScreenshots(options.evidenceDir, scratch, after);
+
     const note = introduced.length
       ? `${introduced.length} finding(s) appeared only after the patch. That is a regression and should block the merge: ${introduced
           .slice(0, 3)
@@ -70,9 +78,36 @@ export async function verifyPatch(options: {
       after: after.findings.length,
       cleared,
       remaining,
+      afterScreenshots,
       note,
     };
   } finally {
     await rm(scratch, { recursive: true, force: true });
   }
+}
+
+/** Copies the rescan's full-page screenshots somewhere that outlives the scratch copy. */
+async function keepAfterScreenshots(
+  evidenceDir: string | undefined,
+  scratch: string,
+  after: ScanResult,
+): Promise<{ pageUrl: string; path: string }[]> {
+  if (!evidenceDir) return [];
+  await mkdir(evidenceDir, { recursive: true });
+  const kept: { pageUrl: string; path: string }[] = [];
+  for (let index = 0; index < after.pages.length; index++) {
+    const shot = after.pages[index].fullScreenshot;
+    if (!shot) continue;
+    const from = join(scratch, "report", shot);
+    const name = `after-page-${index + 1}.png`;
+    try {
+      const info = await stat(from);
+      if (!info.isFile() || info.size === 0) continue;
+      await cp(from, join(evidenceDir, name));
+      kept.push({ pageUrl: after.pages[index].url, path: name });
+    } catch {
+      /* a page that could not be screenshotted simply has no after image */
+    }
+  }
+  return kept;
 }

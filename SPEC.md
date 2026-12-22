@@ -18,6 +18,7 @@ It is sold to the store, or to the agency that built the store. The deliverable 
 6. **Propose a fix.** A `Fixer` copies the source checkout, makes its edits in the copy, and returns a unified diff. Nothing is applied to the live site, and nothing is applied to the source checkout either.
 7. **Verify.** Apply the patch to a fresh copy of the source, rescan it, and compare. Report which findings no longer reproduce, which remain, and whether the patch introduced anything new.
 8. **Report.** `report.md` and a self-contained `report.html`, plus `patches/`, `evidence/` and `findings.json`.
+9. **Open a pull request** (optional, `--pr`). Create a branch, apply the patch to a fresh clone of the base branch, commit, push, and open a draft pull request whose body carries the scan, the diff, the screenshots and the re-scan. Section 10 has the rules.
 
 ## 3. The checks
 
@@ -107,7 +108,10 @@ Stated in every report, and true:
 
 ## 8. Out of scope for this version
 
-- Opening pull requests. The patch and the commands are produced; the PR needs the store's repository and a token, which this version does not take.
+- Hosting the evidence anywhere other than a commit on the working branch. The before and after images are committed under `.accesspatch-evidence/` because a pull request body can only show images it can fetch.
+- A GitHub App, or any identity other than a personal access token the store hands over. The token is read from an environment variable.
+- Reviewing or resolving comments on a pull request, merging, or watching a pull request after it is opened. AccessPatch opens a draft and stops.
+- Repositories the token cannot read, and self-hosted code hosts. Only `github.com` is implemented.
 - Authenticated scans. No cookie jar, no login flow.
 - Multi-page crawling beyond the sample, sitemaps, or a full site inventory.
 - Component-level audits (a design system, a checkout SDK) rather than a rendered site.
@@ -122,4 +126,20 @@ No test touches the network. The suite runs the whole pipeline against two local
 
 Also tested: the pool never exceeds its limit and preserves order, a crashing auditor is recorded rather than fatal, the fake fixer's patch applies cleanly with `git apply`, the claims guard rejects a report that would claim compliance, and two runs on the same page produce identical findings.
 
+The pull request path is tested against a fake GitHub client and a throwaway local git repository, so nothing in the suite touches the network or a real repository: branch naming (including the awkward-target and invalid-ref cases), the body's section order and contents, the claims guard rejecting a body whose finding title claims compliance or overlay language, the draft flag reaching the client, the comment being created once and then edited, the patch-applies check stopping the flow with nothing pushed, the refusal to work on the base branch, the reuse of an already-open pull request, and the dry run. The token is tested for the absent case and for redaction out of error text.
+
 The Claude Code fixer is tested up to the boundary: binary detection, the failure message, and the prompt it builds. The model call itself needs a real binary and a real subscription, which is the one step that cannot be faked honestly.
+
+## 10. The pull request path
+
+`--pr` turns the patch into a reviewable branch. The rules are structural, not advisory, and each one has a test:
+
+- **A new branch, never the base.** The branch name is `accesspatch/<target>-<date>-<hash of the patch>`, so the same change always lands on the same branch. The flow refuses to run when the branch and the base are the same.
+- **Draft only.** The pull request is opened with `draft: true`. There is no flag that opens one ready to merge, and nothing in this codebase merges, approves or force-pushes. A push sends `branch:branch` with no `+` and no `--force`.
+- **A patch that does not apply stops the flow.** `git apply --check` runs before anything is committed. On failure the run throws with the failing files, nothing is pushed, and no pull request is opened. There is no three-way merge and no improvisation.
+- **The body is the product.** In order: one line on what the scan found and how much of it this patch clears; a table of the failures addressed with their WCAG criterion, impact, element and the line that changed, read from the diff; the before and after screenshots inline; the re-scan showing what stopped reproducing, what remains and anything new; and a plain statement that this does not certify compliance and that a human should review.
+- **The claims guard covers it.** `assertNoClaims()` runs over the body and the title before the pull request is created. A finding title that says the site is now compliant, or any overlay language, throws instead of shipping.
+- **The token comes from the environment.** `GITHUB_TOKEN` by default, renamed with `--token-env`. It is passed to a single `git push` through an askpass helper in a temporary directory, never written into the checkout, never committed, never printed, and redacted out of error messages. Absent, the run stops and names the scopes it needs.
+- **Evidence is disclosed.** The before and after images are committed on the working branch under `.accesspatch-evidence/`, in a commit of their own, and the body says that commit can be dropped before merging.
+
+The pull request comment the Action posts follows the same rules: a hidden marker, one comment edited in place on each new commit, and the same claims guard.

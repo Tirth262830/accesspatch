@@ -42,6 +42,8 @@ export interface VerificationSummary {
   after: number;
   cleared: { ruleId: string; criterion: string; selector: string; title: string }[];
   remaining: { ruleId: string; criterion: string; selector: string; title: string }[];
+  /** Full-page screenshots of the rescanned copy, when they were kept. */
+  afterScreenshots?: { pageUrl: string; path: string }[];
   note?: string;
 }
 

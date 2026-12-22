@@ -149,6 +149,47 @@ The prompt is the product's voice at the one point where a model could invent a 
 
 `src/report/verify.ts` copies the source again, `git apply`s the patch, rescans, and compares finding keys. Findings are keyed by `(rule, criterion, selector)`, so "cleared" means the same element no longer fails the same rule, measured again rather than assumed. If the patch introduces a finding that was not there before, the report says so and calls it a regression.
 
+## The pull request path
+
+`src/pr/` is the code-host half. Everything that talks to GitHub sits behind one interface, so the whole flow runs in tests against a fake with no network and no writes anywhere real.
+
+```ts
+interface PullRequestClient {
+  getRepository(): Promise<RepositoryRef>;
+  getBranchSha(branch: string): Promise<string | null>;
+  pushBranch(request: { dir: string; branch: string }): Promise<{ sha: string }>;
+  findOpenPullRequest(input: { head: string; base: string }): Promise<PullRequestRef | null>;
+  openPullRequest(input: { head; base; title; body; draft }): Promise<PullRequestRef>;
+  updatePullRequest(number: number, input: { body?; title? }): Promise<PullRequestRef>;
+  getViewer(): Promise<{ login: string }>;
+  listComments(issueNumber: number): Promise<IssueComment[]>;
+  createComment(issueNumber: number, body: string): Promise<IssueComment>;
+  updateComment(commentId: number, body: string): Promise<IssueComment>;
+}
+```
+
+`GitHubApiClient` implements it with `fetch` and one `git push`. `FakeGitHubClient` records every call and returns plausible answers. The git work itself (clone, `git apply --check`, commit) stays in `opener.ts` because it is the same for any host.
+
+```
+patch --> clone base --> git apply --check --> apply --> commit --> push --> draft PR
+                              |                                       |
+                        does not apply:                       body built from the
+                        stop, nothing pushed                  pushed SHA + evidence
+```
+
+| File | Owns |
+| --- | --- |
+| `src/pr/branch.ts` | The branch name: deterministic from target, date and patch, and valid as a git ref |
+| `src/pr/token.ts` | Reading the token from the environment, redacting it, fingerprinting it for a log line |
+| `src/pr/body.ts` | The pull request body, in the required order, with `assertNoClaims()` at the end |
+| `src/pr/diff-summary.ts` | Parsing the patch, and pairing a failing element with the line that replaced it |
+| `src/pr/evidence.ts` | Collecting the before and after screenshots and putting them on the branch |
+| `src/pr/opener.ts` | The flow: clone, check, apply, commit, push, open or update the draft |
+| `src/pr/comment.ts` | The Action's findings comment: marker, table, and the upsert that edits its own comment |
+| `src/pr/github-client.ts` | The REST calls and the push, with the token kept out of the checkout and the logs |
+
+Two ordering decisions matter. The body is built *after* the push, because the screenshot URLs point at the pushed commit; and it is built *before* `openPullRequest`, so a body the claims guard refuses never becomes a pull request.
+
 ## Report and the claims guard
 
 `buildReportModel()` produces one structure; the Markdown and HTML renderers both read it, so the two can never disagree.
@@ -173,3 +214,5 @@ The prompt is the product's voice at the one point where a model could invent a 
 | `tests/orchestrator.test.ts` | Pool limits, input ordering, registry, duplicate ids, auditor error isolation, progress events |
 | `tests/fixer.test.ts` | The fake fixer's patch applying cleanly, its honesty notes, determinism, and the Claude Code fixer's failure path and prompt |
 | `tests/report.test.ts` | The claims guard in both directions, scoring maths, dedupe, self-contained HTML, grouping, and the "nothing found" wording |
+| `tests/pr-body.test.ts` | Branch naming and ref validity, the token and its redaction, the body's section order and contents, the claims guard on the body and title, "what changed" from a diff, the comment and its reuse |
+| `tests/pr-flow.test.ts` | The whole flow against a fake client and a real local git repository: branch, commit, evidence, subdirectory prefix, the does-not-apply stop, the base-branch refusal, reuse of an open pull request, and the dry run |

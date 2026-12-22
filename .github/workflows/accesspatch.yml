@@ -1,0 +1,84 @@
+name: accesspatch
+
+# Scan a pull request and comment the findings table on it.
+#
+# This is deliberately its own workflow: ci.yml stays exactly as it is, a broken
+# scan cannot block the tests, and a test failure cannot hide the comment. The
+# scan never opens a pull request and never pushes anything; it reads the pull
+# request's own checkout and writes one comment.
+#
+# To turn it on for a repository, add .accesspatch.json at the root:
+#   { "target": "path/to/site" }        a directory in the checkout, or
+#   { "target": "https://preview.example.com" }   a deploy preview
+# Without that file the job looks for index.html at the root and, if there is
+# none, says so and skips rather than failing the pull request.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: accesspatch-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  findings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      # Same pnpm the lockfile was made with; see the note in ci.yml.
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.30.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm build
+
+      - name: Work out what to scan
+        id: target
+        run: |
+          set -euo pipefail
+          if [ -f .accesspatch.json ]; then
+            TARGET=$(node -e 'const fs=require("fs");const c=JSON.parse(fs.readFileSync(".accesspatch.json","utf8"));if(!c.target){console.error(".accesspatch.json needs a target");process.exit(1)}process.stdout.write(String(c.target))')
+          elif [ -f index.html ]; then
+            TARGET="."
+          else
+            TARGET=""
+          fi
+          echo "target=$TARGET" >> "$GITHUB_OUTPUT"
+
+      - name: Nothing to scan
+        if: steps.target.outputs.target == ''
+        run: |
+          echo "::notice::No .accesspatch.json and no index.html at the repository root, so there is no site to scan. Add .accesspatch.json with a target to turn this job on."
+
+      - name: Scan
+        if: steps.target.outputs.target != ''
+        run: node dist/cli.js scan "${{ steps.target.outputs.target }}" --fixer none --out accesspatch-report --quiet
+
+      # The same comment is edited on every new commit rather than added again:
+      # the comment carries a hidden marker and this command updates its own.
+      - name: Comment the findings on the pull request
+        if: steps.target.outputs.target != ''
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          ACCESS_PATCH_PR: ${{ github.event.pull_request.number }}
+        run: node dist/cli.js comment --out accesspatch-report
+
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.target.outputs.target != ''
+        with:
+          name: accesspatch-report
+          path: accesspatch-report/
+          if-no-files-found: ignore
+          retention-days: 14

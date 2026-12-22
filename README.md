@@ -1,6 +1,6 @@
 # AccessPatch
 
-**Finds WCAG 2.2 AA failures on an online store, writes the code that fixes them, and shows the before-and-after evidence.**
+**Finds WCAG 2.2 AA failures on an online store, writes the code that fixes them, opens a draft pull request with the evidence, and shows the before-and-after.**
 
 Not an overlay. Not a certificate. A patch.
 
@@ -51,6 +51,7 @@ The compliance claim is the part worth being careful about. The FTC's final orde
 2. **Dispatches auditors.** Six independent checks run concurrently through a bounded pool: axe rules, keyboard focus order and visible focus, contrast on the styles the browser actually painted, form labelling, alt-text quality, and link and button names. Each is one file behind one interface.
 3. **Writes the fix.** A `Fixer` shells out to the unmodified Claude Code CLI, which the store's own developer runs under their own Claude subscription. It edits a copy of the checkout, never the live site. A deterministic fixer handles the mechanical cases with no model at all.
 4. **Proves it.** Applies the patch to a throwaway copy, rescans, and reports which failures no longer reproduce. The before-and-after is a re-measurement, not a promise.
+5. **Opens a draft pull request.** Given a repository and a base branch, it makes a branch, applies the patch, commits, pushes, and opens a draft pull request whose body is the scan, the diff, the screenshots and the re-scan. It never merges, never force-pushes, and never writes to the base branch.
 
 ## See a real one
 
@@ -122,6 +123,49 @@ pnpm dev scan fixtures/broken-store --fixer fake
 
 Output: `report.md`, `report.html` (self-contained, screenshots embedded), `patches/*.patch`, `findings.json`, `evidence/*.png`.
 
+## Open a pull request
+
+The patch is only half the job. A store does not want a `.patch` file in a zip; it wants a branch it can review. This is the same scan and the same fix, opened as a draft pull request:
+
+```bash
+export GITHUB_TOKEN=...          # Contents: read and write, Pull requests: read and write
+pnpm dev scan https://shop.example.com --site-dir ./store --fixer claude-code \
+  --pr --repo the-store/storefront --base main --repo-path storefront
+```
+
+That creates `accesspatch/<target>-<date>-<hash>`, clones the base branch, applies the patch to it, commits, pushes the branch, and opens a **draft** pull request against the base.
+
+- **If the patch does not apply cleanly, it stops.** Nothing is pushed and no pull request is opened; the error names the files that failed. There is no three-way merge and no improvisation.
+- **It never merges, never force-pushes, and never commits to the base branch.** Opening a pull request as a draft is the end of the flow.
+- **A re-run updates the pull request it already opened.** The branch name is derived from the target, the date and the patch, so the same change lands on the same branch and the same pull request instead of a second one.
+- **`--dry-run`** does everything except the push: it clones the base branch, checks that the patch applies, builds the commit, and writes the title and body to `report-dir/pr-title.txt` and `pr-body.md`.
+
+The body is the part a reviewer reads, in this order:
+
+| Part | What it says |
+| --- | --- |
+| One line | what the scan found, how many of those findings this patch clears, and how many are left |
+| A table | every failure the patch addresses: its WCAG success criterion, its impact, the element, and the line that changed, taken from the diff itself |
+| Before and after | the same page, screenshotted before the patch and again after re-scanning the patched copy |
+| The re-scan | which failures no longer reproduce, which still do, and anything the patch introduced |
+| A plain statement | that this is not a certification of compliance, that a human should review, and that nothing was merged |
+
+The claims guard runs over the body before anything is sent. A finding whose title arrived from a page or a model and says the site "is now compliant" stops the pull request instead of shipping it.
+
+### The pull request Action
+
+`.github/workflows/accesspatch.yml` runs on `pull_request` and comments the findings table on the pull request, editing its own previous comment when new commits arrive instead of adding a second one. It is a separate workflow from `ci.yml`, so a broken scan cannot block the tests. Turn it on for a repository by adding `.accesspatch.json` at the root:
+
+```json
+{ "target": "storefront" }
+```
+
+`target` is a directory in the checkout or a URL, such as a deploy preview. Without that file the job looks for `index.html` at the root and, finding none, says so and skips rather than failing the pull request.
+
+### The token
+
+Read from an environment variable (`GITHUB_TOKEN` by default, `--token-env` to rename it) and from nowhere else. It is handed to one `git push` through an askpass helper in a temporary directory, never written into the checkout, never committed, never printed, and redacted out of any error message. If it is missing, the run stops with the scopes it needs and the line to set.
+
 ## How it works
 
 ```
@@ -156,10 +200,11 @@ And the product never says a site is accessible or compliant. It says: this elem
 - It does not certify anything, and it is not evidence of compliance with WCAG, the ADA, the EAA or any other law.
 - It does not catch what automation cannot: whether alt text describes the right thing, whether the reading order makes sense, anything behind a login or a payment step, captions, or plain language.
 - It samples a few pages. It is not a crawl of a whole store, and a clean result on three pages is not a clean store.
-- It does not open pull requests. It writes a patch that applies with `git apply`, plus the branch-and-PR commands. Opening a draft pull request against a store's repository is future work, and it is table stakes in this category rather than a differentiator.
+- It does not merge, approve, or force anything. It opens a draft pull request and stops there; the review and the merge are the store's.
+- It does not certify anything by opening a pull request. A green re-scan is a measurement of specific failures, not a statement about the store.
 
 ## Status
 
-Working end to end against the local fixtures in this repository, with 41 tests and no network in the suite. Every finding and every number quoted here comes from those fixtures; nothing here has been run against a real store. The scanner, orchestrator, report and deterministic fixer are exercised in CI-style tests. The Claude Code fixer is exercised up to the point where a real `claude` binary and a real subscription are needed, which is the honest boundary: everything up to the model call is tested, and the model call itself needs your account.
+Working end to end against the local fixtures in this repository, with 71 tests and no network in the suite. The pull request path is exercised against a fake GitHub client and a local git repository, so the branch, the commit, the patch-applies check, the draft flag, the comment reuse and the does-not-apply path all run in the suite without a token or a network call. Every finding and every number quoted here comes from those fixtures; nothing here has been run against a real store. The scanner, orchestrator, report, deterministic fixer and pull request flow are exercised in CI-style tests. The Claude Code fixer is exercised up to the point where a real `claude` binary and a real subscription are needed, which is the honest boundary: everything up to the model call is tested, and the model call itself needs your account.
 
 MIT.
