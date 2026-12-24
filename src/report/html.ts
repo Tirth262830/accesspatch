@@ -148,6 +148,26 @@ export function renderHtml(model: ReportModel, outDir: string): string {
     }
   }
 
+  if (model.unmeasurable.total > 0) {
+    parts.push("<h2>Not measured</h2>");
+    parts.push(
+      `<p>${model.unmeasurable.total} text element(s) sit on a background this tool cannot determine, so their contrast was not measured. They are not counted as failures and not scored: a ratio measured against an invented background would be a claim nobody can reproduce.</p>`,
+    );
+    parts.push("<ul>");
+    for (const entry of model.unmeasurable.reasons) {
+      parts.push(`<li>${entry.count} element(s): ${esc(entry.reason)}</li>`);
+    }
+    parts.push("</ul>");
+    parts.push("<p>Where they are, so each one can be checked by hand:</p><ul>");
+    for (const sample of model.unmeasurable.samples) {
+      parts.push(`<li><code>${esc(sample.selector)}</code> on ${esc(sample.pageUrl)}: "${esc(sample.text)}" (${esc(sample.reason)})</li>`);
+    }
+    parts.push("</ul>");
+    parts.push(
+      "<p>A person can measure these with a colour picker on a screenshot, or the store can flatten the background to a solid colour behind the text and run the scan again.</p>",
+    );
+  }
+
   parts.push("<h2>Proposed fixes</h2>");
   if (model.proposals.length === 0) parts.push("<p>No fixer was run.</p>");
   for (const proposal of model.proposals) {
@@ -198,8 +218,10 @@ export function renderHtml(model: ReportModel, outDir: string): string {
   ]) {
     parts.push(`<li>${esc(line)}</li>`);
   }
-  if (model.unmeasurable.textOverImage > 0) {
-    parts.push(`<li>${model.unmeasurable.textOverImage} text element(s) sit over a background image, so their contrast could not be measured.</li>`);
+  if (model.unmeasurable.total > 0) {
+    parts.push(
+      `<li>${model.unmeasurable.total} text element(s) could not have their contrast measured at all. They are listed under "Not measured", not counted as failures and not scored.</li>`,
+    );
   }
   parts.push("</ul>");
 

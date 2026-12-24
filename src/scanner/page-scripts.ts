@@ -68,6 +68,29 @@ export const SNAPSHOT_SCRIPT = `(() => {
     return { x: Math.round(r.x), y: Math.round(r.y), width: Math.round(r.width), height: Math.round(r.height) };
   }
 
+  // The rect of the text itself, not of whatever box holds it: a hero wrapper is
+  // 500px tall and its centre has nothing to do with where the words are.
+  function firstLineRect(node) {
+    try {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const rects = range.getClientRects();
+      for (let i = 0; i < rects.length; i++) {
+        if (rects[i].width > 1 && rects[i].height > 1) {
+          return {
+            x: Math.round(rects[i].x),
+            y: Math.round(rects[i].y),
+            width: Math.round(rects[i].width),
+            height: Math.round(rects[i].height)
+          };
+        }
+      }
+    } catch (e) {
+      /* fall back to the element box */
+    }
+    return null;
+  }
+
   function isVisible(el, style) {
     if (style.display === "none" || style.visibility === "hidden" || style.visibility === "collapse") return false;
     if (Number(style.opacity) === 0) return false;
@@ -75,22 +98,139 @@ export const SNAPSHOT_SCRIPT = `(() => {
     return r.width > 0 && r.height > 0;
   }
 
-  function effectiveBackground(el) {
+  // What actually paints behind a piece of text. A colour is only a measurement
+  // when nothing image-like sits between that colour and the text: a raster
+  // <img>, a <video>, a <canvas> or a CSS background-image. Guessing a colour in
+  // that case produced white-on-white findings on a real store, which a
+  // developer disproves by looking at the screenshot next to them.
+  function paintsImage(el) {
+    if (!el || el.nodeType !== 1) return false;
+    const tag = el.tagName.toLowerCase();
+    if (tag === "img" || tag === "picture" || tag === "video" || tag === "canvas") return true;
+    const s = getComputedStyle(el);
+    return !!(s.backgroundImage && s.backgroundImage.indexOf("url(") !== -1);
+  }
+
+  // Every surface on the page that paints a picture, measured once. Hit testing
+  // (elementsFromPoint) is not enough on a real theme: images sit under overlays
+  // with pointer-events:none, or in a sibling of the text rather than an
+  // ancestor, and then the text looks like it is on plain white.
+  const imageBoxes = [];
+  (function collectImageBoxes() {
+    const nodes = document.querySelectorAll("img, picture, video, canvas");
+    for (let i = 0; i < nodes.length && imageBoxes.length < 800; i++) {
+      const node = nodes[i];
+      const r = node.getBoundingClientRect();
+      if (r.width * r.height < 400) continue;
+      const style = getComputedStyle(node);
+      if (style.visibility === "hidden" || style.display === "none" || Number(style.opacity) === 0) continue;
+      imageBoxes.push({ el: node, x: r.x, y: r.y, w: r.width, h: r.height });
+    }
+    // A picture painted as a CSS background on a large surface counts too: real
+    // themes put the hero image in a sibling div rather than an <img>. Gradients
+    // are not pictures and are left to the colour underneath.
+    const all = document.querySelectorAll("*");
+    for (let i = 0; i < all.length && i < 8000 && imageBoxes.length < 900; i++) {
+      const node = all[i];
+      const r = node.getBoundingClientRect();
+      if (r.width * r.height < 40000) continue;
+      const style = getComputedStyle(node);
+      if (!style.backgroundImage || style.backgroundImage.indexOf("url(") === -1) continue;
+      imageBoxes.push({ el: node, x: r.x, y: r.y, w: r.width, h: r.height });
+    }
+  })();
+
+  // True when the candidate element is drawn on top of the text at that point,
+  // which means it is not what the text sits on.
+  function paintedAbove(candidate, textEl, x, y) {
+    if (typeof document.elementsFromPoint !== "function") return false;
+    if (x < 0 || y < 0 || x > window.innerWidth - 1 || y > window.innerHeight - 1) return false;
+    const stack = document.elementsFromPoint(x, y);
+    for (let i = 0; i < stack.length; i++) {
+      if (stack[i] === textEl) return false; // reached the text first: candidate is below
+      if (stack[i] === candidate) return true;
+    }
+    return false;
+  }
+
+  function imageBetween(el, rect) {
+    const points = [
+      [rect.x + rect.width / 2, rect.y + rect.height / 2],
+      [rect.x + Math.max(2, rect.width * 0.25), rect.y + rect.height / 2],
+      [rect.x + Math.max(2, rect.width * 0.75), rect.y + rect.height / 2]
+    ];
+    // A picture counts as the background when it covers the text and is not
+    // painted on top of it. Document order is not enough: real themes put the
+    // media after the copy and position it behind with CSS.
+    for (let b = 0; b < imageBoxes.length; b++) {
+      const box = imageBoxes[b];
+      if (box.el === el || box.el.contains(el)) continue;
+      let covered = 0;
+      for (let p = 0; p < points.length; p++) {
+        const x = points[p][0];
+        const y = points[p][1];
+        if (x >= box.x && x <= box.x + box.w && y >= box.y && y <= box.y + box.h) covered++;
+      }
+      if (covered !== points.length) continue;
+      // Inside the text's own box the text is painted after the picture, so the
+      // picture is behind it. Anywhere else, the hit test decides.
+      if (!el.contains(box.el) && paintedAbove(box.el, el, points[0][0], points[0][1])) continue;
+      return true;
+    }
+
+    if (typeof document.elementsFromPoint !== "function") return false;
+    for (let p = 0; p < points.length; p++) {
+      const x = points[p][0];
+      const y = points[p][1];
+      if (x < 0 || y < 0 || x > window.innerWidth - 1 || y > window.innerHeight - 1) continue;
+      const stack = document.elementsFromPoint(x, y);
+      let passedText = false;
+      for (let i = 0; i < stack.length; i++) {
+        const node = stack[i];
+        if (node === el) {
+          passedText = true;
+          continue;
+        }
+        if (!passedText) continue; // painted above the text, not behind it
+        if (el.contains(node)) continue; // the text element's own children
+        if (paintsImage(node)) return true;
+      }
+    }
+    return false;
+  }
+
+  function effectiveBackground(el, rect) {
+    const layers = [];
     let cur = el;
-    let overImage = false;
     let depth = 0;
+    let cssImage = false;
     while (cur && depth < 12) {
       const s = getComputedStyle(cur);
-      if (s.backgroundImage && s.backgroundImage !== "none") overImage = true;
+      if (!cssImage && s.backgroundImage && s.backgroundImage !== "none") cssImage = true;
       const c = toRGBA(s.backgroundColor);
       if (c.a > 0) {
-        const base = over(c, { r: 255, g: 255, b: 255 });
-        return { hex: "rgb(" + base.r + ", " + base.g + ", " + base.b + ")", overImage: overImage };
+        layers.push(c);
+        if (c.a >= 0.999) break; // opaque: nothing above it can show through
       }
       cur = cur.parentElement;
       depth++;
     }
-    return { hex: "rgb(255, 255, 255)", overImage: overImage };
+
+    // Composite the translucent layers bottom-up. The page canvas is white when
+    // nothing opaque is found, which is what the browser actually paints.
+    let base = { r: 255, g: 255, b: 255, a: 1 };
+    for (let i = layers.length - 1; i >= 0; i--) {
+      base = { r: over(layers[i], base).r, g: over(layers[i], base).g, b: over(layers[i], base).b, a: 1 };
+    }
+    const hex = "rgb(" + base.r + ", " + base.g + ", " + base.b + ")";
+
+    if (cssImage) {
+      return { hex: hex, measurable: false, reason: "a CSS background image paints behind it" };
+    }
+    if (imageBetween(el, rect)) {
+      return { hex: hex, measurable: false, reason: "an image paints behind it" };
+    }
+    return { hex: hex, measurable: true, reason: "" };
   }
 
   function accessibleName(el) {
@@ -144,16 +284,18 @@ export const SNAPSHOT_SCRIPT = `(() => {
     const style = getComputedStyle(parent);
     if (!isVisible(parent, style)) continue;
     seenTextParents.add(parent);
-    const bg = effectiveBackground(parent);
+    const rect = firstLineRect(node) || rectOf(parent);
+    const bg = effectiveBackground(parent, rect);
     texts.push({
       selector: cssPath(parent),
       text: raw.replace(/\\s+/g, " ").slice(0, 120),
       color: style.color,
       backgroundColor: bg.hex,
-      overImage: bg.overImage,
+      backgroundMeasurable: bg.measurable,
+      backgroundReason: bg.reason,
       fontSizePx: Math.round(parseFloat(style.fontSize) * 100) / 100,
       fontWeight: Number(style.fontWeight) || 400,
-      rect: rectOf(parent)
+      rect: rect
     });
   }
 

@@ -8,8 +8,11 @@ import { contrastRatio, parseRgb, requiredRatio } from "./contrast-math.js";
  * stylesheet's intent. Inherited colour, alpha backgrounds and an ancestor's
  * background colour are all resolved by the snapshot.
  *
- * Text over a background image is skipped and counted as "could not measure",
- * because a screenshot pixel sample would be a guess, not a measurement.
+ * Text whose background cannot be determined — an image, a video, a canvas or a
+ * CSS background image paints behind it — is skipped and reported as not
+ * measured, with the reason. A guessed background would produce a ratio nobody
+ * can reproduce, and a finding a developer disproves by looking at the
+ * screenshot beside it costs more trust than the finding is worth.
  */
 export default defineAuditor({
   id: "color-contrast",
@@ -21,7 +24,8 @@ export default defineAuditor({
     const worstBySelector = new Map<string, { ratio: number; required: number; fg: string; bg: string; size: number; weight: number; text: string }>();
 
     for (const text of snapshot.texts) {
-      if (text.overImage) continue;
+      // Not measured, not a failure: the report lists these separately with the reason.
+      if (!text.backgroundMeasurable) continue;
       const fg = parseRgb(text.color);
       const bg = parseRgb(text.backgroundColor);
       if (!fg || !bg) continue;

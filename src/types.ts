@@ -47,8 +47,10 @@ export interface SnapshotText {
   text: string;
   color: string;
   backgroundColor: string;
-  /** True when an ancestor paints a background image, so contrast cannot be measured. */
-  overImage: boolean;
+  /** False when what paints behind the text cannot be determined, so contrast is not measured. */
+  backgroundMeasurable: boolean;
+  /** Why it could not be measured, in words a person can check against the page. */
+  backgroundReason?: string;
   fontSizePx: number;
   fontWeight: number;
   rect: Rect;

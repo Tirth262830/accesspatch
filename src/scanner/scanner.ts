@@ -2,7 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { existsSync, statSync } from "node:fs";
 import { dirname, isAbsolute, join, resolve } from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
-import type { Page } from "playwright";
+import type { Browser, BrowserContext, Page } from "playwright";
 import { Orchestrator, type OrchestratorEvent } from "../orchestrator/orchestrator.js";
 import { loadAuditorFiles } from "../auditors/index.js";
 import { launchBrowser } from "./browser.js";
@@ -99,9 +99,10 @@ export async function scanSite(options: ScanOptions): Promise<ScanResult> {
   const { browser, note } = await launchBrowser();
   const pages: ScannedPage[] = [];
   const errors: RunError[] = [];
+  let context: BrowserContext | undefined;
 
   try {
-    const context = await browser.newContext({
+    context = await browser.newContext({
       viewport: { width: 1280, height: 900 },
       reducedMotion: "reduce",
       deviceScaleFactor: 1,
@@ -170,23 +171,55 @@ export async function scanSite(options: ScanOptions): Promise<ScanResult> {
       }
     }
 
-    await context.close();
+    // The result is written before anything is torn down. Teardown is the least
+    // trustworthy part of a real-site scan, and it must never decide whether a
+    // finished run has an output.
+    const result: ScanResult = {
+      entryUrl,
+      pages,
+      findings: pages.flatMap((p) => p.findings),
+      errors,
+      startedAt: startedAt.toISOString(),
+      durationMs: Date.now() - started,
+      toolVersion: TOOL_VERSION,
+      options: { maxPages, concurrency, fixer: "pending" },
+    };
+
+    await writeFile(join(options.outDir, "findings.json"), JSON.stringify(result, null, 2), "utf8");
+    await writeFile(join(options.outDir, "browser.txt"), `browser: ${note}\n`, "utf8");
+    return result;
   } finally {
-    await browser.close();
+    // Defensive, ordered and time-boxed: a browser that is already gone, or one
+    // that never answers, cannot turn a completed scan into a lost report.
+    await closeQuietly(context);
+    await closeQuietly(browser);
   }
+}
 
-  const result: ScanResult = {
-    entryUrl,
-    pages,
-    findings: pages.flatMap((p) => p.findings),
-    errors,
-    startedAt: startedAt.toISOString(),
-    durationMs: Date.now() - started,
-    toolVersion: TOOL_VERSION,
-    options: { maxPages, concurrency, fixer: "pending" },
-  };
-
-  await writeFile(join(options.outDir, "findings.json"), JSON.stringify(result, null, 2), "utf8");
-  await writeFile(join(options.outDir, "browser.txt"), `browser: ${note}\n`, "utf8");
-  return result;
+/**
+ * Closes a Playwright handle without ever throwing and without waiting forever.
+ * On a heavy page `close()` can reject ("Target page, context or browser has
+ * been closed") or hang, and the process then exits with nothing written.
+ */
+export async function closeQuietly(
+  target: { close: () => Promise<void> } | undefined,
+  timeoutMs = 5_000,
+): Promise<void> {
+  if (!target) return;
+  let timer: NodeJS.Timeout | undefined;
+  try {
+    await Promise.race([
+      Promise.resolve()
+        .then(() => target.close())
+        .catch(() => undefined),
+      new Promise<void>((resolve) => {
+        timer = setTimeout(resolve, timeoutMs);
+        timer.unref?.();
+      }),
+    ]);
+  } catch {
+    /* teardown is best effort by definition */
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
 }

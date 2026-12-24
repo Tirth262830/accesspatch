@@ -56,6 +56,19 @@ export interface ReportInput {
   generatedAt?: string;
 }
 
+export interface UnmeasuredText {
+  pageUrl: string;
+  selector: string;
+  text: string;
+  reason: string;
+}
+
+export interface UnmeasuredContrast {
+  total: number;
+  reasons: { reason: string; count: number }[];
+  samples: UnmeasuredText[];
+}
+
 export interface ReportModel {
   title: string;
   generatedAt: string;
@@ -72,8 +85,35 @@ export interface ReportModel {
   verification?: VerificationSummary;
   fixer: ReportInput["fixer"];
   duplicateCount: number;
-  unmeasurable: { textOverImage: number };
+  unmeasurable: UnmeasuredContrast;
   disclaimer: string;
+}
+
+/** Text whose contrast could not be measured: counted, reasoned, never scored. */
+function collectUnmeasured(scan: ScanResult): UnmeasuredContrast {
+  const reasons = new Map<string, number>();
+  const samples: UnmeasuredText[] = [];
+  let total = 0;
+
+  for (const page of scan.pages) {
+    for (const text of page.snapshot.texts) {
+      if (text.backgroundMeasurable) continue;
+      total++;
+      const reason = text.backgroundReason?.trim() || "the background behind it could not be determined";
+      reasons.set(reason, (reasons.get(reason) ?? 0) + 1);
+      if (samples.length < 12) {
+        samples.push({ pageUrl: page.url, selector: text.selector, text: text.text, reason });
+      }
+    }
+  }
+
+  return {
+    total,
+    reasons: [...reasons.entries()]
+      .map(([reason, count]) => ({ reason, count }))
+      .sort((a, b) => b.count - a.count),
+    samples,
+  };
 }
 
 function criterionSort(a: string, b: string): number {
@@ -116,7 +156,7 @@ export function buildReportModel(input: ReportInput): ReportModel {
   }
 
   const scored = scoreSite(scan.pages);
-  const textOverImage = scan.pages.reduce((sum, p) => sum + p.snapshot.texts.filter((t) => t.overImage).length, 0);
+  const unmeasurable = collectUnmeasured(scan);
 
   return {
     title: `Accessibility failures and fixes: ${displayTarget(scan.entryUrl)}`,
@@ -141,7 +181,7 @@ export function buildReportModel(input: ReportInput): ReportModel {
     verification: input.verification,
     fixer: input.fixer,
     duplicateCount: deduped.collapsed,
-    unmeasurable: { textOverImage },
+    unmeasurable,
     disclaimer: DISCLAIMER,
   };
 }

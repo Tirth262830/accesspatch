@@ -89,6 +89,29 @@ export function renderMarkdown(model: ReportModel): string {
     }
   }
 
+  if (model.unmeasurable.total > 0) {
+    out.push("## Not measured");
+    out.push("");
+    out.push(
+      `${model.unmeasurable.total} text element(s) sit on a background this tool cannot determine, so their contrast was not measured. They are not counted as failures and not scored: a ratio measured against an invented background would be a claim nobody can reproduce.`,
+    );
+    out.push("");
+    for (const entry of model.unmeasurable.reasons) {
+      out.push(`- ${entry.count} element(s): ${entry.reason}`);
+    }
+    out.push("");
+    out.push("Where they are, so each one can be checked by hand:");
+    out.push("");
+    for (const sample of model.unmeasurable.samples) {
+      out.push(`- \`${sample.selector}\` on ${sample.pageUrl}: "${sample.text}" (${sample.reason})`);
+    }
+    out.push("");
+    out.push(
+      "A person can measure these with a colour picker on a screenshot, or the store can flatten the background to a solid colour behind the text and run the scan again.",
+    );
+    out.push("");
+  }
+
   out.push("## Proposed fixes");
   out.push("");
   if (model.proposals.length === 0) {
@@ -152,8 +175,10 @@ export function renderMarkdown(model: ReportModel): string {
   out.push("- Interaction that needs a real user: drag and drop, hover-only menus, live chat, video captions, error recovery after a failed payment.");
   out.push("- Contrast for text painted over a photograph or gradient. That was skipped here rather than guessed.");
   out.push("- Cognitive load, plain language, consistent help and error-message quality, which need a person reading the page with a task in mind.");
-  if (model.unmeasurable.textOverImage > 0) {
-    out.push(`- ${model.unmeasurable.textOverImage} text element(s) sit over a background image, so their contrast could not be measured.`);
+  if (model.unmeasurable.total > 0) {
+    out.push(
+      `- ${model.unmeasurable.total} text element(s) could not have their contrast measured at all. They are listed under "Not measured", not counted as failures and not scored.`,
+    );
   }
   out.push("");
   out.push("## What this is not");
