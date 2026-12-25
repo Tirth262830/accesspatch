@@ -86,6 +86,8 @@ export interface ReportModel {
   fixer: ReportInput["fixer"];
   duplicateCount: number;
   unmeasurable: UnmeasuredContrast;
+  /** Contrast claims the screenshot disproved. */
+  withdrawnContrast: number;
   disclaimer: string;
 }
 
@@ -190,6 +192,7 @@ export function buildReportModel(input: ReportInput): ReportModel {
     fixer: input.fixer,
     duplicateCount: deduped.collapsed,
     unmeasurable,
+    withdrawnContrast: scan.pages.reduce((total, page) => total + (page.contrastWithdrawn ?? 0), 0),
     disclaimer: DISCLAIMER,
   };
 }

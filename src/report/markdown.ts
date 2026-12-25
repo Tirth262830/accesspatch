@@ -93,7 +93,7 @@ export function renderMarkdown(model: ReportModel): string {
     out.push("## Not measured");
     out.push("");
     out.push(
-      `${model.unmeasurable.total} text element(s) sit on a background this tool cannot determine, so their contrast was not measured. They are not counted as failures and not scored: a ratio measured against an invented background would be a claim nobody can reproduce.`,
+      `${model.unmeasurable.total} text element(s) could not have their contrast measured, so none of them is counted as a failure or scored: a ratio measured against an invented background would be a claim nobody can reproduce.`,
     );
     out.push("");
     for (const entry of model.unmeasurable.reasons) {
@@ -108,6 +108,13 @@ export function renderMarkdown(model: ReportModel): string {
     out.push("");
     out.push(
       "A person can measure these with a colour picker on a screenshot, or the store can flatten the background to a solid colour behind the text and run the scan again.",
+    );
+    out.push("");
+  }
+
+  if (model.withdrawnContrast > 0) {
+    out.push(
+      `${model.withdrawnContrast} contrast claim(s) were withdrawn because the screenshot of the element showed the text was legible after all. The styles said one thing and the paint said another, and the picture decides.`,
     );
     out.push("");
   }

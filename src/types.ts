@@ -97,6 +97,8 @@ export interface ScannedPage {
   findings: Finding[];
   /** Text the run declined to measure, with the reason, kept out of the findings. */
   unmeasured?: { selector: string; text: string; reason: string }[];
+  /** Contrast claims the screenshot disproved, so they were withdrawn. */
+  contrastWithdrawn?: number;
   /** Auditors that threw, recorded rather than hidden. */
   errors: RunError[];
 }

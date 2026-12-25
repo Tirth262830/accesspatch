@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contrast where the paint disagrees with the styles</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #ffffff; color: #222222; }
+  .plate { position: relative; width: 640px; height: 240px; margin: 0 0 16px; background: #ffffff; }
+  .plate::before { content: ""; position: absolute; inset: 0; background-position: center; background-size: cover; }
+  .dark-picture::before { background-image: url("dark.svg"); }
+  .photo::before { background-image: url("photo.svg"); }
+  .caption { position: relative; display: block; padding: 96px 24px; color: #ffffff; font-size: 16px; }
+  .grey { margin: 0; padding: 24px; font-size: 16px; color: #999999; background: #ffffff; }
+  /* The stylesheet says the text is white on a white surface. The paint says
+     otherwise: something else set the fill, so the words are perfectly legible. */
+  .painted { margin: 0; padding: 24px; font-size: 16px; color: #ffffff; background: #ffffff; -webkit-text-fill-color: #222222; }
+</style>
+</head>
+<body>
+  <!-- The plate behind the text is an opaque white, and the picture is painted
+       by a pseudo-element, which the stylesheet walk cannot see. The styles
+       therefore say white on white at 1:1. The screenshot shows white on #111.
+       The screenshot is the one that is right, and the finding goes. -->
+  <div class="plate dark-picture">
+    <span class="caption" id="dark-caption">White on a dark picture</span>
+  </div>
+
+  <!-- The same shape over a picture with several colours: no single surface to
+       state a ratio against, so nothing is claimed. -->
+  <div class="plate photo">
+    <span class="caption" id="photo-caption">White on a photograph</span>
+  </div>
+
+  <!-- White on white in the styles, dark in the paint: the crop is the only
+       thing that shows it, and it withdraws the claim. -->
+  <p class="painted" id="painted-dark">White styles, dark paint</p>
+
+  <!-- A real failure, and the screenshot agrees with the styles. -->
+  <p class="grey" id="grey-note">Grey text on a white surface</p>
+</body>
+</html>

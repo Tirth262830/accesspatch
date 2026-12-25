@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { existsSync, statSync } from "node:fs";
 import { dirname, isAbsolute, join, resolve } from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
@@ -8,6 +8,8 @@ import { loadAuditorFiles } from "../auditors/index.js";
 import { launchBrowser } from "./browser.js";
 import { discoverPages } from "./crawl.js";
 import { CANONICAL_SELECTORS_SCRIPT, SELECTORS_TOKEN, SNAPSHOT_SCRIPT } from "./page-scripts.js";
+import { decodePng } from "./png.js";
+import { validateContrast } from "./pixel-contrast.js";
 import type { Finding, PageSnapshot, RunError, ScanResult, ScannedPage } from "../types.js";
 import { TOOL_VERSION } from "../version.js";
 
@@ -176,12 +178,37 @@ export async function scanSite(options: ScanOptions): Promise<ScanResult> {
 
         const withEvidence: Finding[] = [];
         const unmeasured: { selector: string; text: string; reason: string }[] = [];
+        let contrastWithdrawn = 0;
         for (const finding of normalized) {
           const name = `${safeFileName(finding.auditorId)}-${finding.id}.png`;
-          const captured = await captureEvidence(page, finding.selector, join(evidenceDir, name));
-          const decided = evidencePolicy(finding, captured, `evidence/${name}`);
+          const shotPath = join(evidenceDir, name);
+          const captured = await captureEvidence(page, finding.selector, shotPath);
+          let decided: { finding?: Finding; unmeasured?: { selector: string; text: string; reason: string } } = evidencePolicy(
+            finding,
+            captured,
+            `evidence/${name}`,
+          );
+
+          // A contrast number is a claim about what was painted. The crop is the
+          // only thing that shows it, so it decides: the ratio comes from the
+          // pixels, and a crop that cannot give one is not measured.
+          if (captured && finding.ruleId === "contrast-below-minimum" && decided.finding) {
+            try {
+              decided = validateContrast(decided.finding, decodePng(await readFile(shotPath)));
+            } catch {
+              decided = {
+                unmeasured: {
+                  selector: finding.selector,
+                  text: finding.html.replace(/^"|"$/g, ""),
+                  reason: "the screenshot of the element could not be read",
+                },
+              };
+            }
+          }
+
           if (decided.unmeasured) unmeasured.push(decided.unmeasured);
           if (decided.finding) withEvidence.push(decided.finding);
+          else if (!decided.unmeasured && finding.ruleId === "contrast-below-minimum") contrastWithdrawn++;
         }
 
         pages.push({
@@ -192,6 +219,7 @@ export async function scanSite(options: ScanOptions): Promise<ScanResult> {
           snapshot,
           findings: withEvidence,
           unmeasured,
+          contrastWithdrawn,
           errors: auditErrors,
         });
       } catch (error) {
