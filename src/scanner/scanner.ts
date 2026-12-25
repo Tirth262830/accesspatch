@@ -81,6 +81,30 @@ async function captureEvidence(page: Page, selector: string, filePath: string): 
 }
 
 /**
+ * A contrast number with no picture behind it is exactly the claim a developer
+ * cannot check, and white-on-white is the shape they distrust most. No evidence,
+ * no finding: it becomes unmeasured, with the reason, and stays out of the score.
+ * Other rules keep their finding, because their evidence is the measurement and
+ * the HTML, not a crop.
+ */
+export function evidencePolicy(
+  finding: Finding,
+  captured: boolean,
+  screenshotPath: string,
+): { finding?: Finding; unmeasured?: { selector: string; text: string; reason: string } } {
+  if (!captured && finding.ruleId === "contrast-below-minimum") {
+    return {
+      unmeasured: {
+        selector: finding.selector,
+        text: finding.html.replace(/^"|"$/g, ""),
+        reason: "no evidence screenshot of the element could be captured",
+      },
+    };
+  }
+  return { finding: captured ? { ...finding, screenshot: screenshotPath } : finding };
+}
+
+/**
  * The deterministic half. No model, no API key: a browser, axe-core, a
  * snapshot of the rendered DOM, and the auditor pool.
  */
@@ -151,10 +175,13 @@ export async function scanSite(options: ScanOptions): Promise<ScanResult> {
         const normalized = findings.map((finding, i) => ({ ...finding, selector: canonical[i] ?? finding.selector }));
 
         const withEvidence: Finding[] = [];
+        const unmeasured: { selector: string; text: string; reason: string }[] = [];
         for (const finding of normalized) {
           const name = `${safeFileName(finding.auditorId)}-${finding.id}.png`;
           const captured = await captureEvidence(page, finding.selector, join(evidenceDir, name));
-          withEvidence.push(captured ? { ...finding, screenshot: `evidence/${name}` } : finding);
+          const decided = evidencePolicy(finding, captured, `evidence/${name}`);
+          if (decided.unmeasured) unmeasured.push(decided.unmeasured);
+          if (decided.finding) withEvidence.push(decided.finding);
         }
 
         pages.push({
@@ -164,6 +191,7 @@ export async function scanSite(options: ScanOptions): Promise<ScanResult> {
           fullScreenshot: pageShots[0] ? `evidence/${pageShots[0]}` : undefined,
           snapshot,
           findings: withEvidence,
+          unmeasured,
           errors: auditErrors,
         });
       } catch (error) {

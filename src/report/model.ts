@@ -96,6 +96,14 @@ function collectUnmeasured(scan: ScanResult): UnmeasuredContrast {
   let total = 0;
 
   for (const page of scan.pages) {
+    for (const note of page.unmeasured ?? []) {
+      total++;
+      const reason = note.reason.trim() || "the background behind it could not be determined";
+      reasons.set(reason, (reasons.get(reason) ?? 0) + 1);
+      if (samples.length < 12) {
+        samples.push({ pageUrl: page.url, selector: note.selector, text: note.text, reason });
+      }
+    }
     for (const text of page.snapshot.texts) {
       if (text.backgroundMeasurable) continue;
       total++;

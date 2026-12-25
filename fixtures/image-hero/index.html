@@ -10,6 +10,13 @@
   .hero h1 { position: relative; margin: 0; padding: 48px 32px; color: #ffffff; font-size: 40px; }
   .flat { margin: 0; padding: 24px; font-size: 16px; color: #ffffff; background: #ffffff; }
   .solid { margin: 0; padding: 24px; font-size: 16px; color: #6b6b6b; background: #ffffff; }
+  .drawer { position: fixed; top: 0; right: -420px; width: 400px; height: 100%; background: #ffffff; }
+  .drawer-title, .drawer-note { color: #ffffff; margin: 0; padding: 8px 16px; }
+  .popup { position: fixed; inset: 0; opacity: 0; background: #ffffff; }
+  .popup-title { color: #ffffff; }
+  .tile { display: block; position: relative; width: 320px; }
+  .tile-media img { display: block; width: 320px; height: 160px; object-fit: cover; }
+  .tile-label { color: #ffffff; font-size: 16px; padding: 4px 8px; }
 </style>
 </head>
 <body>
@@ -19,5 +26,23 @@
   </div>
   <p class="flat">White text on a white surface</p>
   <p class="solid">Grey text on a white surface</p>
+
+  <!-- A tile: the label is a sibling of the picture, not a child of it, and the
+       label's own chain is transparent. That is the shape that used to be
+       reported as white on white. -->
+  <a class="tile" href="#">
+    <div class="tile-media"><img src="images/photo.svg" alt=""></div>
+    <div class="tile-label">Home Linens</div>
+  </a>
+
+  <!-- Closed overlays: parked off-screen, and faded out. A shopper cannot see
+       either, so neither is a finding. -->
+  <aside class="drawer" id="cart-drawer">
+    <h2 class="drawer-title">Your cart</h2>
+    <p class="drawer-note">Free delivery over 2000</p>
+  </aside>
+  <div class="popup" id="newsletter-popup">
+    <h2 class="popup-title">Get 10% off</h2>
+  </div>
 </body>
 </html>

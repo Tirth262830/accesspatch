@@ -95,6 +95,8 @@ export interface ScannedPage {
   fullScreenshot?: string;
   snapshot: PageSnapshot;
   findings: Finding[];
+  /** Text the run declined to measure, with the reason, kept out of the findings. */
+  unmeasured?: { selector: string; text: string; reason: string }[];
   /** Auditors that threw, recorded rather than hidden. */
   errors: RunError[];
 }

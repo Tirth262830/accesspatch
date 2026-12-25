@@ -91,6 +91,30 @@ export const SNAPSHOT_SCRIPT = `(() => {
     return null;
   }
 
+  // Text a shopper cannot see is not a finding. A closed drawer or popup is
+  // usually "visible" by its own computed style: an ancestor has opacity 0, or
+  // the whole panel is parked outside the viewport with a transform.
+  function hiddenByContainer(el) {
+    let cur = el;
+    let depth = 0;
+    while (cur && cur.nodeType === 1 && depth < 10) {
+      const s = getComputedStyle(cur);
+      if (s.display === "none" || s.visibility === "hidden" || s.visibility === "collapse") return true;
+      if (Number(s.opacity) === 0) return true;
+      cur = cur.parentElement;
+      depth++;
+    }
+    return false;
+  }
+
+  function offScreen(rect) {
+    if (rect.width < 1 || rect.height < 1) return true;
+    if (rect.x + rect.width <= 0) return true; // parked to the left
+    if (rect.x >= window.innerWidth) return true; // parked to the right
+    if (rect.y + rect.height <= 0) return true; // parked above the document
+    return false;
+  }
+
   function isVisible(el, style) {
     if (style.display === "none" || style.visibility === "hidden" || style.visibility === "collapse") return false;
     if (Number(style.opacity) === 0) return false;
@@ -204,13 +228,17 @@ export const SNAPSHOT_SCRIPT = `(() => {
     let cur = el;
     let depth = 0;
     let cssImage = false;
+    let foundOpaque = false;
     while (cur && depth < 12) {
       const s = getComputedStyle(cur);
       if (!cssImage && s.backgroundImage && s.backgroundImage !== "none") cssImage = true;
       const c = toRGBA(s.backgroundColor);
       if (c.a > 0) {
         layers.push(c);
-        if (c.a >= 0.999) break; // opaque: nothing above it can show through
+        if (c.a >= 0.999) {
+          foundOpaque = true;
+          break; // opaque: nothing above it can show through
+        }
       }
       cur = cur.parentElement;
       depth++;
@@ -229,6 +257,19 @@ export const SNAPSHOT_SCRIPT = `(() => {
     }
     if (imageBetween(el, rect)) {
       return { hex: hex, measurable: false, reason: "an image paints behind it" };
+    }
+    // Nothing painted an opaque colour, so the answer would be the canvas white
+    // by default. If a picture lives in the same block, that white is a guess.
+    if (!foundOpaque) {
+      let box = el;
+      let levels = 0;
+      while (box && box.nodeType === 1 && levels < 6) {
+        if (box.querySelector && box.querySelector("img, picture, video, canvas")) {
+          return { hex: hex, measurable: false, reason: "a picture in the same block paints behind it" };
+        }
+        box = box.parentElement;
+        levels++;
+      }
     }
     return { hex: hex, measurable: true, reason: "" };
   }
@@ -283,8 +324,10 @@ export const SNAPSHOT_SCRIPT = `(() => {
     if (!raw) continue;
     const style = getComputedStyle(parent);
     if (!isVisible(parent, style)) continue;
-    seenTextParents.add(parent);
+    if (hiddenByContainer(parent)) continue;
     const rect = firstLineRect(node) || rectOf(parent);
+    if (offScreen(rect)) continue;
+    seenTextParents.add(parent);
     const bg = effectiveBackground(parent, rect);
     texts.push({
       selector: cssPath(parent),
