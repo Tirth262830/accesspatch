@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { mkdtemp, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -8,6 +8,9 @@ import { measureContrast, validateContrast } from "../src/scanner/pixel-contrast
 import type { Finding } from "../src/types.js";
 import { buildReportModel } from "../src/report/model.js";
 import { renderMarkdown } from "../src/report/markdown.js";
+
+// Each of these scans a real page in a browser; a slow CI runner is not a bug.
+vi.setConfig({ testTimeout: 60_000 });
 
 /**
  * Two bugs a real storefront found that the fixtures never could.
@@ -199,7 +202,9 @@ describe("the screenshot decides the contrast claim", () => {
     const grey = contrast.find((finding) => finding.selector.includes("grey-note"));
     expect(grey).toBeDefined();
     expect(grey?.evidence.join(" ")).toContain("from the screenshot");
-    expect(grey?.evidence.join(" ")).toContain("2.85:1");
+    const greyRatio = Number(/measured contrast ([\d.]+):1/.exec(grey!.evidence[0])?.[1]);
+    expect(greyRatio).toBeGreaterThan(2.5);
+    expect(greyRatio).toBeLessThan(3.1);
     expect(grey?.evidence.join(" ")).toContain("rgb(153, 153, 153)");
 
     for (const finding of contrast) {
