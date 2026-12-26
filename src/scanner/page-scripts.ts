@@ -13,6 +13,7 @@
 export const SELECTORS_TOKEN = "__ACCESS_PATCH_SELECTORS__";
 
 export const SNAPSHOT_SCRIPT = `(() => {
+  const NOT_TEXT_TAGS = ["script", "style", "noscript", "template", "title", "head", "meta", "link", "svg", "path", "textarea", "select", "option", "iframe", "object"];
   const MAX_TEXTS = 600;
   const MAX_FOCUSABLES = 300;
   const MAX_CONTROLS = 200;
@@ -310,6 +311,27 @@ export const SNAPSHOT_SCRIPT = `(() => {
     return { name: "", source: "none" };
   }
 
+  // The element's text as a reader sees it. textContent drags in the source of
+  // any <style> or <script> inside it, which is how a CSS comment became a
+  // finding with fifteen thousand "text" pixels behind it.
+  function shownText(el) {
+    let out = "";
+    const inner = document.createTreeWalker(el, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
+      acceptNode: function (n) {
+        if (n.nodeType === 1) {
+          return NOT_TEXT_TAGS.indexOf(n.tagName.toLowerCase()) !== -1 ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    });
+    let t = inner.nextNode();
+    while (t) {
+      out += " " + (t.nodeValue || "");
+      t = inner.nextNode();
+    }
+    return out.trim();
+  }
+
   const texts = [];
   const walker = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT);
   const seenTextParents = new Set();
@@ -319,8 +341,13 @@ export const SNAPSHOT_SCRIPT = `(() => {
     node = walker.nextNode();
     if (!parent || seenTextParents.has(parent)) continue;
     const tag = parent.tagName.toLowerCase();
-    if (["script", "style", "noscript", "title", "svg", "path"].indexOf(tag) !== -1) continue;
-    const raw = (parent.textContent || "").trim();
+    // Markup that is not writing: stylesheet and script source, document head,
+    // templates and form controls. A store that ships its CSS inside a body-level
+    // block had it collected as text, and a CSS comment became a finding.
+    if (NOT_TEXT_TAGS.indexOf(tag) !== -1) continue;
+    if (parent.closest && parent.closest("style, script, noscript, template, head")) continue;
+    if (tag === "body" || tag === "html") continue;
+    const raw = shownText(parent);
     if (!raw) continue;
     const style = getComputedStyle(parent);
     if (!isVisible(parent, style)) continue;
@@ -331,6 +358,7 @@ export const SNAPSHOT_SCRIPT = `(() => {
     const bg = effectiveBackground(parent, rect);
     texts.push({
       selector: cssPath(parent),
+      tag: tag,
       text: raw.replace(/\\s+/g, " ").slice(0, 120),
       color: style.color,
       backgroundColor: bg.hex,

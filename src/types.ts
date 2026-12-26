@@ -44,6 +44,8 @@ export interface SnapshotFocusable {
 
 export interface SnapshotText {
   selector: string;
+  /** The element's tag name, so a style or script block can be kept out of the text checks. */
+  tag?: string;
   text: string;
   color: string;
   backgroundColor: string;

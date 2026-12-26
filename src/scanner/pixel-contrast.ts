@@ -106,12 +106,6 @@ export function measureContrast(image: RgbaImage, stylesInk: RGB | null): { meas
     return count;
   };
 
-  // Text the same colour as the surface, filling the crop: invisible, and 1:1 is
-  // the honest number for it. Checked first, because there is no glyph to find.
-  if (stylesInk && distance(stylesInk, surface.colour) <= INK_TOLERANCE && surface.count / opaque >= 0.95) {
-    return { measurement: { ratio: 1, medianRatio: 1, ink: stylesInk, backdrop: surface.colour, x: 0, y: 0, inkPixels: 0 } };
-  }
-
   let ink: RGB | null = null;
   if (stylesInk && distance(stylesInk, surface.colour) > INK_DISTANCE && countNear(stylesInk) >= MIN_INK_PIXELS) {
     ink = stylesInk;
@@ -130,12 +124,9 @@ export function measureContrast(image: RgbaImage, stylesInk: RGB | null): { meas
     if (best) ink = best.colour;
   }
 
-  if (!ink) {
-    if (stylesInk && distance(stylesInk, surface.colour) <= INK_TOLERANCE) {
-      return { measurement: { ratio: 1, medianRatio: 1, ink: stylesInk, backdrop: surface.colour, x: 0, y: 0, inkPixels: 0 } };
-    }
-    return { reason: "the screenshot of the element shows a single colour, so the text itself is not visible in it" };
-  }
+  // No pixels of the text colour anywhere in the crop: there is no text to
+  // measure. A crop with no ink is never a finding, whatever the styles say.
+  if (!ink) return { reason: "the screenshot of the element shows a single colour, so the text itself is not visible in it" };
 
   const inkColour: RGB = ink;
   const matchesInk = (x: number, y: number) => distance(pixelAt(image, x, y), inkColour) <= INK_TOLERANCE;

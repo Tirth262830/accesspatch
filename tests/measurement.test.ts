@@ -40,16 +40,12 @@ describe("contrast over a background it cannot measure", () => {
     expect(contrast.filter((finding) => finding.selector.includes("h1"))).toHaveLength(0);
 
     // A label whose picture is a sibling, on a white card with no picture behind
-    // the words: now that the crop is measured, this is the white-on-white it is.
-    const tile = contrast.find((finding) => finding.html.includes("Home Linens"));
-    expect(tile).toBeDefined();
-    expect(tile?.evidence[0]).toContain("1:1 from the screenshot");
+    // the words: a crop with no text pixels in it, so nothing is claimed about it.
+    expect(contrast.filter((finding) => finding.html.includes("Home Linens"))).toHaveLength(0);
 
-    // White on white, with no image anywhere behind it, is still a measured failure.
-    const flat = contrast.find((finding) => finding.selector.includes("p"));
-    expect(flat).toBeDefined();
-    expect(flat?.evidence.join(" ")).toContain("1:1");
-    expect(flat?.evidence.join(" ")).toContain("rgb(255, 255, 255)");
+    // White on white, with no image anywhere behind it: the crop is one colour,
+    // so there is no text in it to measure and nothing is claimed.
+    expect(contrast.filter((finding) => finding.html.includes("White text on a white surface"))).toHaveLength(0);
 
     // Grey on white at 16px is 5.3:1, so it must not be flagged either.
     expect(contrast.some((finding) => finding.evidence.join(" ").includes("#6b6b6b"))).toBe(false);
@@ -213,6 +209,18 @@ describe("the screenshot decides the contrast claim", () => {
     }
   });
 
+  it("never treats a style block as writing on the page", async () => {
+    const outDir = await mkdtemp(join(tmpdir(), "accesspatch-pixels-"));
+    const scan = await scanSite({ target: "fixtures/contrast-pixels", outDir, maxPages: 1 });
+
+    const collected = scan.pages[0].snapshot.texts.filter((text) => text.text.includes("linen collection"));
+    expect(collected).toHaveLength(0);
+    const findings = scan.findings.filter((finding) => finding.html.includes("linen collection"));
+    expect(findings).toHaveLength(0);
+    // And no element of a style or script block is collected as text at all.
+    expect(scan.pages[0].snapshot.texts.filter((text) => text.tag === "style" || text.tag === "script")).toHaveLength(0);
+  });
+
   it("counts the claims the picture withdrew, and says so in the report", async () => {
     const outDir = await mkdtemp(join(tmpdir(), "accesspatch-pixels-"));
     const scan = await scanSite({ target: "fixtures/contrast-pixels", outDir, maxPages: 1 });
@@ -306,10 +314,18 @@ describe("measuring a crop", () => {
     expect(measured!.ratio).toBeLessThanOrEqual(measured!.medianRatio);
   });
 
-  it("treats a crop that is entirely the text colour as the 1:1 it is", () => {
+  it("refuses a crop with no text pixels in it, however the styles read", () => {
     const flat = image(60, 30, () => [255, 255, 255]);
-    const measured = measureContrast(flat, { r: 255, g: 255, b: 255 }).measurement;
-    expect(measured?.ratio).toBe(1);
+    const measured = measureContrast(flat, { r: 255, g: 255, b: 255 });
+    expect(measured.measurement).toBeUndefined();
+    expect(measured.reason).toContain("text itself is not visible");
+  });
+
+  it("never reports a ratio it read from zero text pixels", () => {
+    const flat = image(60, 30, () => [255, 255, 255]);
+    const decided = validateContrast(contrastFinding("rgb(255, 255, 255)"), flat);
+    expect(decided.finding).toBeUndefined();
+    expect(decided.unmeasured?.reason).toContain("text itself is not visible");
   });
 
   it("does not claim a ratio for a crop with no text in it", () => {

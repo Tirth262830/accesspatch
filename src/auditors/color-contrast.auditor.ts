@@ -14,6 +14,8 @@ import { contrastRatio, parseRgb, requiredRatio } from "./contrast-math.js";
  * can reproduce, and a finding a developer disproves by looking at the
  * screenshot beside it costs more trust than the finding is worth.
  */
+const NOT_TEXT_TAGS = new Set(["script", "style", "noscript", "template", "title", "head", "meta", "link", "svg", "path", "textarea", "select", "option", "iframe", "object"]);
+
 export default defineAuditor({
   id: "color-contrast",
   title: "Colour contrast on rendered text",
@@ -24,6 +26,8 @@ export default defineAuditor({
     const worstBySelector = new Map<string, { ratio: number; required: number; fg: string; bg: string; size: number; weight: number; text: string }>();
 
     for (const text of snapshot.texts) {
+      // A style or script block is source code, not writing on the page.
+      if (text.tag && NOT_TEXT_TAGS.has(text.tag)) continue;
       // Not measured, not a failure: the report lists these separately with the reason.
       if (!text.backgroundMeasurable) continue;
       const fg = parseRgb(text.color);
