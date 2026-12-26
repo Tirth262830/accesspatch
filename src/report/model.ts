@@ -88,6 +88,8 @@ export interface ReportModel {
   unmeasurable: UnmeasuredContrast;
   /** Contrast claims the screenshot disproved. */
   withdrawnContrast: number;
+  /** How much of the page's text the contrast check could actually judge. */
+  coverage: { measured: number; total: number };
   disclaimer: string;
 }
 
@@ -193,6 +195,10 @@ export function buildReportModel(input: ReportInput): ReportModel {
     duplicateCount: deduped.collapsed,
     unmeasurable,
     withdrawnContrast: scan.pages.reduce((total, page) => total + (page.contrastWithdrawn ?? 0), 0),
+    coverage: {
+      measured: Math.max(0, scan.pages.reduce((total, page) => total + page.snapshot.texts.length, 0) - unmeasurable.total),
+      total: scan.pages.reduce((total, page) => total + page.snapshot.texts.length, 0),
+    },
     disclaimer: DISCLAIMER,
   };
 }

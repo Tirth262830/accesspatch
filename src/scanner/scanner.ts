@@ -59,26 +59,37 @@ function safeFileName(input: string): string {
 }
 
 /** Element screenshot with breathing room, so the report shows the thing itself. */
-async function captureEvidence(page: Page, selector: string, filePath: string): Promise<boolean> {
+async function captureEvidence(page: Page, selector: string, filePath: string, pad = 14): Promise<{ ok: boolean; error?: string }> {
   try {
     const target = selector.includes(">>>") ? selector.split(">>>").pop()!.trim() : selector;
     const locator = page.locator(target).first();
     await locator.scrollIntoViewIfNeeded({ timeout: 1500 }).catch(() => undefined);
     const box = await locator.boundingBox();
-    if (!box || box.width < 1 || box.height < 1) return false;
-    const viewport = page.viewportSize() ?? { width: 1280, height: 800 };
-    const pad = 14;
-    const clip = {
-      x: Math.max(0, box.x - pad),
-      y: Math.max(0, box.y - pad),
-      width: Math.min(viewport.width - Math.max(0, box.x - pad), box.width + pad * 2),
-      height: Math.min(viewport.height - Math.max(0, box.y - pad), box.height + pad * 2),
-    };
-    if (clip.width < 2 || clip.height < 2) return false;
-    await page.screenshot({ path: filePath, clip });
-    return true;
-  } catch {
-    return false;
+    if (!box || box.width < 1 || box.height < 1) return { ok: false, error: "the element has no box on the page" };
+    const clip = { x: Math.max(0, box.x - pad), y: Math.max(0, box.y - pad), width: box.width + pad * 2, height: box.height + pad * 2 };
+    try {
+      await page.screenshot({ path: filePath, clip });
+      return { ok: true };
+    } catch {
+      // An element outside the viewport is exactly the one a reader most wants to
+      // see, so take the same box out of the full page instead of giving up. The
+      // rect is read in page coordinates, which is what a full-page clip uses.
+      const rect = await locator
+        .evaluate((el) => {
+          const r = el.getBoundingClientRect();
+          return { x: r.left + window.scrollX, y: r.top + window.scrollY, width: r.width, height: r.height };
+        })
+        .catch(() => null);
+      if (!rect || rect.width < 1 || rect.height < 1) return { ok: false, error: "the element has no box on the page" };
+      await page.screenshot({
+        path: filePath,
+        fullPage: true,
+        clip: { x: Math.max(0, rect.x - pad), y: Math.max(0, rect.y - pad), width: rect.width + pad * 2, height: rect.height + pad * 2 },
+      });
+      return { ok: true };
+    }
+  } catch (error) {
+    return { ok: false, error: (error as Error).message.split("\n")[0] };
   }
 }
 
@@ -93,13 +104,14 @@ export function evidencePolicy(
   finding: Finding,
   captured: boolean,
   screenshotPath: string,
+  captureError?: string,
 ): { finding?: Finding; unmeasured?: { selector: string; text: string; reason: string } } {
   if (!captured && finding.ruleId === "contrast-below-minimum") {
     return {
       unmeasured: {
         selector: finding.selector,
         text: finding.html.replace(/^"|"$/g, ""),
-        reason: "no evidence screenshot of the element could be captured",
+        reason: `no evidence screenshot of the element could be captured${captureError ? ` (${captureError})` : ""}`,
       },
     };
   }
@@ -182,11 +194,16 @@ export async function scanSite(options: ScanOptions): Promise<ScanResult> {
         for (const finding of normalized) {
           const name = `${safeFileName(finding.auditorId)}-${finding.id}.png`;
           const shotPath = join(evidenceDir, name);
-          const captured = await captureEvidence(page, finding.selector, shotPath);
+          // A contrast crop is measured pixel by pixel, so it holds the element's
+          // own box and nothing beside it: a neighbour's colours are not this
+          // element's background.
+          const shot = await captureEvidence(page, finding.selector, shotPath, finding.ruleId === "contrast-below-minimum" ? 0 : 14);
+          const captured = shot.ok;
           let decided: { finding?: Finding; unmeasured?: { selector: string; text: string; reason: string } } = evidencePolicy(
             finding,
             captured,
             `evidence/${name}`,
+            shot.error,
           );
 
           // A contrast number is a claim about what was painted. The crop is the
@@ -207,7 +224,15 @@ export async function scanSite(options: ScanOptions): Promise<ScanResult> {
           }
 
           if (decided.unmeasured) unmeasured.push(decided.unmeasured);
-          if (decided.finding) withEvidence.push(decided.finding);
+          if (decided.finding) {
+            // Nested elements repeat the same words: a tile, the div inside it and
+            // the paragraph inside that are one thing a shopper sees. Keep the
+            // outermost and drop the rest, or one label counts three times.
+            const repeated =
+              decided.finding.ruleId === "contrast-below-minimum" &&
+              withEvidence.some((kept) => kept.ruleId === "contrast-below-minimum" && kept.html === decided.finding!.html);
+            if (!repeated) withEvidence.push(decided.finding);
+          }
           else if (!decided.unmeasured && finding.ruleId === "contrast-below-minimum") contrastWithdrawn++;
         }
 

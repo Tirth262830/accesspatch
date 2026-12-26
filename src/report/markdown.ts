@@ -31,6 +31,13 @@ export function renderMarkdown(model: ReportModel): string {
     `This number is a severity-weighted count of distinct failing rules per page (critical 8, serious 5, moderate 2, minor 1; ${ZERO_AT_PENALTY} points is zero). It is a working number for prioritising fixes. It is not a compliance score and is not comparable with any other tool's number.`,
   );
   out.push("");
+  if (model.coverage.total > 0) {
+    const share = Math.round((model.coverage.measured / model.coverage.total) * 100);
+    out.push(
+      `Contrast was measured on ${model.coverage.measured} of ${model.coverage.total} text elements on this sample (${share}%). The score is built only from what could be judged, so a higher score can mean a smaller sample: read the two together.`,
+    );
+    out.push("");
+  }
   out.push("| Page | Score | Failures |");
   out.push("| --- | --- | --- |");
   for (const page of model.pages) {

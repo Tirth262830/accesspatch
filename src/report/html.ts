@@ -92,6 +92,12 @@ export function renderHtml(model: ReportModel, outDir: string): string {
   parts.push(
     `<p class="note">Severity-weighted count of distinct failing rules per page (critical 8, serious 5, moderate 2, minor 1; ${ZERO_AT_PENALTY} points is zero). A working number for prioritising fixes, not a compliance score, and not comparable with any other tool's number.</p>`,
   );
+  if (model.coverage.total > 0) {
+    const share = Math.round((model.coverage.measured / model.coverage.total) * 100);
+    parts.push(
+      `<p class="note">Contrast was measured on ${model.coverage.measured} of ${model.coverage.total} text elements on this sample (${share}%). The score is built only from what could be judged, so a higher score can mean a smaller sample: read the two together.</p>`,
+    );
+  }
   parts.push("<table><thead><tr><th>Page</th><th>Score</th><th>Failures</th></tr></thead><tbody>");
   for (const page of model.pages) {
     parts.push(`<tr><td>${esc(page.title || pageName(page))}</td><td class="num">${page.score}/100</td><td class="num">${page.failures}</td></tr>`);

@@ -11,9 +11,7 @@
   .photo::before { background-image: url("photo.svg"); }
   .caption { position: relative; display: block; padding: 96px 24px; color: #ffffff; font-size: 16px; }
   .grey { margin: 0; padding: 24px; font-size: 16px; color: #999999; background: #ffffff; }
-  /* The stylesheet says the text is white on a white surface. The paint says
-     otherwise: something else set the fill, so the words are perfectly legible. */
-  .painted { margin: 0; padding: 24px; font-size: 16px; color: #ffffff; background: #ffffff; -webkit-text-fill-color: #222222; }
+  .grey-photo::before { background-image: url("grey-photo.svg"); }
 </style>
 </head>
 <body>
@@ -31,9 +29,12 @@
     <span class="caption" id="photo-caption">White on a photograph</span>
   </div>
 
-  <!-- White on white in the styles, dark in the paint: the crop is the only
-       thing that shows it, and it withdraws the claim. -->
-  <p class="painted" id="painted-dark">White styles, dark paint</p>
+  <!-- White text over a mid-grey photograph. There is no single surface in the
+       crop, and the text still has to be measured: this is the case that used to
+       be skipped, and it is a real failure at about 2:1. -->
+  <div class="plate grey-photo">
+    <span class="caption" id="grey-photo-caption">White on a grey photograph</span>
+  </div>
 
   <!-- A real failure, and the screenshot agrees with the styles. -->
   <p class="grey" id="grey-note">Grey text on a white surface</p>
