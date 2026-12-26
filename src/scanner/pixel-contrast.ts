@@ -31,7 +31,7 @@ const INK_DISTANCE = 60;
 const ROW_DENSITY = 0.005;
 
 /** Radii, in pixels, searched for the backdrop beside an ink pixel. */
-const BACKDROP_RADII = [3, 6, 10];
+const BACKDROP_RADII = [4, 8, 14];
 
 /** The ratio reported: the fifth percentile, so the worst case leads. */
 const REPORTED_PERCENTILE = 0.05;
@@ -202,7 +202,7 @@ export function measureContrast(image: RgbaImage, stylesInk: RGB | null): { meas
         // The surface itself when it is beside the glyph, otherwise whatever the
         // picture has there, so text over a photograph is measured against the
         // photograph rather than against a colour nobody painted.
-        const chosen = near.length >= 4 ? near : any;
+        const chosen = near.length >= 6 ? near : any;
         if (chosen.length >= 4) {
           backdrop = { r: median(chosen.map((p) => p.r)), g: median(chosen.map((p) => p.g)), b: median(chosen.map((p) => p.b)) };
           break;
